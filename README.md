@@ -1,33 +1,35 @@
+English | [Deutsch](README.de.md)
+
 # Fahrtenbuch
 
-Familien-Fahrtenbuch für drei Autos und drei Fahrer. Fahrten, Tankvorgänge und Kosten werden auf iPhone und Android erfasst und über einen eigenen Server im Heimnetz synchronisiert.
+Family logbook for three cars and three drivers. Trips, refuelling and costs are recorded on iPhone and Android and synced through a self-hosted server on the home network.
 
-| Fahrzeug | Notiz |
+| Vehicle | Note |
 |---|---|
-| E-Auto | |
-| Kombi | |
-| Bus | |
+| Electric car | |
+| Estate car | |
+| Van | |
 
-## Bestandteile
+## Components
 
-| Branch | Ordner | Inhalt | Stand |
+| Branch | Folder | Contents | Status |
 |---|---|---|---|
-| `main` | `docs/` | Plan, Datenmodell, SideStore-Anleitung | fertig |
-| `server` | `server/` | PocketBase (Docker) mit Datenbank-Schema als Migration | getestet |
-| `ios` | `ios/` | iPhone-App, SwiftUI (iOS 26), Verteilung über SideStore | Version 1 |
-| `android` | `android/` | Android-App, Jetpack Compose + Material 3 | Version 1 |
+| `main` | `docs/` | Plan, data model, SideStore guide | done |
+| `server` | `server/` | PocketBase (Docker) with the database schema as a migration | tested |
+| `ios` | `ios/` | iPhone app, SwiftUI (iOS 26), distributed via SideStore | version 1 |
+| `android` | `android/` | Android app, Jetpack Compose + Material 3 | version 1 |
 
-Jede Plattform wird in ihrem eigenen Branch entwickelt. Stabile Stände werden per Pull Request nach `main` gemergt, sodass `main` immer den zusammenpassenden Gesamtstand enthält.
+Each platform is developed in its own branch. Stable versions are merged into `main` via pull request, so `main` always contains a matching overall state.
 
-## Dokumentation
+## Documentation (German)
 
-- [Projektplan](docs/PLAN.md)
-- [Datenmodell](docs/DATENMODELL.md)
-- [iPhone-Installation mit SideStore](docs/SIDESTORE.md)
-- [Aufgaben für den PC](docs/PC-AUFGABEN.md) (Checkliste für Coding-Agent im Terminal)
-- Server einrichten: `server/README.md` im Branch `server`
+- [Project plan](docs/PLAN.md)
+- [Data model](docs/DATENMODELL.md)
+- [iPhone installation with SideStore](docs/SIDESTORE.md)
+- [Tasks for the PC](docs/PC-AUFGABEN.md) (checklist for a coding agent in the terminal)
+- Server setup: `server/README.md` in the `server` branch
 
-## Schnellstart Server
+## Server quick start
 
 ```bash
 git clone -b server git@github.com:hjorven/Fahrtenbuch-App.git
@@ -35,4 +37,4 @@ cd Fahrtenbuch-App/server
 docker compose up -d
 ```
 
-Danach Admin-Oberfläche unter `http://<server-ip>:8090/_/` öffnen.
+Then open the admin UI at `http://<server-ip>:8090/_/`.
