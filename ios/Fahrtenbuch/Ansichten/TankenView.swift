@@ -20,8 +20,8 @@ struct TankenView: View {
                 HStack(spacing: 12) {
                     Circle().fill(Color(hex: fz?.farbe ?? "")).frame(width: 10, height: 10)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("\(t.test ? "TEST · " : "")\(fz?.name ?? "Auto") · \(F.zahl(t.liter, 2)) \(fz?.einheit ?? "L") · \(t.ladeort == "zuhause" ? "kostenlos" : F.euro(t.gesamtpreis))")
-                        Text("\(F.datum(t.datum)) · \(F.kmStand(t.kmStand)) · \(n[t.fahrerId] ?? "Fahrer") · \(art(t, fz))")
+                        Text("\(t.test ? "TEST · " : "")\(fz?.name ?? String(localized: "Car")) · \(F.zahl(t.liter, 2)) \(fz?.einheit ?? "L") · \(t.ladeort == "zuhause" ? String(localized: "free") : F.euro(t.gesamtpreis))")
+                        Text("\(F.datum(t.datum)) · \(F.kmStand(t.kmStand)) · \(n[t.fahrerId] ?? String(localized: "Driver")) · \(art(t, fz))")
                             .font(.subheadline).foregroundStyle(.secondary)
                     }
                     Spacer()
@@ -30,7 +30,7 @@ struct TankenView: View {
                             Image(systemName: "doc.text").foregroundStyle(.secondary)
                         }
                         .buttonStyle(.borderless)
-                        .accessibilityLabel("Beleg ansehen")
+                        .accessibilityLabel("View receipt")
                     }
                 }
                 .contentShape(.rect)
@@ -41,7 +41,7 @@ struct TankenView: View {
                 }
                 .swipeActions {
                     if t.fahrerId == Konto.shared.userId {
-                        Button("Löschen", role: .destructive) {
+                        Button("Delete", role: .destructive) {
                             t.geloescht = true
                             t.dirty = true
                             try? context.save()
@@ -53,21 +53,21 @@ struct TankenView: View {
         }
         .overlay {
             if tankungen.isEmpty {
-                ContentUnavailableView("Noch nichts getankt oder geladen", systemImage: "fuelpump",
-                                       description: Text("Nach dem Tanken oder Laden einfach unten auf den Knopf tippen."))
+                ContentUnavailableView("No fill-ups or charges yet", systemImage: "fuelpump",
+                                       description: Text("After refuelling or charging, just tap the button below."))
             }
         }
         .safeAreaInset(edge: .bottom) {
             // Roadmap Nr. 9 / Nachtplan 5c: Hauptweg mit Kamera, "Ohne Beleg" immer daneben.
             HStack(spacing: 12) {
-                Button("Ohne Beleg") { mitKamera = false; formular = true }
+                Button("Without receipt") { mitKamera = false; formular = true }
                     .buttonStyle(.glass)
                     .frame(minHeight: 36)
                 Button {
                     mitKamera = true
                     formular = true
                 } label: {
-                    Label(elektroGewaehlt ? "Geladen" : "Getankt",
+                    Label(elektroGewaehlt ? "Charged" : "Refuelled",
                           systemImage: elektroGewaehlt ? "bolt.car.fill" : "fuelpump.fill")
                         .font(.headline)
                         .padding(.horizontal, 8)
@@ -77,14 +77,14 @@ struct TankenView: View {
             }
             .padding(.bottom, 8)
         }
-        .navigationTitle("Tanken und Laden")
+        .navigationTitle("Fuel & charging")
         .toolbar { StandardToolbar() }
         .sheet(isPresented: $formular) {
             TankFormular(fahrzeuge: fahrzeuge.filter(\.aktiv), bisher: tankungen.filter { !$0.test }, sofortKamera: mitKamera)
                 .presentationDetents([.large])
         }
         .fullScreenCover(item: $ansehen) { t in
-            BelegAnsicht(tank: t, titel: "\(fahrzeuge.first { $0.id == t.fahrzeugId }?.name ?? "Auto") · \(F.datum(t.datum)) · \(n[t.fahrerId] ?? "Fahrer")")
+            BelegAnsicht(tank: t, titel: "\(fahrzeuge.first { $0.id == t.fahrzeugId }?.name ?? String(localized: "Car")) · \(F.datum(t.datum)) · \(n[t.fahrerId] ?? String(localized: "Driver"))")
         }
         .sheet(item: $bearbeiten) { t in
             TankFormular(fahrzeuge: fahrzeuge.filter { $0.aktiv || $0.id == t.fahrzeugId }, bisher: tankungen.filter { !$0.test }, vorhanden: t)
@@ -98,9 +98,9 @@ struct TankenView: View {
 
     private func art(_ t: Tankvorgang, _ fz: Fahrzeug?) -> String {
         if fz?.elektrisch == true {
-            return Antrieb.ladeorte.first { $0.wert == t.ladeort }?.text ?? "geladen"
+            return Antrieb.ladeorte.first { $0.wert == t.ladeort }?.text ?? String(localized: "charged")
         }
-        return t.vollgetankt ? "voll" : "teilweise"
+        return t.vollgetankt ? String(localized: "full") : String(localized: "partial")
     }
 }
 
@@ -147,67 +147,67 @@ struct TankFormular: View {
             Form {
                 if vorhanden?.test ?? Konto.shared.testModus {
                     Section {
-                        Label("Test-Modus: wird als Test gespeichert und zählt nirgends mit.", systemImage: "flask.fill")
+                        Label("Test mode: saved as a test and not counted anywhere.", systemImage: "flask.fill")
                             .foregroundStyle(.orange)
                     }
                 }
-                Section("Auto") {
-                    Picker("Auto", selection: $fahrzeugId) {
+                Section(String(localized: "Car")) {
+                    Picker(String(localized: "Car"), selection: $fahrzeugId) {
                         ForEach(fahrzeuge) { Text($0.name).tag($0.id) }
                     }
                     .pickerStyle(.inline)
                     .labelsHidden()
                 }
                 // Beleg zuerst: ein Foto füllt Menge, Preis, Tankstelle und Datum aus.
-                Section("Beleg") {
+                Section("Receipt") {
                     BelegScanKnoepfe(elektro: elektro, sofortKamera: sofortKamera && vorhanden == nil) { uebernehmen($0) }
                     if let bild = scan?.bild ?? vorhandenesBild {
                         HStack(spacing: 12) {
                             BelegVorschau(bild: bild)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(scan != nil ? "Neues Belegfoto" : "Belegfoto").font(.subheadline.bold())
-                                Text("Antippen zum Vergrößern").font(.caption).foregroundStyle(.secondary)
-                                if let belegDatum { Text("Datum vom Beleg: \(F.datum(belegDatum))").font(.subheadline) }
+                                Text(scan != nil ? "New receipt photo" : "Receipt photo").font(.subheadline.bold())
+                                Text("Tap to enlarge").font(.caption).foregroundStyle(.secondary)
+                                if let belegDatum { Text("Date on receipt: \(F.datum(belegDatum))").font(.subheadline) }
                             }
                         }
                     }
                     if let scanHinweis { Text(scanHinweis).foregroundStyle(.tint) }
                 }
                 if elektro {
-                    Section("Ladeort") {
-                        Picker("Ladeort", selection: $ladeort) {
+                    Section("Charging location") {
+                        Picker("Charging location", selection: $ladeort) {
                             ForEach(Antrieb.ladeorte, id: \.wert) { Text($0.text).tag($0.wert) }
                         }
                         .pickerStyle(.segmented)
                     }
                 }
-                Section("Werte") {
+                Section("Values") {
                     // Datum immer von Hand änderbar (Nachtplan 5c), nicht nur über das Belegfoto.
-                    DatePicker("Datum", selection: Binding(
+                    DatePicker("Date", selection: Binding(
                         get: { belegDatum ?? vorhanden?.datum ?? Date() },
                         set: { belegDatum = $0 }
                     ), in: ...Date(), displayedComponents: .date)
-                    TextField("Kilometerstand", text: $km).keyboardType(.numberPad)
+                    TextField("Odometer", text: $km).keyboardType(.numberPad)
                     TachoScanKnopf(bisher: fz?.kmStand ?? 0) { km = String($0) }
-                    TextField(elektro ? "Geladen (kWh)" : "Liter", text: $liter).keyboardType(.decimalPad)
+                    TextField(elektro ? "Charged (kWh)" : "Litres", text: $liter).keyboardType(.decimalPad)
                     if kostenlos {
-                        LabeledContent("Kosten", value: "kostenlos (zuhause)")
+                        LabeledContent("Cost", value: "free (at home)")
                     } else {
                         TextField(placeholderPreis, text: $ppl).keyboardType(.decimalPad)
                         TextField(placeholderGesamt, text: $gesamt).keyboardType(.decimalPad)
                         // Ausgerechneter Betrag gut sichtbar, nicht nur als blasser Platzhalter.
                         if gesamt.isEmpty, let l, let p {
-                            LabeledContent("Gesamt", value: F.euro(l * p))
+                            LabeledContent("Total", value: F.euro(l * p))
                         } else if ppl.isEmpty, let l, let g, l > 0 {
-                            LabeledContent("Preis pro \(elektro ? "kWh" : "Liter")", value: "\(F.zahl(g / l, 3)) €")
+                            LabeledContent("Price per \(elektro ? "kWh" : String(localized: "litre"))", value: "\(F.zahl(g / l, 3)) €")
                         }
                     }
                     // Beim E-Auto zählt jeder Ladevorgang für den Verbrauch, deshalb kein Schalter.
                     if !elektro {
                         Toggle(isOn: $voll) {
                             VStack(alignment: .leading) {
-                                Text("Vollgetankt")
-                                Text("Nur volle Tankungen zählen für den Verbrauch").font(.caption).foregroundStyle(.secondary)
+                                Text("Full tank")
+                                Text("Only full tanks count towards consumption").font(.caption).foregroundStyle(.secondary)
                             }
                         }
                     }
@@ -215,18 +215,18 @@ struct TankFormular: View {
                 // Zuhause gibt es keine Ladesäule zu benennen.
                 if !kostenlos {
                     Section("Optional") {
-                        TextField(elektro ? "Ladesäule" : "Tankstelle", text: $tankstelle)
+                        TextField(elektro ? "Charging station" : "Petrol station", text: $tankstelle)
                     }
                 }
                 if let fehler {
                     Section { Text(fehler).foregroundStyle(.red) }
                 }
             }
-            .navigationTitle(vorhanden != nil ? "Bearbeiten" : (elektro ? "Ladevorgang" : "Tankvorgang"))
+            .navigationTitle(vorhanden != nil ? "Edit" : (elektro ? "Charge" : "Fill-up"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) { Button("Sichern") { sichern() }.disabled(!ok) }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button("Save") { sichern() }.disabled(!ok) }
             }
             .onAppear {
                 if let t = vorhanden {
@@ -264,20 +264,20 @@ struct TankFormular: View {
         belegDatum = e.datum.flatMap { Calendar.current.isDateInToday($0) || $0 > Date() ? nil : $0 }
         if elektro, let g = e.gesamt, g > 0 { ladeort = "oeffentlich" }
         scanHinweis = e.leer
-            ? "Auf dem Foto war nichts lesbar. Das Foto wird trotzdem als Beleg gespeichert. Bitte Menge und Preis selbst eintippen."
-            : "Vom Beleg übernommen. Bitte die Zahlen kurz mit dem Beleg vergleichen."
+            ? String(localized: "Nothing readable was found in the photo. It will still be saved as the receipt. Please type in the amount and price yourself.")
+            : String(localized: "Taken from the receipt. Please quickly compare the numbers with the receipt.")
     }
 
     private var placeholderPreis: String {
-        let titel = elektro ? "Preis pro kWh" : "Preis pro Liter"
+        let titel = elektro ? String(localized: "Price per kWh") : String(localized: "Price per litre")
         if let l, let g, l > 0 { return "\(titel) (\(F.zahl(g / l, 3)))" }
         if elektro, let letzterPreis { return "\(titel) (\(F.zahl(letzterPreis, 3)))" }
         return titel
     }
 
     private var placeholderGesamt: String {
-        if let l, let p { return "Gesamt in Euro (\(F.zahl(l * p, 2)))" }
-        return "Gesamt in Euro"
+        if let l, let p { return String(localized: "Total in euros (\(F.zahl(l * p, 2)))") }
+        return String(localized: "Total in euros")
     }
 
     private func kmVorschlag() {
@@ -351,15 +351,15 @@ struct BelegAnsicht: View {
                     }
                     .gesture(MagnifyGesture().onChanged { zoom = min(4, max(1, $0.magnification)) })
                 } else if fertig {
-                    ContentUnavailableView("Beleg nicht geladen", systemImage: "wifi.slash",
-                                           description: Text("Ohne Verbindung zum Server gibt es nur eigene Fotos."))
+                    ContentUnavailableView("Receipt not loaded", systemImage: "wifi.slash",
+                                           description: Text("Without a server connection only your own photos are available."))
                 } else {
-                    ProgressView("Beleg wird geladen …")
+                    ProgressView("Loading receipt …")
                 }
             }
             .navigationTitle(titel)
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Schließen") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Close") { dismiss() } } }
         }
         .task {
             if let url = await SyncManager.shared.belegHolen(tank) { bild = UIImage(contentsOfFile: url.path) }

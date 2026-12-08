@@ -7,10 +7,10 @@ enum Zeitraum: String, CaseIterable {
 
     var text: String {
         switch self {
-        case .alle: "Alle"
-        case .monat: "Dieser Monat"
-        case .vormonat: "Letzter Monat"
-        case .jahr: "Dieses Jahr"
+        case .alle: String(localized: "All")
+        case .monat: String(localized: "This month")
+        case .vormonat: String(localized: "Last month")
+        case .jahr: String(localized: "This year")
         }
     }
 
@@ -67,7 +67,7 @@ struct FahrtenView: View {
                         // Test-Fahrten getrennt nennen, sonst steht "0 Fahrten" über einer sichtbaren Fahrt.
                         let echte = eintraege.filter { !$0.test }
                         let tests = eintraege.count - echte.count
-                        Text("\(echte.count) \(echte.count == 1 ? "Fahrt" : "Fahrten") · \(F.km(echte.reduce(0) { $0 + $1.km }))\(tests > 0 ? " · \(tests) Test" : "")")
+                        Text("\(echte.count) \(echte.count == 1 ? String(localized: "trip") : String(localized: "trips")) · \(F.km(echte.reduce(0) { $0 + $1.km }))\(tests > 0 ? " · \(tests) Test" : "")")
                     }
                 }
             }
@@ -75,9 +75,9 @@ struct FahrtenView: View {
         .overlay {
             if liste.isEmpty {
                 if fahrten.isEmpty {
-                    ContentUnavailableView("Noch keine Fahrten", systemImage: "car", description: Text("Gestartete Fahrten aller Geräte erscheinen hier."))
+                    ContentUnavailableView("No trips yet", systemImage: "car", description: Text("Trips started on any device appear here."))
                 } else {
-                    ContentUnavailableView("Keine Fahrten für diesen Filter", systemImage: "line.3.horizontal.decrease.circle")
+                    ContentUnavailableView("No trips for this filter", systemImage: "line.3.horizontal.decrease.circle")
                 }
             }
         }
@@ -86,7 +86,7 @@ struct FahrtenView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         FilterKnopf(text: "Filter", farbe: nil, aktiv: mehrFilter) { mehrFilter.toggle() }
-                        FilterKnopf(text: "Alle", farbe: nil, aktiv: filter == nil) { filter = nil }
+                        FilterKnopf(text: String(localized: "All"), farbe: nil, aktiv: filter == nil) { filter = nil }
                         ForEach(fahrzeuge.filter(\.aktiv)) { fz in
                             FilterKnopf(text: fz.name, farbe: Color(hex: fz.farbe), aktiv: filter == fz.id) {
                                 filter = filter == fz.id ? nil : fz.id
@@ -109,7 +109,7 @@ struct FahrtenView: View {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
                             ForEach(fahrer, id: \.self) { id in
-                                FilterKnopf(text: n[id] ?? "Fahrer", farbe: nil, aktiv: fahrerFilter == id) {
+                                FilterKnopf(text: n[id] ?? String(localized: "Driver"), farbe: nil, aktiv: fahrerFilter == id) {
                                     fahrerFilter = fahrerFilter == id ? nil : id
                                 }
                             }
@@ -129,7 +129,7 @@ struct FahrtenView: View {
             Button {
                 nachtragen = true
             } label: {
-                Label("Nachtragen", systemImage: "plus")
+                Label("Add trip", systemImage: "plus")
                     .font(.headline)
                     .padding(.horizontal, 8)
                     .frame(minHeight: 36)
@@ -137,7 +137,7 @@ struct FahrtenView: View {
             .buttonStyle(.glassProminent)
             .padding(.bottom, 8)
         }
-        .navigationTitle("Fahrten")
+        .navigationTitle("Trips")
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 NavigationLink {

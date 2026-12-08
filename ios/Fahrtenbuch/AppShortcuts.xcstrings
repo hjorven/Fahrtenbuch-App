@@ -1,0 +1,36 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Ask if I'm driving with ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frag ob ich fahre mit ${applicationName}"
+          }
+        }
+      }
+    },
+    "End the trip with ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrt beenden mit ${applicationName}"
+          }
+        }
+      }
+    },
+    "Start a trip with ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrt starten mit ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

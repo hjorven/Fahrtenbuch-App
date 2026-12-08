@@ -51,8 +51,8 @@ struct FahrtWidget: Widget {
             FahrtWidgetAnsicht(e: e)
                 .containerBackground(.fill.tertiary, for: .widget)
         }
-        .configurationDisplayName("Fahrt")
-        .description("Fahrt mit einem Tipp starten und beenden.")
+        .configurationDisplayName("Trip")
+        .description("Start and end a trip with one tap.")
         .supportedFamilies([.systemSmall, .accessoryRectangular])
     }
 }
@@ -67,26 +67,26 @@ struct FahrtWidgetAnsicht: View {
                 Image(systemName: e.laeuft ? "car.fill" : "car")
                 VStack(alignment: .leading) {
                     Text(e.fahrzeug ?? "Fahrtenbuch").font(.headline).lineLimit(1)
-                    if e.laeuft, let s = e.start { Text(s, style: .timer) } else { Text("bereit") }
+                    if e.laeuft, let s = e.start { Text(s, style: .timer) } else { Text("ready") }
                 }
             }
         } else {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
                     Image(systemName: "car.fill").foregroundStyle(.tint)
-                    Text(e.fahrzeug ?? "Kein Auto").font(.headline).lineLimit(1)
+                    Text(e.fahrzeug ?? String(localized: "No car")).font(.headline).lineLimit(1)
                 }
                 Spacer(minLength: 0)
                 if e.laeuft, let s = e.start {
                     Text(s, style: .timer).font(.title2.monospacedDigit().bold())
                     Button(intent: FahrtBeendenIntent()) {
-                        Label("Beenden", systemImage: "stop.fill").frame(maxWidth: .infinity)
+                        Label("Stop", systemImage: "stop.fill").frame(maxWidth: .infinity)
                     }
                     .tint(.red)
                 } else {
-                    Text(e.monat ?? "Keine Fahrt").font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                    Text(e.monat ?? String(localized: "No trip")).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                     Button(intent: FahrtStartenIntent()) {
-                        Label("Starten", systemImage: "play.fill").frame(maxWidth: .infinity)
+                        Label("Start", systemImage: "play.fill").frame(maxWidth: .infinity)
                     }
                     .disabled(e.fahrzeug == nil)
                 }
@@ -100,12 +100,12 @@ struct FahrtWidgetAnsicht: View {
 struct FahrtControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "de.hjorven.fahrtenbuch.control") {
-            ControlWidgetToggle("Fahrt", isOn: GeteilterStatus.laeuft, action: FahrtUmschaltenIntent()) { an in
-                Label(an ? "Fährt" : "Starten", systemImage: an ? "car.fill" : "car")
+            ControlWidgetToggle("Trip", isOn: GeteilterStatus.laeuft, action: FahrtUmschaltenIntent()) { an in
+                Label(an ? "Driving" : "Start", systemImage: an ? "car.fill" : "car")
             }
         }
-        .displayName("Fahrt starten")
-        .description("Startet oder beendet die Fahrtaufzeichnung.")
+        .displayName("Start trip")
+        .description("Starts or stops trip recording.")
     }
 }
 
@@ -125,7 +125,7 @@ struct FahrtLiveActivity: Widget {
                     Text(ctx.attributes.start, style: .timer).font(.title3.monospacedDigit().bold())
                         .multilineTextAlignment(.trailing)
                     Button(intent: FahrtBeendenIntent()) {
-                        Label("Beenden", systemImage: "stop.fill").font(.caption.bold())
+                        Label("Stop", systemImage: "stop.fill").font(.caption.bold())
                     }
                     .tint(.red)
                 }
@@ -144,7 +144,7 @@ struct FahrtLiveActivity: Widget {
                         Text("\(kmText(ctx.state.km)) · \(Int(ctx.state.kmh.rounded())) km/h")
                         Spacer()
                         Button(intent: FahrtBeendenIntent()) {
-                            Label("Beenden", systemImage: "stop.fill")
+                            Label("Stop", systemImage: "stop.fill")
                         }
                         .tint(.red)
                     }

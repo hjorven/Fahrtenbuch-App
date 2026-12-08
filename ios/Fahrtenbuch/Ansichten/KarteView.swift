@@ -42,20 +42,20 @@ struct KarteView: View {
         }
         .overlay {
             if routen.isEmpty {
-                ContentUnavailableView("Keine Strecken", systemImage: "map", description: Text("Für diese Auswahl gibt es keine aufgezeichneten Routen."))
+                ContentUnavailableView("No routes", systemImage: "map", description: Text("There are no recorded routes for this selection."))
             }
         }
         .safeAreaInset(edge: .top) {
             VStack(spacing: 8) {
-                Picker("Ansicht", selection: $heatmap) {
-                    Text("Fahrten").tag(false)
+                Picker("View", selection: $heatmap) {
+                    Text("Trips").tag(false)
                     Text("Heatmap").tag(true)
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal)
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
-                        FilterKnopf(text: "Alle", farbe: nil, aktiv: filter == nil) { filter = nil }
+                        FilterKnopf(text: String(localized: "All"), farbe: nil, aktiv: filter == nil) { filter = nil }
                         ForEach(fahrzeuge.filter(\.aktiv)) { fz in
                             FilterKnopf(text: fz.name, farbe: Color(hex: fz.farbe), aktiv: filter == fz.id) {
                                 filter = filter == fz.id ? nil : fz.id
@@ -70,7 +70,7 @@ struct KarteView: View {
             }
             .padding(.vertical, 6)
         }
-        .navigationTitle("Karte")
+        .navigationTitle("Map")
         .navigationBarTitleDisplayMode(.inline)
     }
 

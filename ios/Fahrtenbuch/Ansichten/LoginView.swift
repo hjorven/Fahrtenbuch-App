@@ -23,7 +23,7 @@ struct LoginView: View {
                             .font(.system(size: 56))
                             .foregroundStyle(.tint)
                         Text("Fahrtenbuch").font(.largeTitle.bold())
-                        Text("Mit dem Server im Heimnetz verbinden. Bisher nur auf diesem iPhone gespeicherte Fahrten werden danach hochgeladen.")
+                        Text("Connect to the server on your home network. Trips saved only on this iPhone so far will then be uploaded.")
                             .multilineTextAlignment(.center)
                             .foregroundStyle(.secondary)
                     }
@@ -33,47 +33,47 @@ struct LoginView: View {
                 }
                 Section {
                     QrScanKnoepfe { text in
-                        guard let d = Verbinden.lesen(text) else { qrHinweis = "Das ist kein Fahrtenbuch-Code."; return }
+                        guard let d = Verbinden.lesen(text) else { qrHinweis = String(localized: "This is not a Fahrtenbuch code."); return }
                         if !d.heim.isEmpty { server = d.heim }
                         if !d.tail.isEmpty { tailscale = d.tail }
                         if !d.einladung.isEmpty { modus = "einladung"; code = d.einladung }
                         if !d.reset.isEmpty { modus = "reset"; code = d.reset }
-                        qrHinweis = modus == "einladung" ? "Einladung erkannt. Name, E-Mail und Passwort eintragen."
-                            : modus == "reset" ? "Code zum Zurücksetzen erkannt. Neues Passwort eintragen." : "Adressen übernommen."
+                        qrHinweis = modus == "einladung" ? String(localized: "Invitation detected. Enter name, email and password.")
+                            : modus == "reset" ? String(localized: "Reset code detected. Enter a new password.") : String(localized: "Addresses applied.")
                     }
                     if let qrHinweis { Text(qrHinweis).foregroundStyle(.tint) }
                     // Zweiter Weg ohne Kamera (Nachtplan 5c)
-                    Picker("Art", selection: $modus) {
-                        Text("Anmelden").tag("login")
-                        Text("Einladung").tag("einladung")
-                        Text("Passwort vergessen").tag("reset")
+                    Picker("Type", selection: $modus) {
+                        Text("Sign in").tag("login")
+                        Text("Invitation").tag("einladung")
+                        Text("Forgot password").tag("reset")
                     }
                     .pickerStyle(.segmented)
                     if modus != "login" {
-                        TextField("Code (12 Zeichen)", text: $code)
+                        TextField("Code (12 characters)", text: $code)
                             .textInputAutocapitalization(.characters)
                             .autocorrectionDisabled()
                     }
                 } header: {
-                    Text("QR-Code oder Code")
+                    Text("QR code or code")
                 }
                 Section {
-                    TextField("Heimnetz, z. B. http://fahrtenbuch.local:8090", text: $server)
+                    TextField("Home network, e.g. http://fahrtenbuch.local:8090", text: $server)
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
-                    TextField("Tailscale (optional), z. B. http://100.x.y.z:8090", text: $tailscale)
+                    TextField("Tailscale (optional), e.g. http://100.x.y.z:8090", text: $tailscale)
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
-                    Button("Server im WLAN suchen") {
-                        suche = "Suche im WLAN ..."
+                    Button("Search for server on Wi-Fi") {
+                        suche = String(localized: "Searching Wi-Fi ...")
                         Task {
                             if let gefunden = await ServerSuche.suchen() {
                                 server = gefunden
-                                suche = "Gefunden: \(gefunden)"
+                                suche = String(localized: "Found: \(gefunden)")
                             } else {
-                                suche = "Kein Server gefunden. Adresse von Hand eintragen."
+                                suche = String(localized: "No server found. Enter the address manually.")
                             }
                         }
                     }
@@ -81,25 +81,25 @@ struct LoginView: View {
                 } header: {
                     Text("Server")
                 } footer: {
-                    Text("Zuerst wird die Heimnetz-Adresse versucht, danach Tailscale.")
+                    Text("The home network address is tried first, then Tailscale.")
                 }
                 Section {
                     if modus == "einladung" {
-                        TextField("Dein Name", text: $name)
+                        TextField("Your name", text: $name)
                     }
                     if modus != "reset" {
-                    TextField("E-Mail", text: $email)
+                    TextField("Email", text: $email)
                         .keyboardType(.emailAddress)
                         .textContentType(.username)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     }
-                    SecureField(modus == "login" ? "Passwort" : "Neues Passwort (mindestens 8 Zeichen)", text: $passwort)
+                    SecureField(modus == "login" ? "Password" : "New password (at least 8 characters)", text: $passwort)
                         .textContentType(modus == "login" ? .password : .newPassword)
                 } header: {
-                    Text("Zugang")
+                    Text("Login")
                 } footer: {
-                    Text("Passwort vergessen? Admin zeigt dir am Display oder in der Admin-Oberfläche einen Code zum Zurücksetzen. Oben scannen oder eintippen.")
+                    Text("Forgot your password? The admin can show you a reset code on the display or in the admin UI. Scan or type it in above.")
                 }
                 if let fehler {
                     Section { Text(fehler).foregroundStyle(.red) }
@@ -111,7 +111,7 @@ struct LoginView: View {
                         HStack {
                             Spacer()
                             if laedt { ProgressView() } else {
-                                Text(modus == "einladung" ? "Konto anlegen" : modus == "reset" ? "Passwort setzen und anmelden" : "Anmelden").bold()
+                                Text(modus == "einladung" ? "Create account" : modus == "reset" ? "Set password and sign in" : "Sign in").bold()
                             }
                             Spacer()
                         }
@@ -121,7 +121,7 @@ struct LoginView: View {
                     .listRowBackground(Color.clear)
                 }
             }
-            .navigationTitle("Server verbinden")
+            .navigationTitle("Connect server")
             .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -132,11 +132,11 @@ struct LoginView: View {
         let haupt = Konto.normalisieren(server)
         let ts = Konto.normalisieren(tailscale)
         guard let url = await PocketBase.ersteErreichbare([haupt, ts]) else {
-            fehler = "Server nicht erreichbar. Adressen, WLAN und Tailscale prüfen."
+            fehler = String(localized: "Server unreachable. Check the addresses, Wi-Fi and Tailscale.")
             return
         }
         if modus != "login" && Verbinden.code(code).isEmpty {
-            fehler = "Der Code hat 12 Zeichen."
+            fehler = String(localized: "The code has 12 characters.")
             return
         }
         do {
@@ -158,9 +158,9 @@ struct LoginView: View {
             await SyncManager.shared.sync()
             dismiss()
         } catch let f as PBFehler {
-            fehler = f.status == 400 ? (modus == "login" ? "E-Mail oder Passwort falsch" : f.text) : Fehlertext.aus(f, "Anmelden")
+            fehler = f.status == 400 ? (modus == "login" ? String(localized: "Wrong email or password") : f.text) : Fehlertext.aus(f, String(localized: "Signing in"))
         } catch {
-            fehler = "Server nicht erreichbar. Adresse und WLAN prüfen."
+            fehler = String(localized: "Server unreachable. Check the address and Wi-Fi.")
         }
     }
 }

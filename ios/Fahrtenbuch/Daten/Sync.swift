@@ -71,7 +71,7 @@ final class SyncManager {
             await Monatsabrechnung.shared.pruefen(context)
             Monatsabrechnung.shared.widgetZeile(context)
             if let erster = abgelehnt.first {
-                status = .fehler("\(abgelehnt.count) \(abgelehnt.count == 1 ? "Eintrag" : "Einträge") vom Server abgelehnt: \(erster) Bitte prüfen, er bleibt auf dem iPhone.")
+                status = .fehler(abgelehnt.count == 1 ? String(localized: "1 entry rejected by the server: \(erster) Please check it; it stays on the iPhone.") : String(localized: "\(abgelehnt.count) entries rejected by the server: \(erster) Please check; they stay on the iPhone."))
             } else {
                 status = .bereit
             }
@@ -79,7 +79,7 @@ final class SyncManager {
         } catch let f as PBFehler where f.status == 401 {
             status = .abgelaufen
         } catch let f as PBFehler {
-            status = .fehler(Fehlertext.aus(f, "Abgleichen"))
+            status = .fehler(Fehlertext.aus(f, String(localized: "Syncing")))
         } catch {
             aktiveAdresse = nil
             status = .offline

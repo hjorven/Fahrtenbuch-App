@@ -76,7 +76,7 @@ final class UpdatePruefer {
             break
         }
         guard erreicht else {
-            if erzwingen { meldung = "Keine Verbindung zum Heim-Server. Bitte zuhause im WLAN versuchen." }
+            if erzwingen { meldung = String(localized: "No connection to the home server. Please try again on your home Wi-Fi.") }
             return
         }
         zuletzt = Date()
@@ -85,7 +85,7 @@ final class UpdatePruefer {
             meldung = nil
         } else {
             neu = nil
-            meldung = erzwingen ? "Die App ist aktuell." : nil
+            meldung = erzwingen ? String(localized: "The app is up to date.") : nil
         }
     }
 
@@ -95,7 +95,7 @@ final class UpdatePruefer {
         UIApplication.shared.open(url) { ok in
             if !ok {
                 Task { @MainActor in
-                    UpdatePruefer.shared.meldung = "SideStore ließ sich nicht öffnen. Bitte SideStore auf dem Home-Bildschirm antippen."
+                    UpdatePruefer.shared.meldung = String(localized: "SideStore could not be opened. Please tap SideStore on the Home Screen.")
                 }
             }
         }

@@ -11,8 +11,12 @@ final class Monatsabrechnung: NSObject, UNUserNotificationCenterDelegate {
     static let shared = Monatsabrechnung()
     nonisolated private static let kategorie = "abrechnung"
     nonisolated private static let bezahlt = "bezahlt"
-    nonisolated private static let monate = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August",
-                                 "September", "Oktober", "November", "Dezember"]
+    /// Month names in the app language (German or English).
+    nonisolated private static var monate: [String] {
+        let f = DateFormatter()
+        f.locale = F.de
+        return f.standaloneMonthSymbols
+    }
 
     struct Nachricht: Equatable {
         let titel: String
@@ -24,12 +28,12 @@ final class Monatsabrechnung: NSObject, UNUserNotificationCenterDelegate {
     func einrichten() {
         let c = UNUserNotificationCenter.current()
         c.delegate = self
-        let knopf = UNNotificationAction(identifier: Self.bezahlt, title: "Bezahlt", options: [])
+        let knopf = UNNotificationAction(identifier: Self.bezahlt, title: String(localized: "Paid"), options: [])
         c.setNotificationCategories([
             UNNotificationCategory(identifier: Self.kategorie, actions: [knopf], intentIdentifiers: []),
             UNNotificationCategory(identifier: FahrtFrage.kategorie, actions: [
-                UNNotificationAction(identifier: FahrtFrage.ichFahre, title: "Ich fahre", options: []),
-                UNNotificationAction(identifier: FahrtFrage.nein, title: "Nein", options: [.destructive]),
+                UNNotificationAction(identifier: FahrtFrage.ichFahre, title: String(localized: "I'm driving"), options: []),
+                UNNotificationAction(identifier: FahrtFrage.nein, title: String(localized: "No"), options: [.destructive]),
             ], intentIdentifiers: []),
         ])
     }
@@ -39,10 +43,10 @@ final class Monatsabrechnung: NSObject, UNUserNotificationCenterDelegate {
         let zahlen = ue.filter { $0.von == ich }
         let bekommen = ue.filter { $0.an == ich }
         if zahlen.isEmpty && bekommen.isEmpty { return nil }
-        func n(_ id: String) -> String { (namen[id]?.isEmpty == false ? namen[id] : nil) ?? "jemand" }
+        func n(_ id: String) -> String { (namen[id]?.isEmpty == false ? namen[id] : nil) ?? String(localized: "someone") }
         func e(_ v: Double) -> String { String(format: "%.2f €", v).replacingOccurrences(of: ".", with: ",") }
-        let teile = zahlen.map { "Du zahlst \(n($0.an)) \(e($0.betrag))" } + bekommen.map { "\(n($0.von)) zahlt dir \(e($0.betrag))" }
-        return Nachricht(titel: "Abrechnung \(monate[monat])", text: teile.joined(separator: ". ") + ".",
+        let teile = zahlen.map { String(localized: "You pay \(n($0.an)) \(e($0.betrag))") } + bekommen.map { String(localized: "\(n($0.von)) pays you \(e($0.betrag))") }
+        return Nachricht(titel: String(localized: "Settlement \(monate[monat])"), text: teile.joined(separator: ". ") + ".",
                          bezahlen: zahlen.count == 1 ? zahlen[0] : nil)
     }
 
@@ -76,7 +80,7 @@ final class Monatsabrechnung: NSObject, UNUserNotificationCenterDelegate {
 
     nonisolated static func zeile(_ s: Statistik.Saldo, monat: Int) -> String {
         func e(_ v: Double) -> String { String(format: "%.2f €", v).replacingOccurrences(of: ".", with: ",") }
-        let geld = s.saldo > 0.005 ? " · du bekommst \(e(s.saldo))" : s.saldo < -0.005 ? " · du zahlst \(e(-s.saldo))" : ""
+        let geld = s.saldo > 0.005 ? String(localized: " · you get \(e(s.saldo))") : s.saldo < -0.005 ? String(localized: " · you pay \(e(-s.saldo))") : ""
         return "\(monate[monat]): \(Int(s.km.rounded())) km" + geld
     }
 

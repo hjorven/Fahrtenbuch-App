@@ -15,9 +15,19 @@ final class OberflaecheTests: XCTestCase {
     }
 
     /// Reiter unter iOS 26 (Tab-API) ist ein Button, je nach Ansicht in einer Tableiste oder nicht.
+    /// `name` = English label; the German one is accepted too, so the test runs in both simulator languages.
     private func reiter(_ app: XCUIApplication, _ name: String) -> XCUIElement {
-        let inLeiste = app.tabBars.buttons[name]
-        return inLeiste.exists ? inLeiste : app.buttons[name].firstMatch
+        let deutsch = ["Trip": "Fahrt", "Trips": "Fahrten", "Fuel": "Tanken", "Statistics": "Statistik"]
+        for n in [name, deutsch[name] ?? name] {
+            let inLeiste = app.tabBars.buttons[n]
+            if inLeiste.exists { return inLeiste }
+            if app.buttons[n].firstMatch.exists { return app.buttons[n].firstMatch }
+        }
+        return app.buttons[name].firstMatch
+    }
+
+    private func willkommen(_ app: XCUIApplication, timeout: TimeInterval) -> Bool {
+        app.staticTexts["Welcome"].waitForExistence(timeout: timeout) || app.staticTexts["Willkommen"].exists
     }
 
     /// Standort-, Bewegungs- oder Mitteilungs-Abfrage von iOS schließen (im Simulator egal, welche Antwort).
@@ -36,20 +46,20 @@ final class OberflaecheTests: XCTestCase {
     func testDurchAlleSeiten() {
         let app = XCUIApplication()
         app.launch()
-        if app.staticTexts["Willkommen"].waitForExistence(timeout: 8) {
+        if willkommen(app, timeout: 8) {
             bild(app, "01_einrichtung")
             // Die Einrichtung fragt gleich nach dem Standort: System-Dialog erst wegtippen,
             // sonst fängt er den Tipp auf "Weiter" ab.
             for _ in 0..<3 {
                 systemDialogSchliessen()
-                guard let knopf = ["Los geht's", "Weiter"].map({ app.buttons[$0].firstMatch }).first(where: { $0.exists }) else { break }
+                guard let knopf = ["Let's go", "Continue", "Los geht's", "Weiter"].map({ app.buttons[$0].firstMatch }).first(where: { $0.exists }) else { break }
                 var versuche = 0
                 while !knopf.isHittable && versuche < 5 { app.swipeUp(); versuche += 1 }
                 knopf.tap()
-                if !app.staticTexts["Willkommen"].waitForExistence(timeout: 2) { break }
+                if !willkommen(app, timeout: 2) { break }
             }
         }
-        let fahrt = reiter(app, "Fahrt")
+        let fahrt = reiter(app, "Trip")
         if !fahrt.waitForExistence(timeout: 10) {
             bild(app, "99_fehler_kein_reiter")
             // Element-Baum ins Log, damit man ohne Mac sieht, was stattdessen angezeigt wird.
@@ -58,12 +68,12 @@ final class OberflaecheTests: XCTestCase {
             return
         }
         bild(app, "02_fahrt")
-        for (name, datei) in [("Fahrten", "03_fahrten"), ("Tanken", "04_tanken"), ("Statistik", "05_statistik")] {
+        for (name, datei) in [("Trips", "03_fahrten"), ("Fuel", "04_tanken"), ("Statistics", "05_statistik")] {
             let r = reiter(app, name)
             if r.waitForExistence(timeout: 5) { r.tap() }
             bild(app, datei)
         }
-        reiter(app, "Fahrt").tap()
+        reiter(app, "Trip").tap()
         let zahnrad = app.buttons["gearshape"].firstMatch
         if zahnrad.waitForExistence(timeout: 3) {
             zahnrad.tap()

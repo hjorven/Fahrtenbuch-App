@@ -1,0 +1,4976 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    " · %@ €/km fixed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · %@ €/km fest"
+          }
+        }
+      }
+    },
+    " · settled %@%@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · Ausgleich %@%@"
+          }
+        }
+      }
+    },
+    " · you get %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · du bekommst %@"
+          }
+        }
+      }
+    },
+    " · you pay %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · du zahlst %@"
+          }
+        }
+      }
+    },
+    "\"Paid\" records the transfer; after that the month shows as settled for both.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Bezahlt\" trägt die Überweisung ein, danach steht der Monat für beide auf ausgeglichen."
+          }
+        }
+      }
+    },
+    "%@ connected. Are you driving?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ verbunden. Fährst du?"
+          }
+        }
+      }
+    },
+    "%@ didn't work (error %lld). What to do: try again later, otherwise “Report a problem”.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ging nicht (Fehler %lld). Was tun: Später erneut, sonst „Problem melden“."
+          }
+        }
+      }
+    },
+    "%@ didn't work, the server rejected the values. What to do: check your input.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ging nicht, der Server hat die Werte abgelehnt. Was tun: Eingaben prüfen."
+          }
+        }
+      }
+    },
+    "%@ didn't work. What to do: try again later, otherwise use “Report a problem” in Settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ging nicht. Was tun: Später erneut, sonst unter Einstellungen „Problem melden“."
+          }
+        }
+      }
+    },
+    "%@ is not available on the server yet. What to do: update the server (Pi), then try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ gibt es auf dem Server noch nicht. Was tun: Server aktualisieren (Pi), dann erneut."
+          }
+        }
+      }
+    },
+    "%@ is not responding. On your home Wi-Fi? Is the Pi on?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ antwortet nicht. Im WLAN zuhause? Pi an?"
+          }
+        }
+      }
+    },
+    "%@ is not responding. Open the Tailscale app and connect.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ antwortet nicht. Tailscale-App öffnen und verbinden."
+          }
+        }
+      }
+    },
+    "%@ is only allowed for your own entries.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ist nur für eigene Einträge erlaubt."
+          }
+        }
+      }
+    },
+    "%@ paid %@ %@ (%@)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hat %@ %@ gezahlt (%@)"
+          }
+        }
+      }
+    },
+    "%@ pays you %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ zahlt dir %@"
+          }
+        }
+      }
+    },
+    "%@ recorded provisionally. Confirm, change the driver or delete it in the app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vorläufig aufgezeichnet. In der App bestätigen, Fahrer ändern oder löschen."
+          }
+        }
+      }
+    },
+    "%@ to %@: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ an %@: %@"
+          }
+        }
+      }
+    },
+    "%@ · share %@ · paid %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Anteil %@ · bezahlt %@"
+          }
+        }
+      }
+    },
+    "%lld entries are not on the server yet. They stay on the iPhone and will be uploaded after the next sign-in.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Einträge sind noch nicht auf dem Server. Sie bleiben auf dem iPhone und werden nach der nächsten Anmeldung hochgeladen."
+          }
+        }
+      }
+    },
+    "%lld entries not uploaded yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Einträge noch nicht hochgeladen"
+          }
+        }
+      }
+    },
+    "%lld entries rejected by the server: %@ Please check; they stay on the iPhone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Einträge vom Server abgelehnt: %@ Bitte prüfen, sie bleiben auf dem iPhone."
+          }
+        }
+      }
+    },
+    "%lld inaccurate, %lld jitter while stationary": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ungenau, %lld Zittern im Stand"
+          }
+        }
+      }
+    },
+    "%lld km in this time is implausible, please check the odometer reading or time": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld km in dieser Zeit sind unplausibel, bitte km-Stand oder Uhrzeit prüfen"
+          }
+        }
+      }
+    },
+    "%lld pending": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld offen"
+          }
+        }
+      }
+    },
+    "%lld test entries deleted": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Test-Einträge gelöscht"
+          }
+        }
+      }
+    },
+    "%lld times": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld mal"
+          }
+        }
+      }
+    },
+    "%lld, longest %lld s": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld, längste %lld s"
+          }
+        }
+      }
+    },
+    "%lld, of which %lld counted": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld, davon %lld gezählt"
+          }
+        }
+      }
+    },
+    "(month)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "im Monat"
+          }
+        }
+      }
+    },
+    "(year)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "im Jahr"
+          }
+        }
+      }
+    },
+    ", last sync %lld min ago": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", letzter Abgleich vor %lld min"
+          }
+        }
+      }
+    },
+    ", no server reachable": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", kein Server erreichbar"
+          }
+        }
+      }
+    },
+    ", server %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", Server %@"
+          }
+        }
+      }
+    },
+    "1 entry is not on the server yet. It stays on the iPhone and will be uploaded after the next sign-in.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Eintrag ist noch nicht auf dem Server. Er bleibt auf dem iPhone und wird nach der nächsten Anmeldung hochgeladen."
+          }
+        }
+      }
+    },
+    "1 entry not uploaded yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Eintrag noch nicht hochgeladen"
+          }
+        }
+      }
+    },
+    "1 entry rejected by the server: %@ Please check it; it stays on the iPhone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Eintrag vom Server abgelehnt: %@ Bitte prüfen, er bleibt auf dem iPhone."
+          }
+        }
+      }
+    },
+    "1. Turn on LocalDevVPN.\n2. Tap \"Open SideStore\" below.\n3. Tap \"Update\" next to Fahrtenbuch and wait.\nAll trips are kept.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. LocalDevVPN einschalten.\n2. Unten auf \"SideStore öffnen\" tippen.\n3. Bei Fahrtenbuch auf \"Update\" tippen und warten.\nAlle Fahrten bleiben erhalten."
+          }
+        }
+      }
+    },
+    "A new version of the app is available": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Version der App ist da"
+          }
+        }
+      }
+    },
+    "A trip is missing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Fahrt fehlt"
+          }
+        }
+      }
+    },
+    "Account": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konto"
+          }
+        }
+      }
+    },
+    "Accuracy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genauigkeit"
+          }
+        }
+      }
+    },
+    "Add appointment": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termin eintragen"
+          }
+        }
+      }
+    },
+    "Add costs": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kosten eintragen"
+          }
+        }
+      }
+    },
+    "Add trip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrt nachtragen"
+          }
+        }
+      }
+    },
+    "Addresses applied.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adressen übernommen."
+          }
+        }
+      }
+    },
+    "After %lld min standstill": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach %lld min Stillstand"
+          }
+        }
+      }
+    },
+    "After refuelling or charging, just tap the button below.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach dem Tanken oder Laden einfach unten auf den Knopf tippen."
+          }
+        }
+      }
+    },
+    "All": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle"
+          }
+        }
+      }
+    },
+    "All settled": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles ausgeglichen"
+          }
+        }
+      }
+    },
+    "Allow": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlauben"
+          }
+        }
+      }
+    },
+    "Allow location \"Always\"": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standort \"Immer\" erlauben"
+          }
+        }
+      }
+    },
+    "Allow location access first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuerst den Standort erlauben."
+          }
+        }
+      }
+    },
+    "Allow location “Always” and Motion & Fitness (the connection test shows what is missing). To start via Bluetooth, set up the Shortcuts automation. If all else fails, start the trip with the big button.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standort auf „Immer“ und Bewegung & Fitness erlauben (der Verbindungstest zeigt, was fehlt). Für den Start über Bluetooth die Kurzbefehl-Automation einrichten. Notfalls die Fahrt mit dem großen Knopf starten."
+          }
+        }
+      }
+    },
+    "Always": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Immer"
+          }
+        }
+      }
+    },
+    "Amount and price will be filled in": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menge und Preis werden dann ausgefüllt"
+          }
+        }
+      }
+    },
+    "Amount in €": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Betrag in €"
+          }
+        }
+      }
+    },
+    "Amount missing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menge fehlt"
+          }
+        }
+      }
+    },
+    "App restarted": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App neu gestartet"
+          }
+        }
+      }
+    },
+    "Applies from the next trip. The trip end is set to when the standstill began. Record provisionally: the Bluetooth automation (“Ask: Are you driving?”) immediately starts a provisional trip; it only counts after “I'm driving”, “No” deletes it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gilt ab der nächsten Fahrt. Das Fahrtende wird auf den Beginn des Stillstands gesetzt. Vorläufig aufzeichnen: Die Bluetooth-Automation („Fragen: Fährst du?“) startet gleich eine vorläufige Fahrt; sie zählt erst nach „Ich fahre“, „Nein“ löscht sie."
+          }
+        }
+      }
+    },
+    "Appointment": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termin"
+          }
+        }
+      }
+    },
+    "Appointments (TÜV, service …)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termine (TÜV, Inspektion …)"
+          }
+        }
+      }
+    },
+    "Are you driving?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fährst du?"
+          }
+        }
+      }
+    },
+    "Arrival": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ankunft"
+          }
+        }
+      }
+    },
+    "Ask: Are you driving?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fragen: Fährst du?"
+          }
+        }
+      }
+    },
+    "At home join the Wi-Fi, on the go turn on Tailscale. Nothing is lost: trips and fill-ups stay on the iPhone and are uploaded later.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuhause ins WLAN, unterwegs Tailscale einschalten. Es geht nichts verloren: Fahrten und Tankungen bleiben auf dem iPhone und werden später hochgeladen."
+          }
+        }
+      }
+    },
+    "At the next fill-up, photograph the odometer or enter the reading by hand; it then applies to the car.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim nächsten Tanken den Tacho fotografieren oder den km-Stand von Hand eintragen, er gilt dann für das Auto."
+          }
+        }
+      }
+    },
+    "Automatic trip end": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisches Fahrtende"
+          }
+        }
+      }
+    },
+    "Average": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durchschnitt"
+          }
+        }
+      }
+    },
+    "Background": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hintergrund"
+          }
+        }
+      }
+    },
+    "Battery": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akku"
+          }
+        }
+      }
+    },
+    "Business": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschäftlich"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
+          }
+        }
+      }
+    },
+    "Car": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto"
+          }
+        }
+      }
+    },
+    "Car wash": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wäsche"
+          }
+        }
+      }
+    },
+    "Change driver": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrer ändern"
+          }
+        }
+      }
+    },
+    "Change password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort ändern"
+          }
+        }
+      }
+    },
+    "Change the waiting time under “Automatic trip end”. In a traffic jam nothing ends as long as the iPhone reports “in car”. A trip that ended too early can be merged with the next one from the trip screen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unter „Automatisches Fahrtende“ die Wartezeit ändern. Im Stau endet nichts, solange das iPhone „im Auto“ meldet. Eine zu früh beendete Fahrt lässt sich in der Fahrt mit der nächsten zusammenlegen."
+          }
+        }
+      }
+    },
+    "Changing the password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort ändern"
+          }
+        }
+      }
+    },
+    "Charge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ladevorgang"
+          }
+        }
+      }
+    },
+    "Charged": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geladen"
+          }
+        }
+      }
+    },
+    "Charged (kWh)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geladen (kWh)"
+          }
+        }
+      }
+    },
+    "Charged at home (free)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuhause geladen (kostenlos)"
+          }
+        }
+      }
+    },
+    "Charged publicly": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffentlich geladen"
+          }
+        }
+      }
+    },
+    "Charging": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geladen"
+          }
+        }
+      }
+    },
+    "Charging costs %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ladekosten %@"
+          }
+        }
+      }
+    },
+    "Charging location": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ladeort"
+          }
+        }
+      }
+    },
+    "Charging station": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ladesäule"
+          }
+        }
+      }
+    },
+    "Check for updates": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach Updates suchen"
+          }
+        }
+      }
+    },
+    "Checking ...": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe ..."
+          }
+        }
+      }
+    },
+    "Choose car": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto wählen"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen"
+          }
+        }
+      }
+    },
+    "Code (12 characters)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code (12 Zeichen)"
+          }
+        }
+      }
+    },
+    "Connect server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server verbinden"
+          }
+        }
+      }
+    },
+    "Connect to server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Server verbinden"
+          }
+        }
+      }
+    },
+    "Connect to the server on your home network. Trips saved only on this iPhone so far will then be uploaded.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit dem Server im Heimnetz verbinden. Bisher nur auf diesem iPhone gespeicherte Fahrten werden danach hochgeladen."
+          }
+        }
+      }
+    },
+    "Connection test": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindungstest"
+          }
+        }
+      }
+    },
+    "Consumption": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbrauch"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter"
+          }
+        }
+      }
+    },
+    "Correct the values in the form before saving. The photo stays attached to the entry and is visible to everyone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werte vor dem Sichern im Formular korrigieren. Das Foto bleibt am Eintrag und ist für alle zu sehen."
+          }
+        }
+      }
+    },
+    "Cost": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kosten"
+          }
+        }
+      }
+    },
+    "Cost per km": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kosten pro km"
+          }
+        }
+      }
+    },
+    "Costs": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kosten"
+          }
+        }
+      }
+    },
+    "Could not read appointments and reservations (older server?).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termine und Reservierungen nicht lesbar (älterer Server?)."
+          }
+        }
+      }
+    },
+    "Create account": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konto anlegen"
+          }
+        }
+      }
+    },
+    "Current password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bisheriges Passwort"
+          }
+        }
+      }
+    },
+    "Date": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datum"
+          }
+        }
+      }
+    },
+    "Date on receipt: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datum vom Beleg: %@"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        }
+      }
+    },
+    "Delete all test trips": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Test-Fahrten löschen"
+          }
+        }
+      }
+    },
+    "Delete all test trips?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Test-Fahrten löschen?"
+          }
+        }
+      }
+    },
+    "Delete trip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrt löschen"
+          }
+        }
+      }
+    },
+    "Delete trip?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrt löschen?"
+          }
+        }
+      }
+    },
+    "Denied": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verboten"
+          }
+        }
+      }
+    },
+    "Denied. In a traffic jam the trip may then end after the standstill time.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgelehnt. Im Stau kann die Fahrt dann nach der Stillstandszeit enden."
+          }
+        }
+      }
+    },
+    "Denied. Please choose \"While Using the App\" under Location in the iOS Settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgelehnt. Bitte in den iOS-Einstellungen unter Standort \"Beim Verwenden der App\" wählen."
+          }
+        }
+      }
+    },
+    "Departure": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abfahrt"
+          }
+        }
+      }
+    },
+    "Destination": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel"
+          }
+        }
+      }
+    },
+    "Detects traffic jams: as long as you are sitting in the car, the trip does not end automatically.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erkennt Stau: Solange du im Auto sitzt, endet die Fahrt nicht automatisch."
+          }
+        }
+      }
+    },
+    "Device": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerät"
+          }
+        }
+      }
+    },
+    "Discarded": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verworfen"
+          }
+        }
+      }
+    },
+    "Distance": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strecke"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
+          }
+        }
+      }
+    },
+    "Drive type": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrieb"
+          }
+        }
+      }
+    },
+    "Driven %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefahren %@"
+          }
+        }
+      }
+    },
+    "Driven: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefahren: %@"
+          }
+        }
+      }
+    },
+    "Driver": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrer"
+          }
+        }
+      }
+    },
+    "Driving": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fährt"
+          }
+        }
+      }
+    },
+    "Due on": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fällig am"
+          }
+        }
+      }
+    },
+    "Duration": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dauer"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bearbeiten"
+          }
+        }
+      }
+    },
+    "Edit trip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrt bearbeiten"
+          }
+        }
+      }
+    },
+    "Electric": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elektro"
+          }
+        }
+      }
+    },
+    "Email": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-Mail"
+          }
+        }
+      }
+    },
+    "End": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ende"
+          }
+        }
+      }
+    },
+    "End trip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrt beenden"
+          }
+        }
+      }
+    },
+    "End trip?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrt beenden?"
+          }
+        }
+      }
+    },
+    "Ends the current trip.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beendet die laufende Fahrt."
+          }
+        }
+      }
+    },
+    "Enter odometer reading": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tacho-Stand eintragen"
+          }
+        }
+      }
+    },
+    "Everything is on the server. To sign in again you will need your email and password.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles ist auf dem Server. Zum Anmelden brauchst du danach wieder E-Mail und Passwort."
+          }
+        }
+      }
+    },
+    "Everything is saved on the iPhone and uploaded later. Tap to try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles wird auf dem iPhone gespeichert und später übertragen. Tippen: erneut versuchen."
+          }
+        }
+      }
+    },
+    "Export diagnostics": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnose exportieren"
+          }
+        }
+      }
+    },
+    "Fahrtenbuch diagnostics": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrtenbuch Diagnose"
+          }
+        }
+      }
+    },
+    "Fill-up": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tankvorgang"
+          }
+        }
+      }
+    },
+    "First part": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erster Teil"
+          }
+        }
+      }
+    },
+    "First tap the car you are driving above.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuerst oben das Auto antippen, mit dem du fährst."
+          }
+        }
+      }
+    },
+    "Fixed price per km (optional)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fester Preis pro km (optional)"
+          }
+        }
+      }
+    },
+    "For route, distance and speed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für Strecke, Kilometer und Geschwindigkeit."
+          }
+        }
+      }
+    },
+    "Forgot a trip? %@–%@ → Add it": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrt vergessen? %@–%@ → Nachtragen"
+          }
+        }
+      }
+    },
+    "Forgot password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort vergessen"
+          }
+        }
+      }
+    },
+    "Forgot your current password? The admin can reset it on the server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bisheriges Passwort vergessen? Admin kann es auf dem Server neu setzen."
+          }
+        }
+      }
+    },
+    "Forgot your password? The admin can show you a reset code on the display or in the admin UI. Scan or type it in above.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort vergessen? Admin zeigt dir am Display oder in der Admin-Oberfläche einen Code zum Zurücksetzen. Oben scannen oder eintippen."
+          }
+        }
+      }
+    },
+    "Found: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefunden: %@"
+          }
+        }
+      }
+    },
+    "From": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ab"
+          }
+        }
+      }
+    },
+    "From %lld trips with an odometer reading: GPS %@, odometer %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus %lld Fahrten mit eingetragenem Tacho-Stand: GPS %@, Tacho %@."
+          }
+        }
+      }
+    },
+    "Fuel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanken"
+          }
+        }
+      }
+    },
+    "Fuel & charging": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanken und Laden"
+          }
+        }
+      }
+    },
+    "Fuel costs %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getankt %@"
+          }
+        }
+      }
+    },
+    "Full tank": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollgetankt"
+          }
+        }
+      }
+    },
+    "GPS points": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPS-Punkte"
+          }
+        }
+      }
+    },
+    "GPS vs. odometer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPS gegenüber Tacho"
+          }
+        }
+      }
+    },
+    "Gaps over 60 s": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lücken über 60 s"
+          }
+        }
+      }
+    },
+    "Help": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hilfe"
+          }
+        }
+      }
+    },
+    "Home": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuhause"
+          }
+        }
+      }
+    },
+    "Home network": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heimnetz"
+          }
+        }
+      }
+    },
+    "Home network, e.g. http://fahrtenbuch.local:8090": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heimnetz, z. B. http://fahrtenbuch.local:8090"
+          }
+        }
+      }
+    },
+    "I was a passenger": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich bin mitgefahren"
+          }
+        }
+      }
+    },
+    "I wasn't on this trip after all": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich war doch nicht dabei"
+          }
+        }
+      }
+    },
+    "I'm driving": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich fahre"
+          }
+        }
+      }
+    },
+    "In the login screen tap “Scan QR code” or type in the code:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Login „QR-Code scannen“ oder den Code eintippen:"
+          }
+        }
+      }
+    },
+    "Installed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installiert"
+          }
+        }
+      }
+    },
+    "Insurance": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versicherung"
+          }
+        }
+      }
+    },
+    "Invalid server address": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ungültige Server-Adresse"
+          }
+        }
+      }
+    },
+    "Invitation": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einladung"
+          }
+        }
+      }
+    },
+    "Invitation detected. Enter name, email and password.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einladung erkannt. Name, E-Mail und Passwort eintragen."
+          }
+        }
+      }
+    },
+    "Invitation failed. Are you connected to the home server?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einladung ging nicht. Mit dem Heim-Server verbunden?"
+          }
+        }
+      }
+    },
+    "Invite family member": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Familienmitglied einladen"
+          }
+        }
+      }
+    },
+    "Is this what the odometer shows?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steht das auf dem Tacho?"
+          }
+        }
+      }
+    },
+    "Joining as a passenger": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitfahren"
+          }
+        }
+      }
+    },
+    "Joining as a passenger requires signing in to the server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitfahren geht nur mit Server-Anmeldung."
+          }
+        }
+      }
+    },
+    "Keep driving": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiterfahren"
+          }
+        }
+      }
+    },
+    "Kilometres": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilometer"
+          }
+        }
+      }
+    },
+    "Kilometres must not be negative": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilometer dürfen nicht negativ sein"
+          }
+        }
+      }
+    },
+    "Kilometres per month": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilometer pro Monat"
+          }
+        }
+      }
+    },
+    "Last month": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzter Monat"
+          }
+        }
+      }
+    },
+    "Later": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Später"
+          }
+        }
+      }
+    },
+    "Leave empty to calculate the price from the charging data.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer lassen, dann wird der Preis aus den Ladedaten berechnet."
+          }
+        }
+      }
+    },
+    "Leave empty to calculate the price from the fuel data.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer lassen, dann wird der Preis aus den Tankdaten berechnet."
+          }
+        }
+      }
+    },
+    "Let's go": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los geht's"
+          }
+        }
+      }
+    },
+    "Litres": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liter"
+          }
+        }
+      }
+    },
+    "Loading receipt …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beleg wird geladen …"
+          }
+        }
+      }
+    },
+    "Location": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standort"
+          }
+        }
+      }
+    },
+    "Location access is missing. Please allow it in Settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standortzugriff fehlt. Bitte in den Einstellungen erlauben."
+          }
+        }
+      }
+    },
+    "Location always": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standort immer"
+          }
+        }
+      }
+    },
+    "Location always %@, background allowed %@, low power mode %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standort immer %@, Hintergrund erlaubt %@, Energiesparen %@"
+          }
+        }
+      }
+    },
+    "Login": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugang"
+          }
+        }
+      }
+    },
+    "Map": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karte"
+          }
+        }
+      }
+    },
+    "Me": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich"
+          }
+        }
+      }
+    },
+    "Measured by GPS": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPS gemessen"
+          }
+        }
+      }
+    },
+    "Merge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusammenlegen"
+          }
+        }
+      }
+    },
+    "Merge trips?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrten zusammenlegen?"
+          }
+        }
+      }
+    },
+    "Merge with next trip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit nächster Fahrt zusammenlegen"
+          }
+        }
+      }
+    },
+    "Month": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monat"
+          }
+        }
+      }
+    },
+    "More than %lld at once is implausible": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr als %lld auf einmal ist unplausibel"
+          }
+        }
+      }
+    },
+    "More than %lld € per unit is implausible": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr als %lld € pro Einheit ist unplausibel"
+          }
+        }
+      }
+    },
+    "Motion": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewegung"
+          }
+        }
+      }
+    },
+    "Motion %@, notifications %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewegung %@, Benachrichtigungen %@"
+          }
+        }
+      }
+    },
+    "Must be greater than the starting reading (%@)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muss größer als der Start-Stand (%@) sein"
+          }
+        }
+      }
+    },
+    "New password (at least 8 characters)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Passwort (mindestens 8 Zeichen)"
+          }
+        }
+      }
+    },
+    "New password (min. 8 characters)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Passwort (mind. 8 Zeichen)"
+          }
+        }
+      }
+    },
+    "New receipt photo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Belegfoto"
+          }
+        }
+      }
+    },
+    "New trips and fill-ups are marked as tests: they do not count in statistics, odometer or display and get a diagnostics log (battery, GPS, background, sync). The recording rate only keeps route points at the set distance.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Fahrten und Tankungen werden als Test markiert: sie zählen nicht in Statistik, km-Stand und Display und bekommen eine Diagnose (Akku, GPS, Hintergrund, Sync). Die Aufnahme-Rate nimmt für die Strecke nur Punkte im eingestellten Abstand."
+          }
+        }
+      }
+    },
+    "New version %@: open SideStore": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Version %@: SideStore öffnen"
+          }
+        }
+      }
+    },
+    "No": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nein"
+          }
+        }
+      }
+    },
+    "No QR code detected. Move closer or type in the code.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein QR-Code erkannt. Näher rangehen oder den Code eintippen."
+          }
+        }
+      }
+    },
+    "No car": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Auto"
+          }
+        }
+      }
+    },
+    "No cars yet. Please sync using the button at the top right.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Autos. Bitte oben rechts synchronisieren."
+          }
+        }
+      }
+    },
+    "No connection to the home server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Verbindung zum Heim-Server"
+          }
+        }
+      }
+    },
+    "No connection to the home server. Please try again on your home Wi-Fi.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Verbindung zum Heim-Server. Bitte zuhause im WLAN versuchen."
+          }
+        }
+      }
+    },
+    "No diagnostics saved.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Diagnose gespeichert."
+          }
+        }
+      }
+    },
+    "No fill-ups or charges yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nichts getankt oder geladen"
+          }
+        }
+      }
+    },
+    "No next trip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine nächste Fahrt"
+          }
+        }
+      }
+    },
+    "No number detected": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Zahl erkannt"
+          }
+        }
+      }
+    },
+    "No routes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Strecken"
+          }
+        }
+      }
+    },
+    "No server found. Enter the address manually.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Server gefunden. Adresse von Hand eintragen."
+          }
+        }
+      }
+    },
+    "No test entries found": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Test-Einträge vorhanden"
+          }
+        }
+      }
+    },
+    "No trip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Fahrt"
+          }
+        }
+      }
+    },
+    "No trips for this filter": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Fahrten für diesen Filter"
+          }
+        }
+      }
+    },
+    "No trips this month": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Fahrten in diesem Monat"
+          }
+        }
+      }
+    },
+    "No trips yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Fahrten"
+          }
+        }
+      }
+    },
+    "No, type it in myself": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nein, selbst eintippen"
+          }
+        }
+      }
+    },
+    "Not a trip, hide": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Fahrt, ausblenden"
+          }
+        }
+      }
+    },
+    "Not asked": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht gefragt"
+          }
+        }
+      }
+    },
+    "Not connected to the server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht mit dem Server verbunden."
+          }
+        }
+      }
+    },
+    "Not counted in statistics, odometer or display.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zählt nicht in Statistik, km-Stand und Display."
+          }
+        }
+      }
+    },
+    "Note": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notiz"
+          }
+        }
+      }
+    },
+    "Note (optional)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notiz (optional)"
+          }
+        }
+      }
+    },
+    "Nothing readable was found in the photo. It will still be saved as the receipt. Please type in the amount and price yourself.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf dem Foto war nichts lesbar. Das Foto wird trotzdem als Beleg gespeichert. Bitte Menge und Preis selbst eintippen."
+          }
+        }
+      }
+    },
+    "Odometer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilometerstand"
+          }
+        }
+      }
+    },
+    "Odometer at end": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "km-Stand Ende"
+          }
+        }
+      }
+    },
+    "Odometer at start": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "km-Stand Start"
+          }
+        }
+      }
+    },
+    "Odometer check": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tacho-Abgleich"
+          }
+        }
+      }
+    },
+    "Odometer reading at end": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tacho am Ende"
+          }
+        }
+      }
+    },
+    "Odometer reading is implausible": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilometerstand ist unplausibel"
+          }
+        }
+      }
+    },
+    "Odometer reading missing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilometerstand fehlt"
+          }
+        }
+      }
+    },
+    "Odometer: %@, GPS: %@ (%@%@ %%)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tacho: %@, GPS: %@ (%@%@ %%)"
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am"
+          }
+        }
+      }
+    },
+    "Only %@ can edit this trip.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur %@ kann diese Fahrt bearbeiten."
+          }
+        }
+      }
+    },
+    "Only full tanks count towards consumption": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur volle Tankungen zählen für den Verbrauch"
+          }
+        }
+      }
+    },
+    "Only on this iPhone": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur auf diesem iPhone"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen öffnen"
+          }
+        }
+      }
+    },
+    "Open SideStore": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SideStore öffnen"
+          }
+        }
+      }
+    },
+    "Open iOS Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS-Einstellungen öffnen"
+          }
+        }
+      }
+    },
+    "Or one of these numbers:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oder eine dieser Zahlen:"
+          }
+        }
+      }
+    },
+    "Or pick a photo from the library": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oder ein Foto aus der Galerie nehmen"
+          }
+        }
+      }
+    },
+    "Other": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonstiges"
+          }
+        }
+      }
+    },
+    "Other costs (repairs, parking …)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonstige Kosten (Werkstatt, Parken …)"
+          }
+        }
+      }
+    },
+    "Paid": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezahlt"
+          }
+        }
+      }
+    },
+    "Parking": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parken"
+          }
+        }
+      }
+    },
+    "Passengers": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitfahrer"
+          }
+        }
+      }
+    },
+    "Password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort"
+          }
+        }
+      }
+    },
+    "Permissions": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berechtigungen"
+          }
+        }
+      }
+    },
+    "Petrol": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benzin"
+          }
+        }
+      }
+    },
+    "Petrol station": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tankstelle"
+          }
+        }
+      }
+    },
+    "Photograph charging receipt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ladebeleg fotografieren"
+          }
+        }
+      }
+    },
+    "Photograph fuel receipt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tankbeleg fotografieren"
+          }
+        }
+      }
+    },
+    "Photograph the odometer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "km-Stand vom Tacho fotografieren"
+          }
+        }
+      }
+    },
+    "Please choose \"Always\" or \"While Using the App\" under \"Location\" in Settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitte in den Einstellungen bei \"Standort\" \"Immer\" oder \"Beim Verwenden der App\" wählen."
+          }
+        }
+      }
+    },
+    "Please choose a car": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitte ein Auto wählen"
+          }
+        }
+      }
+    },
+    "Please choose a car in the app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitte in der App ein Auto wählen."
+          }
+        }
+      }
+    },
+    "Please enter an amount between 0 and 50,000 €": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitte einen Betrag zwischen 0 und 50 000 € eingeben"
+          }
+        }
+      }
+    },
+    "Please enter the odometer reading at start and end": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitte km-Stand am Start und am Ende eintragen"
+          }
+        }
+      }
+    },
+    "Please move closer to the odometer, photograph it straight on and watch out for reflections. The odometer reading must be visible on the display (ignition on).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitte näher an den Tacho gehen, gerade von vorne fotografieren und auf Spiegelungen achten. Der km-Stand muss im Display zu sehen sein (Zündung an)."
+          }
+        }
+      }
+    },
+    "Please sign in to the app first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitte zuerst in der App anmelden."
+          }
+        }
+      }
+    },
+    "Please turn on \"Precise Location\", otherwise the route will be inaccurate.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitte \"Genauer Standort\" einschalten, sonst wird die Strecke ungenau."
+          }
+        }
+      }
+    },
+    "Port 8091 is not responding, so updates will not work.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Port 8091 antwortet nicht, Updates gehen dann nicht."
+          }
+        }
+      }
+    },
+    "Price per %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preis pro %@"
+          }
+        }
+      }
+    },
+    "Price per kWh": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preis pro kWh"
+          }
+        }
+      }
+    },
+    "Price per km (fixed)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preis pro km (fest)"
+          }
+        }
+      }
+    },
+    "Price per litre": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preis pro Liter"
+          }
+        }
+      }
+    },
+    "Private": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privat"
+          }
+        }
+      }
+    },
+    "Public": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffentlich"
+          }
+        }
+      }
+    },
+    "Purpose": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweck"
+          }
+        }
+      }
+    },
+    "QR code from Photos": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR-Code aus den Fotos"
+          }
+        }
+      }
+    },
+    "QR code not possible": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR-Code nicht möglich"
+          }
+        }
+      }
+    },
+    "QR code or code": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR-Code oder Code"
+          }
+        }
+      }
+    },
+    "Reading odometer ...": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tacho wird gelesen ..."
+          }
+        }
+      }
+    },
+    "Reading receipt ...": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beleg wird gelesen ..."
+          }
+        }
+      }
+    },
+    "Receipt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beleg"
+          }
+        }
+      }
+    },
+    "Receipt not loaded": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beleg nicht geladen"
+          }
+        }
+      }
+    },
+    "Receipt photo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belegfoto"
+          }
+        }
+      }
+    },
+    "Recent trips": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte Fahrten"
+          }
+        }
+      }
+    },
+    "Record provisionally from shortcut": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Kurzbefehl vorläufig aufzeichnen"
+          }
+        }
+      }
+    },
+    "Recorded automatically. It only counts once you confirm it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisch aufgezeichnet. Sie zählt erst, wenn du sie bestätigst."
+          }
+        }
+      }
+    },
+    "Recording": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufnahme"
+          }
+        }
+      }
+    },
+    "Recording rate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufnahme-Rate"
+          }
+        }
+      }
+    },
+    "Refuelled": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getankt"
+          }
+        }
+      }
+    },
+    "Repairs": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werkstatt"
+          }
+        }
+      }
+    },
+    "Repeat new password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Passwort wiederholen"
+          }
+        }
+      }
+    },
+    "Report a problem": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Problem melden"
+          }
+        }
+      }
+    },
+    "Reserve": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reservieren"
+          }
+        }
+      }
+    },
+    "Reserve car": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto reservieren"
+          }
+        }
+      }
+    },
+    "Reset code detected. Enter a new password.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code zum Zurücksetzen erkannt. Neues Passwort eintragen."
+          }
+        }
+      }
+    },
+    "Route": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strecke"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichern"
+          }
+        }
+      }
+    },
+    "Saved": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeichert"
+          }
+        }
+      }
+    },
+    "Saving": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichern"
+          }
+        }
+      }
+    },
+    "Scan QR code": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR-Code scannen"
+          }
+        }
+      }
+    },
+    "Search for server on Wi-Fi": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server im WLAN suchen"
+          }
+        }
+      }
+    },
+    "Searching Wi-Fi ...": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche im WLAN ..."
+          }
+        }
+      }
+    },
+    "Second part": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweiter Teil"
+          }
+        }
+      }
+    },
+    "Send": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senden"
+          }
+        }
+      }
+    },
+    "Sending failed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senden ging nicht."
+          }
+        }
+      }
+    },
+    "Sent, thank you!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesendet, danke!"
+          }
+        }
+      }
+    },
+    "Server addresses": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server-Adressen"
+          }
+        }
+      }
+    },
+    "Server unreachable": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server nicht erreichbar"
+          }
+        }
+      }
+    },
+    "Server unreachable.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server nicht erreichbar."
+          }
+        }
+      }
+    },
+    "Server unreachable. Check the address and Wi-Fi.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server nicht erreichbar. Adresse und WLAN prüfen."
+          }
+        }
+      }
+    },
+    "Server unreachable. Check the addresses, Wi-Fi and Tailscale.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server nicht erreichbar. Adressen, WLAN und Tailscale prüfen."
+          }
+        }
+      }
+    },
+    "Server unreachable. What to do: at home join the Wi-Fi, on the go turn on Tailscale. Nothing is lost, the app uploads later.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server nicht erreichbar. Was tun: Zuhause ins WLAN, unterwegs Tailscale einschalten. Es geht nichts verloren, die App lädt später hoch."
+          }
+        }
+      }
+    },
+    "Service": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspektion"
+          }
+        }
+      }
+    },
+    "Set password and sign in": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort setzen und anmelden"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen"
+          }
+        }
+      }
+    },
+    "Settings → Fahrtenbuch → Location → “Always”.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen → Fahrtenbuch → Standort → „Immer“."
+          }
+        }
+      }
+    },
+    "Settle up": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgleich"
+          }
+        }
+      }
+    },
+    "Settlement": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrechnung"
+          }
+        }
+      }
+    },
+    "Settlement %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrechnung %@"
+          }
+        }
+      }
+    },
+    "Share = your own km times the car's cost per km. The cost per km comes from the latest fill-ups or charges, or from the fixed price in Settings. Charging at home counts as free.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anteil = eigene km mal Kosten pro km des Autos. Die Kosten pro km kommen aus den letzten Tank- oder Ladevorgängen oder aus dem festen Preis in den Einstellungen. Laden zuhause zählt als kostenlos."
+          }
+        }
+      }
+    },
+    "Share at home": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anteil zuhause"
+          }
+        }
+      }
+    },
+    "Shows a notification with “I'm driving” and “No”. For the automation when connecting to the car's Bluetooth.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt eine Mitteilung mit „Ich fahre“ und „Nein“. Für die Automation beim Verbinden mit dem Auto-Bluetooth."
+          }
+        }
+      }
+    },
+    "SideStore could not be opened. Please tap SideStore on the Home Screen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SideStore ließ sich nicht öffnen. Bitte SideStore auf dem Home-Bildschirm antippen."
+          }
+        }
+      }
+    },
+    "SideStore source": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SideStore-Quelle"
+          }
+        }
+      }
+    },
+    "Sign in": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmelden"
+          }
+        }
+      }
+    },
+    "Sign in again under Account at the top. Forgot your password: on the display under More > Forgot password (with PIN), or ask the admin.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oben unter Konto neu anmelden. Passwort vergessen: am Display unter Mehr > Passwort vergessen (mit PIN) oder beim Admin."
+          }
+        }
+      }
+    },
+    "Sign out": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abmelden"
+          }
+        }
+      }
+    },
+    "Sign out anyway": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trotzdem abmelden"
+          }
+        }
+      }
+    },
+    "Sign out?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abmelden?"
+          }
+        }
+      }
+    },
+    "Signed in as": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angemeldet als"
+          }
+        }
+      }
+    },
+    "Signed out": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmeldung abgelaufen"
+          }
+        }
+      }
+    },
+    "Signed out. Tap the red notice at the top to sign in again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmeldung abgelaufen. Oben auf den roten Hinweis tippen, um dich neu anzumelden."
+          }
+        }
+      }
+    },
+    "Signed out. What to do: sign in again in Settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmeldung abgelaufen. Was tun: In den Einstellungen neu anmelden."
+          }
+        }
+      }
+    },
+    "Signing in": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmelden"
+          }
+        }
+      }
+    },
+    "So the widget, Control Center and Shortcuts can start trips without opening the app. Choose \"Change to Always Allow\" in the prompt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Damit Widget, Kontrollzentrum und Kurzbefehle Fahrten auch ohne geöffnete App starten. Im Fenster \"Zu Immer ändern\" wählen."
+          }
+        }
+      }
+    },
+    "Someone else drove": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jemand anderes ist gefahren"
+          }
+        }
+      }
+    },
+    "Something else is wrong": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etwas anderes stimmt nicht"
+          }
+        }
+      }
+    },
+    "Split": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teilen"
+          }
+        }
+      }
+    },
+    "Split trip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrt teilen"
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starten"
+          }
+        }
+      }
+    },
+    "Start %@, end %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start %@, Ende %@"
+          }
+        }
+      }
+    },
+    "Start and end a trip with one tap.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrt mit einem Tipp starten und beenden."
+          }
+        }
+      }
+    },
+    "Start trip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrt starten"
+          }
+        }
+      }
+    },
+    "Start: %@. The distance driven will then come from the odometer instead of GPS.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start: %@. Die gefahrenen km kommen dann vom Tacho statt vom GPS."
+          }
+        }
+      }
+    },
+    "Starts or stops trip recording.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startet oder beendet die Fahrtaufzeichnung."
+          }
+        }
+      }
+    },
+    "Starts recording with the most recently chosen car.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startet die Aufzeichnung mit dem zuletzt gewählten Auto."
+          }
+        }
+      }
+    },
+    "Statistics": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistik"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beenden"
+          }
+        }
+      }
+    },
+    "Stopped for %@, ends automatically after %lld min": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steht seit %@, endet automatisch nach %lld min"
+          }
+        }
+      }
+    },
+    "Stopped for %@, traffic jam detected: trip continues": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steht seit %@, Stau erkannt: Fahrt läuft weiter"
+          }
+        }
+      }
+    },
+    "Sync": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisation"
+          }
+        }
+      }
+    },
+    "Sync at end": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync beim Ende"
+          }
+        }
+      }
+    },
+    "Sync first": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erst synchronisieren"
+          }
+        }
+      }
+    },
+    "Sync now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt synchronisieren"
+          }
+        }
+      }
+    },
+    "Syncing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgleichen"
+          }
+        }
+      }
+    },
+    "TEST MODE: new trips and fill-ups are not counted. Turn it off in Settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TEST-MODUS: neue Fahrten und Tankungen zählen nicht mit. Ausschalten in den Einstellungen."
+          }
+        }
+      }
+    },
+    "Tailscale (optional), e.g. http://100.x.y.z:8090": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale (optional), z. B. http://100.x.y.z:8090"
+          }
+        }
+      }
+    },
+    "Take photo again": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nochmal fotografieren"
+          }
+        }
+      }
+    },
+    "Taken from the receipt. Please quickly compare the numbers with the receipt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vom Beleg übernommen. Bitte die Zahlen kurz mit dem Beleg vergleichen."
+          }
+        }
+      }
+    },
+    "Tap to enlarge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antippen zum Vergrößern"
+          }
+        }
+      }
+    },
+    "Tap to sign in again. Your trips stay on the iPhone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen, um dich neu anzumelden. Deine Fahrten bleiben auf dem iPhone."
+          }
+        }
+      }
+    },
+    "Tax": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steuer"
+          }
+        }
+      }
+    },
+    "Test connection": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindung testen"
+          }
+        }
+      }
+    },
+    "Test mode": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test-Modus"
+          }
+        }
+      }
+    },
+    "Test mode: saved as a test and not counted anywhere.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test-Modus: wird als Test gespeichert und zählt nirgends mit."
+          }
+        }
+      }
+    },
+    "Test trip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test-Fahrt"
+          }
+        }
+      }
+    },
+    "Test trip %@, %@, %@\n": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test-Fahrt %@, %@, %@\n"
+          }
+        }
+      }
+    },
+    "That": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das"
+          }
+        }
+      }
+    },
+    "The admin will see the report along with the app version and device.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Admin sieht die Meldung mit App-Version und Gerät."
+          }
+        }
+      }
+    },
+    "The app is recording provisionally. “I'm driving” confirms, “No” deletes the trip.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App zeichnet vorläufig auf. „Ich fahre“ bestätigt, „Nein“ löscht die Fahrt."
+          }
+        }
+      }
+    },
+    "The app is up to date.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App ist aktuell."
+          }
+        }
+      }
+    },
+    "The code has 12 characters.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Code hat 12 Zeichen."
+          }
+        }
+      }
+    },
+    "The cost of this trip is shared by %lld people; the km count for the driver.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Kosten der Fahrt teilen sich %lld Personen, die km zählen beim Fahrer."
+          }
+        }
+      }
+    },
+    "The current password is wrong.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das bisherige Passwort stimmt nicht."
+          }
+        }
+      }
+    },
+    "The end is before the start": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Ende liegt vor dem Start"
+          }
+        }
+      }
+    },
+    "The file is too large. What to do: take the photo again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei ist zu groß. Was tun: Foto erneut aufnehmen."
+          }
+        }
+      }
+    },
+    "The home network address is tried first, then Tailscale.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuerst wird die Heimnetz-Adresse versucht, danach Tailscale."
+          }
+        }
+      }
+    },
+    "The new password must be different from the current one.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das neue Passwort muss sich vom bisherigen unterscheiden."
+          }
+        }
+      }
+    },
+    "The new password needs at least 8 characters.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das neue Passwort braucht mindestens 8 Zeichen."
+          }
+        }
+      }
+    },
+    "The photo could not be opened. Please try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Foto ließ sich nicht öffnen. Bitte noch einmal versuchen."
+          }
+        }
+      }
+    },
+    "The photo could not be saved. Please try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Foto ließ sich nicht speichern. Bitte noch einmal versuchen."
+          }
+        }
+      }
+    },
+    "The receipt was read incorrectly": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Beleg wurde falsch erkannt"
+          }
+        }
+      }
+    },
+    "The server has a problem right now. What to do: try again later, otherwise use “Report a problem” in Settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server hat gerade ein Problem. Was tun: Später erneut, sonst unter Einstellungen „Problem melden“."
+          }
+        }
+      }
+    },
+    "The time at the split point is estimated from the distance and can be edited afterwards.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Uhrzeit am Teilpunkt wird anhand der Strecke geschätzt und lässt sich danach bearbeiten."
+          }
+        }
+      }
+    },
+    "The trip does not end, or ends too early": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Fahrt endet nicht oder zu früh"
+          }
+        }
+      }
+    },
+    "The trip does not start by itself": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Fahrt startet nicht von selbst"
+          }
+        }
+      }
+    },
+    "The trip from %@ (%@) will be appended to this one.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Fahrt ab %@ (%@) wird an diese angehängt."
+          }
+        }
+      }
+    },
+    "The trip is in the future": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Fahrt liegt in der Zukunft"
+          }
+        }
+      }
+    },
+    "The trip then belongs to this person and counts for them. Only they can change it back.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Fahrt gehört dann dieser Person und zählt dort. Zurück geht es nur über sie."
+          }
+        }
+      }
+    },
+    "The trip will be saved.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Fahrt wird gespeichert."
+          }
+        }
+      }
+    },
+    "The trip will disappear on all devices.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Fahrt verschwindet auf allen Geräten."
+          }
+        }
+      }
+    },
+    "The two new passwords do not match.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die beiden neuen Passwörter sind nicht gleich."
+          }
+        }
+      }
+    },
+    "There are no recorded routes for this selection.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für diese Auswahl gibt es keine aufgezeichneten Routen."
+          }
+        }
+      }
+    },
+    "There is no later trip of yours with this car.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es gibt keine spätere eigene Fahrt mit diesem Auto."
+          }
+        }
+      }
+    },
+    "Thinned out": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgedünnt"
+          }
+        }
+      }
+    },
+    "This is not a Fahrtenbuch code.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ist kein Fahrtenbuch-Code."
+          }
+        }
+      }
+    },
+    "This month": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Monat"
+          }
+        }
+      }
+    },
+    "This trip has no route; the distance is split proportionally.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Fahrt hat keine Route, die Strecke wird anteilig aufgeteilt."
+          }
+        }
+      }
+    },
+    "This year": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Jahr"
+          }
+        }
+      }
+    },
+    "Time": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeit"
+          }
+        }
+      }
+    },
+    "To": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach"
+          }
+        }
+      }
+    },
+    "To record trips reliably, the app needs access to your location. Everything stays on your iPhone until you connect a server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Damit Fahrten zuverlässig aufgezeichnet werden, braucht die App Zugriff auf deinen Standort. Alles bleibt auf deinem iPhone, solange du keinen Server verbindest."
+          }
+        }
+      }
+    },
+    "Toggle trip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrt umschalten"
+          }
+        }
+      }
+    },
+    "Top speed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Höchstgeschwindigkeit"
+          }
+        }
+      }
+    },
+    "Total": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamt"
+          }
+        }
+      }
+    },
+    "Total for the year": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamt im Jahr"
+          }
+        }
+      }
+    },
+    "Total in euros": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamt in Euro"
+          }
+        }
+      }
+    },
+    "Total in euros (%@)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamt in Euro (%@)"
+          }
+        }
+      }
+    },
+    "Trip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrt"
+          }
+        }
+      }
+    },
+    "Trip running": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrt läuft"
+          }
+        }
+      }
+    },
+    "Trips": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrten"
+          }
+        }
+      }
+    },
+    "Trips started on any device appear here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestartete Fahrten aller Geräte erscheinen hier."
+          }
+        }
+      }
+    },
+    "Type": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Art"
+          }
+        }
+      }
+    },
+    "Type it in myself": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selbst eintippen"
+          }
+        }
+      }
+    },
+    "Tyres": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reifen"
+          }
+        }
+      }
+    },
+    "Until": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis"
+          }
+        }
+      }
+    },
+    "Updates come via SideStore. LocalDevVPN must be turned on for this. All trips are kept when updating.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates kommen über SideStore. LocalDevVPN muss dabei eingeschaltet sein. Alle Fahrten bleiben beim Aktualisieren erhalten."
+          }
+        }
+      }
+    },
+    "Use “Add trip” under Trips. If the iPhone detected a car journey, the home screen shows “Forgot a trip?” with the times.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unter Fahrten „Nachtragen“. Hat das iPhone eine Autofahrt erkannt, steht auf der Startseite „Fahrt vergessen?“ mit den Uhrzeiten."
+          }
+        }
+      }
+    },
+    "Valid for 24 hours and only once.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gilt 24 Stunden und nur einmal."
+          }
+        }
+      }
+    },
+    "Values": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werte"
+          }
+        }
+      }
+    },
+    "Vehicles": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrzeuge"
+          }
+        }
+      }
+    },
+    "Version %@, installed: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@, installiert: %@"
+          }
+        }
+      }
+    },
+    "View": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ansicht"
+          }
+        }
+      }
+    },
+    "View receipt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beleg ansehen"
+          }
+        }
+      }
+    },
+    "Was this your trip?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "War das deine Fahrt?"
+          }
+        }
+      }
+    },
+    "Welcome": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Willkommen"
+          }
+        }
+      }
+    },
+    "What happened?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was ist passiert?"
+          }
+        }
+      }
+    },
+    "While using": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Verwenden"
+          }
+        }
+      }
+    },
+    "Who drove?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wer ist gefahren?"
+          }
+        }
+      }
+    },
+    "With \"Always\" the widget, Control Center and Shortcuts can start a trip without opening the app. To start via Bluetooth: Shortcuts > Automation > Bluetooth > choose car > “Run Immediately” > action “Ask: Are you driving?” (asks first, never starts silently) or “Start trip”.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit \"Immer\" können Widget, Kontrollzentrum und Kurzbefehle eine Fahrt auch ohne geöffnete App starten. Für den Start per Bluetooth: Kurzbefehle > Automation > Bluetooth > Auto wählen > „Sofort ausführen“ > Aktion „Fragen: Fährst du?“ (fragt erst, startet nie still) oder „Fahrt starten“."
+          }
+        }
+      }
+    },
+    "Without a server all trips stay on this device. After connecting they are assigned to your account and shared with the family.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Server bleiben alle Fahrten auf diesem Gerät. Nach dem Verbinden werden sie dem Konto zugeordnet und mit der Familie geteilt."
+          }
+        }
+      }
+    },
+    "Without a server connection only your own photos are available.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Verbindung zum Server gibt es nur eigene Fotos."
+          }
+        }
+      }
+    },
+    "Without receipt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Beleg"
+          }
+        }
+      }
+    },
+    "Wrong email or password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-Mail oder Passwort falsch"
+          }
+        }
+      }
+    },
+    "Wrong odometer reading": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falscher km-Stand"
+          }
+        }
+      }
+    },
+    "Year": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jahr"
+          }
+        }
+      }
+    },
+    "Yes, correct": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja, stimmt"
+          }
+        }
+      }
+    },
+    "Yes, end it": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja, beenden"
+          }
+        }
+      }
+    },
+    "Yes, that was my trip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja, das war meine Fahrt"
+          }
+        }
+      }
+    },
+    "You are still using the initial password everyone received. Please set your own now.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du nutzt noch das Start-Passwort, das alle bekommen haben. Bitte lege jetzt ein eigenes fest."
+          }
+        }
+      }
+    },
+    "You can grant missing permissions later under Settings > Permissions.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlende Berechtigungen kannst du später unter Einstellungen > Berechtigungen nachholen."
+          }
+        }
+      }
+    },
+    "You pay %@ %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du zahlst %@ %@"
+          }
+        }
+      }
+    },
+    "Your name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Name"
+          }
+        }
+      }
+    },
+    "Your own password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigenes Passwort"
+          }
+        }
+      }
+    },
+    "Your test trips and test fill-ups will be deleted. Normal entries are kept.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Test-Fahrten und Test-Tankungen werden gelöscht. Normale Einträge bleiben."
+          }
+        }
+      }
+    },
+    "always allowed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "immer erlaubt"
+          }
+        }
+      }
+    },
+    "automatic (GPS lost)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "automatisch (kein GPS mehr)"
+          }
+        }
+      }
+    },
+    "automatic (long gap)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "automatisch (lange Lücke)"
+          }
+        }
+      }
+    },
+    "automatic (standstill)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "automatisch (Stillstand)"
+          }
+        }
+      }
+    },
+    "average %@ m, worst %lld m": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schnitt %@ m, schlechteste %lld m"
+          }
+        }
+      }
+    },
+    "charged": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "geladen"
+          }
+        }
+      }
+    },
+    "ended manually": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "von Hand beendet"
+          }
+        }
+      }
+    },
+    "every %lld m": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alle %lld m"
+          }
+        }
+      }
+    },
+    "free": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kostenlos"
+          }
+        }
+      }
+    },
+    "free (at home)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kostenlos (zuhause)"
+          }
+        }
+      }
+    },
+    "full": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "voll"
+          }
+        }
+      }
+    },
+    "gets %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bekommt %@"
+          }
+        }
+      }
+    },
+    "in %lld days": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in %lld Tagen"
+          }
+        }
+      }
+    },
+    "in 1 day": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in 1 Tag"
+          }
+        }
+      }
+    },
+    "km at end lower than at start": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "km am Ende kleiner als am Start"
+          }
+        }
+      }
+    },
+    "litre": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liter"
+          }
+        }
+      }
+    },
+    "never": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "noch nie"
+          }
+        }
+      }
+    },
+    "no": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nein"
+          }
+        }
+      }
+    },
+    "no address. Enter one under Server addresses.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keine Adresse. Unter Server-Adressen eintragen."
+          }
+        }
+      }
+    },
+    "nobody": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "niemand"
+          }
+        }
+      }
+    },
+    "none": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keine"
+          }
+        }
+      }
+    },
+    "not enough charging data": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zu wenig Ladedaten"
+          }
+        }
+      }
+    },
+    "not enough fuel data": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zu wenig Tankdaten"
+          }
+        }
+      }
+    },
+    "not set. Install the Tailscale app for use on the go.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nicht eingetragen. Für unterwegs Tailscale-App installieren."
+          }
+        }
+      }
+    },
+    "on the road with %@ since %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unterwegs mit %@ seit %@"
+          }
+        }
+      }
+    },
+    "overdue for %lld days": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "seit %lld Tagen fällig"
+          }
+        }
+      }
+    },
+    "overdue for 1 day": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "seit 1 Tag fällig"
+          }
+        }
+      }
+    },
+    "partial": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "teilweise"
+          }
+        }
+      }
+    },
+    "pays %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zahlt %@"
+          }
+        }
+      }
+    },
+    "ready": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bereit"
+          }
+        }
+      }
+    },
+    "running ...": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "läuft ..."
+          }
+        }
+      }
+    },
+    "running since %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "läuft seit %@"
+          }
+        }
+      }
+    },
+    "settled": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ausgeglichen"
+          }
+        }
+      }
+    },
+    "since %@, running": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "seit %@, läuft"
+          }
+        }
+      }
+    },
+    "someone": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jemand"
+          }
+        }
+      }
+    },
+    "still running": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "läuft noch"
+          }
+        }
+      }
+    },
+    "the driver": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "der Fahrer"
+          }
+        }
+      }
+    },
+    "trip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrt"
+          }
+        }
+      }
+    },
+    "trips": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrten"
+          }
+        }
+      }
+    },
+    "unreachable": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nicht erreichbar"
+          }
+        }
+      }
+    },
+    "yes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ja"
+          }
+        }
+      }
+    },
+    "“I'm driving” starts recording. If you are a passenger, just ignore this.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Ich fahre“ startet die Aufzeichnung. Fährst du mit, einfach ignorieren."
+          }
+        }
+      }
+    },
+    "“Report a problem” at the top sends your text with the app version, device and the diagnostics of the last test trip to the server. The admin sees it there.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oben „Problem melden“: schickt deinen Text mit App-Version, Gerät und der Diagnose der letzten Test-Fahrt an den Server, Der Admin sieht ihn dort."
+          }
+        }
+      }
+    },
+    "“Server unreachable”": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Server nicht erreichbar“"
+          }
+        }
+      }
+    },
+    "“Signed out”": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Anmeldung abgelaufen“"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

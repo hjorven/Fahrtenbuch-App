@@ -28,57 +28,57 @@ struct FahrtFormular: View {
     private var mitGps: Bool { (vorhanden?.route.isEmpty == false) }
 
     private var fehler: String? {
-        if fz == nil { return "Bitte ein Auto wählen" }
+        if fz == nil { return String(localized: "Please choose a car") }
         if let f = Plausibel.fahrt(start: start, ende: ende, kmStart: kS, kmEnde: kE) { return f }
-        if !mitGps && kE <= kS { return "Bitte km-Stand am Start und am Ende eintragen" }
+        if !mitGps && kE <= kS { return String(localized: "Please enter the odometer reading at start and end") }
         return nil
     }
 
     var body: some View {
         NavigationStack {
             Form {
-                Section("Auto") {
-                    Picker("Auto", selection: $fahrzeugId) {
+                Section("Car") {
+                    Picker("Car", selection: $fahrzeugId) {
                         ForEach(fahrzeuge) { Text($0.name).tag($0.id) }
                     }
                     .pickerStyle(.inline)
                     .labelsHidden()
                 }
-                Section("Zeit") {
-                    DatePicker("Abfahrt", selection: $start)
-                    DatePicker("Ankunft", selection: $ende, in: start...)
+                Section("Time") {
+                    DatePicker("Departure", selection: $start)
+                    DatePicker("Arrival", selection: $ende, in: start...)
                 }
                 Section {
-                    TextField("km-Stand Start", text: $kmStart).keyboardType(.numberPad)
-                    TextField("km-Stand Ende", text: $kmEnde).keyboardType(.numberPad)
+                    TextField("Odometer at start", text: $kmStart).keyboardType(.numberPad)
+                    TextField("Odometer at end", text: $kmEnde).keyboardType(.numberPad)
                     TachoScanKnopf(bisher: kS > 0 ? kS : (fz?.kmStand ?? 0)) {
                         kmEnde = String($0)
                     }
                 } header: {
-                    Text("Kilometer")
+                    Text("Kilometres")
                 } footer: {
-                    if kE > kS { Text("Gefahren: \(F.km(kE - kS))") }
+                    if kE > kS { Text("Driven: \(F.km(kE - kS))") }
                 }
-                Section("Zweck") {
-                    Picker("Zweck", selection: $zweck) {
+                Section("Purpose") {
+                    Picker("Purpose", selection: $zweck) {
                         ForEach(F.zwecke, id: \.0) { Text($0.1).tag($0.0) }
                     }
                     .pickerStyle(.segmented)
                 }
-                Section("Strecke") {
-                    TextField("Von", text: $startOrt)
-                    TextField("Nach", text: $zielOrt)
-                    TextField("Notiz", text: $notiz, axis: .vertical)
+                Section("Route") {
+                    TextField("From", text: $startOrt)
+                    TextField("To", text: $zielOrt)
+                    TextField("Note", text: $notiz, axis: .vertical)
                 }
                 if let fehler {
                     Section { Text(fehler).foregroundStyle(.red).font(.footnote) }
                 }
             }
-            .navigationTitle(vorhanden == nil ? "Fahrt nachtragen" : "Fahrt bearbeiten")
+            .navigationTitle(vorhanden == nil ? "Add trip" : "Edit trip")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) { Button("Sichern") { sichern() }.disabled(fehler != nil) }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button("Save") { sichern() }.disabled(fehler != nil) }
             }
             .onAppear(perform: laden)
             .onChange(of: fahrzeugId) {
@@ -149,7 +149,7 @@ struct TachoFormular: View {
     private var wert: Double? { F.zahl(aus: text.replacingOccurrences(of: ".", with: "")) }
     private var fehler: String? {
         guard let wert else { return nil }
-        if fahrt.kmStart > 0 && wert <= fahrt.kmStart { return "Muss größer als der Start-Stand (\(F.kmStand(fahrt.kmStart))) sein" }
+        if fahrt.kmStart > 0 && wert <= fahrt.kmStart { return String(localized: "Must be greater than the starting reading (\(F.kmStand(fahrt.kmStart)))") }
         return Plausibel.fahrt(start: fahrt.start, ende: fahrt.ende, kmStart: startNeu(wert), kmEnde: wert)
     }
 
@@ -161,26 +161,26 @@ struct TachoFormular: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Tacho am Ende", text: $text).keyboardType(.numberPad)
+                    TextField("Odometer reading at end", text: $text).keyboardType(.numberPad)
                     TachoScanKnopf(bisher: fahrt.kmStart) { text = String($0) }
                 } footer: {
                     if let wert, fehler == nil {
                         let km = wert - startNeu(wert)
                         let abw = km > 0 ? (fahrt.streckeKm - km) / km * 100 : 0
-                        Text("Tacho: \(F.km(km)), GPS: \(F.km(fahrt.streckeKm)) (\(abw >= 0 ? "+" : "")\(F.zahl(abw)) %)")
+                        Text("Odometer: \(F.km(km)), GPS: \(F.km(fahrt.streckeKm)) (\(abw >= 0 ? "+" : "")\(F.zahl(abw)) %)")
                     } else if let fehler {
                         Text(fehler).foregroundStyle(.red)
                     } else {
-                        Text("Start: \(F.kmStand(fahrt.kmStart)). Die gefahrenen km kommen dann vom Tacho statt vom GPS.")
+                        Text("Start: \(F.kmStand(fahrt.kmStart)). The distance driven will then come from the odometer instead of GPS.")
                     }
                 }
             }
-            .navigationTitle("Tacho-Abgleich")
+            .navigationTitle("Odometer check")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Sichern") { sichern() }.disabled(wert == nil || fehler != nil)
+                    Button("Save") { sichern() }.disabled(wert == nil || fehler != nil)
                 }
             }
             .onAppear { if fahrt.kmEnde > 0 { text = F.zahl(fahrt.kmEnde, 0) } }

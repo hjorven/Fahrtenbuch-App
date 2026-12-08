@@ -4,6 +4,8 @@ options:
   deploymentTarget:
     iOS: "26.0"
   createIntermediateGroups: true
+  # English is the base language, German comes from the String Catalogs (*.xcstrings).
+  developmentLanguage: en
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -37,15 +39,15 @@ targets:
         UIBackgroundModes:
           - location
         NSSupportsLiveActivities: true
-        NSLocationWhenInUseUsageDescription: Das Fahrtenbuch zeichnet während einer Fahrt Strecke und Geschwindigkeit auf.
-        NSLocationAlwaysAndWhenInUseUsageDescription: Mit "Immer" kann eine Fahrt auch über das Widget, das Kontrollzentrum oder einen Kurzbefehl gestartet werden.
-        NSCameraUsageDescription: Mit der Kamera fotografierst du Tankbelege und den Tacho. Die Zahlen werden direkt auf dem iPhone gelesen.
-        NSPhotoLibraryUsageDescription: Ein Foto vom Tankbeleg oder Tacho kann auch aus der Fotomediathek kommen.
-        NSMotionUsageDescription: Die Bewegungserkennung merkt, wenn du im Stau stehst, damit die Fahrt dann nicht automatisch endet.
-        NSLocalNetworkUsageDescription: Damit das Fahrtenbuch den Server (Raspberry Pi) im WLAN von selbst findet.
+        NSLocationWhenInUseUsageDescription: Fahrtenbuch records the route and speed during a trip.
+        NSLocationAlwaysAndWhenInUseUsageDescription: With "Always", a trip can also be started from the widget, Control Center or a shortcut.
+        NSCameraUsageDescription: The camera is used to photograph fuel receipts and the odometer. The numbers are read directly on the iPhone.
+        NSPhotoLibraryUsageDescription: A photo of a fuel receipt or the odometer can also come from your photo library.
+        NSMotionUsageDescription: Motion detection notices when you are stuck in traffic, so the trip does not end automatically.
+        NSLocalNetworkUsageDescription: So that Fahrtenbuch can find the server (Raspberry Pi) on the Wi-Fi by itself.
         NSBonjourServices:
           - _fahrtenbuch._tcp
-        NSLocalNetworkUsageDescription: Das Fahrtenbuch gleicht die Daten mit eurem Server im Heimnetz ab.
+        NSLocalNetworkUsageDescription: Fahrtenbuch syncs its data with your server on the home network.
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
           NSAllowsLocalNetworking: true

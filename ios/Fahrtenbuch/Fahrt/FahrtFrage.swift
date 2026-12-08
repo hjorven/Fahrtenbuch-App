@@ -17,10 +17,10 @@ enum FahrtFrage {
             vorlaeufig = (try? await FahrtRecorder.shared.starten(vorlaeufig: true)) != nil
         }
         let inhalt = UNMutableNotificationContent()
-        inhalt.title = "\(GeteilterStatus.fahrzeugName ?? "Auto") verbunden. Fährst du?"
+        inhalt.title = String(localized: "\(GeteilterStatus.fahrzeugName ?? String(localized: "Car")) connected. Are you driving?")
         inhalt.body = vorlaeufig
-            ? "Die App zeichnet vorläufig auf. „Ich fahre“ bestätigt, „Nein“ löscht die Fahrt."
-            : "„Ich fahre“ startet die Aufzeichnung. Fährst du mit, einfach ignorieren."
+            ? String(localized: "The app is recording provisionally. “I'm driving” confirms, “No” deletes the trip.")
+            : String(localized: "“I'm driving” starts recording. If you are a passenger, just ignore this.")
         inhalt.categoryIdentifier = kategorie
         if let id = GeteilterStatus.fahrzeugId { inhalt.userInfo = ["fahrzeug": id] }
         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "fahrstDu", content: inhalt, trigger: nil))

@@ -28,7 +28,7 @@ struct QrScanKnoepfe: View {
     @State private var fehler: String?
 
     var body: some View {
-        Button { kamera = true } label: { Label("QR-Code scannen", systemImage: "qrcode.viewfinder") }
+        Button { kamera = true } label: { Label("Scan QR code", systemImage: "qrcode.viewfinder") }
             .fullScreenCover(isPresented: $kamera) {
                 KameraBild { bild in
                     kamera = false
@@ -36,7 +36,7 @@ struct QrScanKnoepfe: View {
                 }
                 .ignoresSafeArea()
             }
-        PhotosPicker(selection: $foto, matching: .images) { Text("QR-Code aus den Fotos") }
+        PhotosPicker(selection: $foto, matching: .images) { Text("QR code from Photos") }
             .onChange(of: foto) {
                 guard let foto else { return }
                 Task {
@@ -52,7 +52,7 @@ struct QrScanKnoepfe: View {
             fehler = nil
             fertig(text)
         } else {
-            fehler = "Kein QR-Code erkannt. Näher rangehen oder den Code eintippen."
+            fehler = String(localized: "No QR code detected. Move closer or type in the code.")
         }
     }
 }
@@ -67,6 +67,6 @@ struct QrBild: View {
         if let bild = f.outputImage.flatMap({ CIContext().createCGImage($0, from: $0.extent) }) {
             return AnyView(Image(decorative: bild, scale: 1).interpolation(.none).resizable().scaledToFit().frame(width: 220, height: 220))
         }
-        return AnyView(Text("QR-Code nicht möglich"))
+        return AnyView(Text("QR code not possible"))
     }
 }

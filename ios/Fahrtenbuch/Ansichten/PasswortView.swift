@@ -16,24 +16,24 @@ struct PasswortView: View {
             Form {
                 if noetig {
                     Section {
-                        Text("Du nutzt noch das Start-Passwort, das alle bekommen haben. Bitte lege jetzt ein eigenes fest.")
+                        Text("You are still using the initial password everyone received. Please set your own now.")
                             .font(.body)
                     }
                 }
                 Section {
                     // Benutzername unsichtbar mitgeben, damit die Passwörter-App weiß, zu welchem Konto das neue Passwort gehört.
-                    TextField("E-Mail", text: .constant(Konto.shared.anmeldung?.email ?? ""))
+                    TextField("Email", text: .constant(Konto.shared.anmeldung?.email ?? ""))
                         .textContentType(.username)
                         .disabled(true)
                         .foregroundStyle(.secondary)
-                    SecureField("Bisheriges Passwort", text: $alt)
+                    SecureField("Current password", text: $alt)
                         .textContentType(.password)
-                    SecureField("Neues Passwort (mind. 8 Zeichen)", text: $neu)
+                    SecureField("New password (min. 8 characters)", text: $neu)
                         .textContentType(.newPassword)
-                    SecureField("Neues Passwort wiederholen", text: $wieder)
+                    SecureField("Repeat new password", text: $wieder)
                         .textContentType(.newPassword)
                 } footer: {
-                    Text("Bisheriges Passwort vergessen? Admin kann es auf dem Server neu setzen.")
+                    Text("Forgot your current password? The admin can reset it on the server.")
                 }
                 if let fehler {
                     Section { Text(fehler).foregroundStyle(.red).font(.body) }
@@ -43,7 +43,7 @@ struct PasswortView: View {
                         Task { await speichern() }
                     } label: {
                         HStack {
-                            Text("Speichern").font(.headline)
+                            Text("Save").font(.headline)
                             if laeuft { Spacer(); ProgressView() }
                         }
                         .frame(minHeight: 44)
@@ -51,10 +51,10 @@ struct PasswortView: View {
                     .disabled(laeuft || alt.isEmpty || neu.isEmpty || wieder.isEmpty)
                 }
             }
-            .navigationTitle(noetig ? "Eigenes Passwort" : "Passwort ändern")
+            .navigationTitle(noetig ? "Your own password" : "Change password")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Später") { dismiss() }.disabled(laeuft)
+                    Button("Later") { dismiss() }.disabled(laeuft)
                 }
             }
         }
@@ -63,14 +63,14 @@ struct PasswortView: View {
 
     private func speichern() async {
         fehler = nil
-        guard let a = Konto.shared.anmeldung else { fehler = "Nicht mit dem Server verbunden."; return }
-        if neu.count < 8 { fehler = "Das neue Passwort braucht mindestens 8 Zeichen."; return }
-        if neu != wieder { fehler = "Die beiden neuen Passwörter sind nicht gleich."; return }
-        if neu == alt { fehler = "Das neue Passwort muss sich vom bisherigen unterscheiden."; return }
+        guard let a = Konto.shared.anmeldung else { fehler = String(localized: "Not connected to the server."); return }
+        if neu.count < 8 { fehler = String(localized: "The new password needs at least 8 characters."); return }
+        if neu != wieder { fehler = String(localized: "The two new passwords do not match."); return }
+        if neu == alt { fehler = String(localized: "The new password must be different from the current one."); return }
         laeuft = true
         defer { laeuft = false }
         guard let url = await PocketBase.ersteErreichbare([a.serverUrl, Konto.shared.tailscaleUrl]) else {
-            fehler = "Keine Verbindung zum Heim-Server. Bitte zuhause im WLAN versuchen."
+            fehler = String(localized: "No connection to the home server. Please try again on your home Wi-Fi.")
             return
         }
         do {
@@ -83,9 +83,9 @@ struct PasswortView: View {
             Konto.shared.passwortAendern = false
             dismiss()
         } catch let f as PBFehler {
-            fehler = f.status == 400 ? "Das bisherige Passwort stimmt nicht." : Fehlertext.aus(f, "Passwort ändern")
+            fehler = f.status == 400 ? String(localized: "The current password is wrong.") : Fehlertext.aus(f, String(localized: "Changing the password"))
         } catch {
-            fehler = "Keine Verbindung zum Heim-Server. Bitte zuhause im WLAN versuchen."
+            fehler = String(localized: "No connection to the home server. Please try again on your home Wi-Fi.")
         }
     }
 }
