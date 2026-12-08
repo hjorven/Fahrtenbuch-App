@@ -33,12 +33,12 @@ struct BelegScanKnoepfe: View {
                 HStack(spacing: 12) {
                     if laeuft {
                         ProgressView()
-                        Text("Beleg wird gelesen ...").font(.headline)
+                        Text("Reading receipt ...").font(.headline)
                     } else {
                         Image(systemName: "doc.text.viewfinder").font(.title)
                         VStack(alignment: .leading) {
-                            Text(elektro ? "Ladebeleg fotografieren" : "Tankbeleg fotografieren").font(.headline)
-                            Text("Menge und Preis werden dann ausgefüllt").font(.caption)
+                            Text(elektro ? "Photograph charging receipt" : "Photograph fuel receipt").font(.headline)
+                            Text("Amount and price will be filled in").font(.caption)
                         }
                     }
                     Spacer(minLength: 0)
@@ -49,7 +49,7 @@ struct BelegScanKnoepfe: View {
             .disabled(laeuft)
 
             PhotosPicker(selection: $galerie, matching: .images) {
-                Text("Oder ein Foto aus der Galerie nehmen")
+                Text("Or pick a photo from the library")
             }
             .buttonStyle(.borderless)
             .disabled(laeuft)
@@ -82,7 +82,7 @@ struct BelegScanKnoepfe: View {
                 if let daten = try? await item.loadTransferable(type: Data.self), let bild = UIImage(data: daten) {
                     auswerten(bild)
                 } else {
-                    fehler = "Das Foto ließ sich nicht öffnen. Bitte noch einmal versuchen."
+                    fehler = String(localized: "The photo could not be opened. Please try again.")
                 }
             }
         }
@@ -97,7 +97,7 @@ struct BelegScanKnoepfe: View {
             let erkannt = ScanLeser.beleg(Texterkennung.zeilen(teile), elektro: elektro)
             laeuft = false
             guard let jpeg = bild.jpegData(compressionQuality: 0.8) else {
-                fehler = "Das Foto ließ sich nicht speichern. Bitte noch einmal versuchen."
+                fehler = String(localized: "The photo could not be saved. Please try again.")
                 return
             }
             fertig(BelegScan(jpeg: jpeg, bild: bild, erkannt: erkannt))
@@ -122,10 +122,10 @@ struct TachoScanKnopf: View {
             HStack {
                 if laeuft {
                     ProgressView()
-                    Text("Tacho wird gelesen ...")
+                    Text("Reading odometer ...")
                 } else {
                     Image(systemName: "camera")
-                    Text("km-Stand vom Tacho fotografieren")
+                    Text("Photograph the odometer")
                 }
             }
             .frame(maxWidth: .infinity, minHeight: 44)
@@ -171,16 +171,16 @@ private struct TachoVorschlag: View {
     var body: some View {
         VStack(spacing: 16) {
             if let erster = vorschlaege.first {
-                Text("Steht das auf dem Tacho?").font(.title2.bold())
+                Text("Is this what the odometer shows?").font(.title2.bold())
                 Text(F.kmStand(Double(erster))).font(.system(size: 44, weight: .bold)).monospacedDigit()
                 Button {
                     fertig(erster)
                 } label: {
-                    Text("Ja, stimmt").font(.title3.bold()).frame(maxWidth: .infinity, minHeight: 52)
+                    Text("Yes, correct").font(.title3.bold()).frame(maxWidth: .infinity, minHeight: 52)
                 }
                 .buttonStyle(.borderedProminent)
                 if vorschlaege.count > 1 {
-                    Text("Oder eine dieser Zahlen:")
+                    Text("Or one of these numbers:")
                     ForEach(vorschlaege.dropFirst(), id: \.self) { km in
                         Button {
                             fertig(km)
@@ -190,18 +190,18 @@ private struct TachoVorschlag: View {
                         .buttonStyle(.bordered)
                     }
                 }
-                Button("Nein, selbst eintippen") { fertig(nil) }.padding(.top, 4)
+                Button("No, type it in myself") { fertig(nil) }.padding(.top, 4)
             } else {
-                Text("Keine Zahl erkannt").font(.title2.bold())
-                Text("Bitte näher an den Tacho gehen, gerade von vorne fotografieren und auf Spiegelungen achten. Der km-Stand muss im Display zu sehen sein (Zündung an).")
+                Text("No number detected").font(.title2.bold())
+                Text("Please move closer to the odometer, photograph it straight on and watch out for reflections. The odometer reading must be visible on the display (ignition on).")
                     .multilineTextAlignment(.center)
                 Button {
                     nochmal()
                 } label: {
-                    Text("Nochmal fotografieren").font(.title3.bold()).frame(maxWidth: .infinity, minHeight: 52)
+                    Text("Take photo again").font(.title3.bold()).frame(maxWidth: .infinity, minHeight: 52)
                 }
                 .buttonStyle(.borderedProminent)
-                Button("Selbst eintippen") { fertig(nil) }
+                Button("Type it in myself") { fertig(nil) }
             }
         }
         .padding(24)
@@ -225,10 +225,10 @@ struct BelegVorschau: View {
                     ScrollView {
                         Image(uiImage: bild).resizable().scaledToFit()
                     }
-                    .navigationTitle("Beleg")
+                    .navigationTitle("Receipt")
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
-                        ToolbarItem(placement: .confirmationAction) { Button("Schließen") { gross = false } }
+                        ToolbarItem(placement: .confirmationAction) { Button("Close") { gross = false } }
                     }
                 }
             }

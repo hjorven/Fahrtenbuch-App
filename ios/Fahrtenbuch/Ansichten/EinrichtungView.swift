@@ -47,20 +47,20 @@ struct EinrichtungView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Willkommen").font(.largeTitle.bold())
-                Text("Damit Fahrten zuverlässig aufgezeichnet werden, braucht die App Zugriff auf deinen Standort. Alles bleibt auf deinem iPhone, solange du keinen Server verbindest.")
+                Text("Welcome").font(.largeTitle.bold())
+                Text("To record trips reliably, the app needs access to your location. Everything stays on your iPhone until you connect a server.")
                     .foregroundStyle(.secondary)
 
                 schritt(
                     symbol: "location.fill",
-                    titel: "Standort",
+                    titel: String(localized: "Location"),
                     text: abgelehnt
-                        ? "Abgelehnt. Bitte in den iOS-Einstellungen unter Standort \"Beim Verwenden der App\" wählen."
+                        ? String(localized: "Denied. Please choose \"While Using the App\" under Location in the iOS Settings.")
                         : (standortOk && !rechte.genau
-                            ? "Bitte \"Genauer Standort\" einschalten, sonst wird die Strecke ungenau."
-                            : "Für Strecke, Kilometer und Geschwindigkeit."),
+                            ? String(localized: "Please turn on \"Precise Location\", otherwise the route will be inaccurate.")
+                            : String(localized: "For route, distance and speed.")),
                     erledigt: standortOk,
-                    knopf: abgelehnt ? "Einstellungen" : "Erlauben",
+                    knopf: abgelehnt ? String(localized: "Settings") : String(localized: "Allow"),
                     aktiv: true
                 ) {
                     if abgelehnt { einstellungen() } else { rechte.wennInBenutzung() }
@@ -68,12 +68,12 @@ struct EinrichtungView: View {
 
                 schritt(
                     symbol: "location.circle.fill",
-                    titel: "Standort immer",
+                    titel: String(localized: "Location always"),
                     text: standortOk
-                        ? "Damit Widget, Kontrollzentrum und Kurzbefehle Fahrten auch ohne geöffnete App starten. Im Fenster \"Zu Immer ändern\" wählen."
-                        : "Zuerst den Standort erlauben.",
+                        ? String(localized: "So the widget, Control Center and Shortcuts can start trips without opening the app. Choose \"Change to Always Allow\" in the prompt.")
+                        : String(localized: "Allow location access first."),
                     erledigt: immerOk,
-                    knopf: immerGefragt ? "Einstellungen" : "Erlauben",
+                    knopf: immerGefragt ? String(localized: "Settings") : String(localized: "Allow"),
                     aktiv: standortOk
                 ) {
                     if immerGefragt {
@@ -87,12 +87,12 @@ struct EinrichtungView: View {
                 if Bewegung.verfuegbar {
                     schritt(
                         symbol: "car.fill",
-                        titel: "Bewegung",
+                        titel: String(localized: "Motion"),
                         text: bewegungAbgelehnt
-                            ? "Abgelehnt. Im Stau kann die Fahrt dann nach der Stillstandszeit enden."
-                            : "Erkennt Stau: Solange du im Auto sitzt, endet die Fahrt nicht automatisch.",
+                            ? String(localized: "Denied. In a traffic jam the trip may then end after the standstill time.")
+                            : String(localized: "Detects traffic jams: as long as you are sitting in the car, the trip does not end automatically."),
                         erledigt: bewegungOk,
-                        knopf: bewegungAbgelehnt ? "Einstellungen" : "Erlauben",
+                        knopf: bewegungAbgelehnt ? String(localized: "Settings") : String(localized: "Allow"),
                         aktiv: true
                     ) {
                         if bewegungAbgelehnt {
@@ -110,7 +110,7 @@ struct EinrichtungView: View {
                 Button {
                     fertig()
                 } label: {
-                    Text(immerOk ? "Los geht's" : "Weiter")
+                    Text(immerOk ? "Let's go" : "Continue")
                         .font(.title3.bold())
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
@@ -118,7 +118,7 @@ struct EinrichtungView: View {
                 .padding(.top, 8)
 
                 if !immerOk {
-                    Text("Fehlende Berechtigungen kannst du später unter Einstellungen > Berechtigungen nachholen.")
+                    Text("You can grant missing permissions later under Settings > Permissions.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

@@ -30,25 +30,25 @@ struct EinstellungenView: View {
     var body: some View {
         Form {
             if let a = konto.anmeldung {
-                Section("Konto") {
-                    LabeledContent("Angemeldet als", value: a.name.isEmpty ? a.email : a.name)
+                Section("Account") {
+                    LabeledContent("Signed in as", value: a.name.isEmpty ? a.email : a.name)
                     Button {
                         hauptEingabe = a.serverUrl
                         tailscaleEingabe = konto.tailscaleUrl
                         adressenZeigen = true
                     } label: {
-                        LabeledContent("Server-Adressen", value: adressenText(a))
+                        LabeledContent("Server addresses", value: adressenText(a))
                     }
                     // Roadmap Nr. 1/2: QR mit Adressen und Einladungscode (24 h, einmal benutzbar)
-                    Button("Familienmitglied einladen") {
+                    Button("Invite family member") {
                         einladungText = nil
                         einladungZeigen = true
                         Task { einladungText = await einladungErstellen() ?? "" }
                     }
-                    Button("Problem melden") { problemText = ""; problemZeigen = true }
+                    Button("Report a problem") { problemText = ""; problemZeigen = true }
                     if let problemMeldung { Text(problemMeldung).font(.footnote).foregroundStyle(.secondary) }
-                    Button("Passwort ändern") { passwortZeigen = true }
-                    Button("Abmelden", role: .destructive) {
+                    Button("Change password") { passwortZeigen = true }
+                    Button("Sign out", role: .destructive) {
                         // Vorher fragen und nennen, was noch nicht auf dem Server ist (Nachtplan 5b Fall 20).
                         let fahrten = (try? context.fetchCount(FetchDescriptor<Fahrt>(predicate: #Predicate { $0.dirty }))) ?? 0
                         let tank = (try? context.fetchCount(FetchDescriptor<Tankvorgang>(predicate: #Predicate { $0.dirty }))) ?? 0
@@ -58,8 +58,8 @@ struct EinstellungenView: View {
                 }
                 if konto.anmeldung != nil { PlanungAbschnitte() }
                 // Verbindungstest (Roadmap Nr. 5): Ampel mit Hinweis, was zu tun ist.
-                Section("Verbindungstest") {
-                    Button(prueftGerade ? "Prüfe ..." : "Verbindung testen") {
+                Section("Connection test") {
+                    Button(prueftGerade ? "Checking ..." : "Test connection") {
                         prueftGerade = true
                         Task { pruefung = await verbindungPruefen(); prueftGerade = false }
                     }
@@ -71,43 +71,43 @@ struct EinstellungenView: View {
                         }
                     }
                 }
-                Section("Synchronisation") {
+                Section("Sync") {
                     Button {
                         Task { await sync.sync() }
                     } label: {
-                        LabeledContent("Jetzt synchronisieren", value: syncText)
+                        LabeledContent("Sync now", value: syncText)
                     }
                     if offenZaehlen > 0 {
-                        Text("\(offenZaehlen) \(offenZaehlen == 1 ? "Eintrag" : "Einträge") noch nicht hochgeladen")
+                        Text(offenZaehlen == 1 ? "1 entry not uploaded yet" : "\(offenZaehlen) entries not uploaded yet")
                             .font(.footnote)
                             .foregroundStyle(.orange)
                     }
                 }
             } else {
                 Section {
-                    TextField("Dein Name", text: $konto.lokalerName)
+                    TextField("Your name", text: $konto.lokalerName)
                     NavigationLink {
                         LoginView()
                     } label: {
-                        Label("Mit Server verbinden", systemImage: "icloud.and.arrow.up")
+                        Label("Connect to server", systemImage: "icloud.and.arrow.up")
                     }
                 } header: {
-                    Text("Nur auf diesem iPhone")
+                    Text("Only on this iPhone")
                 } footer: {
-                    Text("Ohne Server bleiben alle Fahrten auf diesem Gerät. Nach dem Verbinden werden sie dem Konto zugeordnet und mit der Familie geteilt.")
+                    Text("Without a server all trips stay on this device. After connecting they are assigned to your account and shared with the family.")
                 }
             }
 
             Section {
-                Stepper("Nach \(konto.autoStopMinuten) min Stillstand", value: $konto.autoStopMinuten, in: 3...30)
-                Toggle("Beim Kurzbefehl vorläufig aufzeichnen", isOn: $konto.autoVorlaeufig)
+                Stepper("After \(konto.autoStopMinuten) min standstill", value: $konto.autoStopMinuten, in: 3...30)
+                Toggle("Record provisionally from shortcut", isOn: $konto.autoVorlaeufig)
             } header: {
-                Text("Automatisches Fahrtende")
+                Text("Automatic trip end")
             } footer: {
-                Text("Gilt ab der nächsten Fahrt. Das Fahrtende wird auf den Beginn des Stillstands gesetzt. Vorläufig aufzeichnen: Die Bluetooth-Automation („Fragen: Fährst du?“) startet gleich eine vorläufige Fahrt; sie zählt erst nach „Ich fahre“, „Nein“ löscht sie.")
+                Text("Applies from the next trip. The trip end is set to when the standstill began. Record provisionally: the Bluetooth automation (“Ask: Are you driving?”) immediately starts a provisional trip; it only counts after “I'm driving”, “No” deletes it.")
             }
 
-            Section("Fahrzeuge") {
+            Section("Vehicles") {
                 ForEach(fahrzeuge) { fz in
                     Button {
                         bearbeiten = fz
@@ -116,7 +116,7 @@ struct EinstellungenView: View {
                             Image(systemName: "car.fill").foregroundStyle(Color(hex: fz.farbe))
                             VStack(alignment: .leading) {
                                 Text(fz.name).foregroundStyle(.primary)
-                                Text(F.kmStand(fz.kmStand) + (fz.preisProKm > 0 ? " · \(F.zahl(fz.preisProKm, 2)) €/km fest" : ""))
+                                Text(F.kmStand(fz.kmStand) + (fz.preisProKm > 0 ? String(localized: " · \(F.zahl(fz.preisProKm, 2)) €/km fixed") : ""))
                                     .font(.caption).foregroundStyle(.secondary)
                             }
                         }
@@ -125,111 +125,111 @@ struct EinstellungenView: View {
             }
 
             Section {
-                Toggle("Test-Modus", isOn: $konto.testModus)
+                Toggle("Test mode", isOn: $konto.testModus)
                 if konto.testModus {
-                    Picker("Aufnahme-Rate", selection: $konto.testAufnahmeMeter) {
+                    Picker("Recording rate", selection: $konto.testAufnahmeMeter) {
                         Text("Normal").tag(0)
                         ForEach([10, 25, 50, 100], id: \.self) { Text("\($0) m").tag($0) }
                     }
                 }
-                Button("Alle Test-Fahrten löschen", role: .destructive) { testLoeschenFragen = true }
+                Button("Delete all test trips", role: .destructive) { testLoeschenFragen = true }
                 if let testMeldung { Text(testMeldung).font(.caption).foregroundStyle(.secondary) }
             } header: {
-                Text("Test-Modus")
+                Text("Test mode")
             } footer: {
-                Text("Neue Fahrten und Tankungen werden als Test markiert: sie zählen nicht in Statistik, km-Stand und Display und bekommen eine Diagnose (Akku, GPS, Hintergrund, Sync). Die Aufnahme-Rate nimmt für die Strecke nur Punkte im eingestellten Abstand.")
+                Text("New trips and fill-ups are marked as tests: they do not count in statistics, odometer or display and get a diagnostics log (battery, GPS, background, sync). The recording rate only keeps route points at the set distance.")
             }
 
             Section {
-                Button("Berechtigungen") { einrichtungFertig = false }
-                LabeledContent("Standort", value: standortText)
+                Button("Permissions") { einrichtungFertig = false }
+                LabeledContent(String(localized: "Location"), value: standortText)
                 if recorder.berechtigung != .authorizedAlways {
-                    Button("Standort \"Immer\" erlauben") { recorder.immerErfragen() }
+                    Button("Allow location \"Always\"") { recorder.immerErfragen() }
                 }
-                Button("iOS-Einstellungen öffnen") {
+                Button("Open iOS Settings") {
                     if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                 }
             } header: {
-                Text("Hintergrund")
+                Text("Background")
             } footer: {
-                Text("Mit \"Immer\" können Widget, Kontrollzentrum und Kurzbefehle eine Fahrt auch ohne geöffnete App starten. Für den Start per Bluetooth: Kurzbefehle > Automation > Bluetooth > Auto wählen > „Sofort ausführen“ > Aktion „Fragen: Fährst du?“ (fragt erst, startet nie still) oder „Fahrt starten“.")
+                Text("With \"Always\" the widget, Control Center and Shortcuts can start a trip without opening the app. To start via Bluetooth: Shortcuts > Automation > Bluetooth > choose car > “Run Immediately” > action “Ask: Are you driving?” (asks first, never starts silently) or “Start trip”.")
             }
 
-            Section("Hilfe") {
+            Section("Help") {
                 ForEach(Fehlertext.hilfe, id: \.0) { frage, antwort in
                     DisclosureGroup(frage) { Text(antwort).font(.callout).foregroundStyle(.secondary) }
                 }
             }
 
             Section {
-                LabeledContent("Installiert", value: "Version \(UpdatePruefer.installierteVersion)")
-                Button("Nach Updates suchen") { Task { await UpdatePruefer.shared.pruefen(erzwingen: true) } }
+                LabeledContent("Installed", value: String(localized: "Version \(UpdatePruefer.installierteVersion)"))
+                Button("Check for updates") { Task { await UpdatePruefer.shared.pruefen(erzwingen: true) } }
                 if let neu = UpdatePruefer.shared.neu {
-                    Button("Neue Version \(neu.version): SideStore öffnen") { UpdatePruefer.shared.sideStoreOeffnen() }
+                    Button("New version \(neu.version): open SideStore") { UpdatePruefer.shared.sideStoreOeffnen() }
                 } else if let m = UpdatePruefer.shared.meldung {
                     Text(m).foregroundStyle(.secondary)
                 }
             } header: {
                 Text("App")
             } footer: {
-                Text("Updates kommen über SideStore. LocalDevVPN muss dabei eingeschaltet sein. Alle Fahrten bleiben beim Aktualisieren erhalten.")
+                Text("Updates come via SideStore. LocalDevVPN must be turned on for this. All trips are kept when updating.")
             }
         }
-        .alert("Problem melden", isPresented: $problemZeigen) {
-            TextField("Was ist passiert?", text: $problemText)
-            Button("Senden") { Task { problemMeldung = await problemSenden(problemText) } }
-            Button("Abbrechen", role: .cancel) {}
+        .alert("Report a problem", isPresented: $problemZeigen) {
+            TextField("What happened?", text: $problemText)
+            Button("Send") { Task { problemMeldung = await problemSenden(problemText) } }
+            Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Der Admin sieht die Meldung mit App-Version und Gerät.")
+            Text("The admin will see the report along with the app version and device.")
         }
         .sheet(isPresented: $einladungZeigen) {
             VStack(spacing: 14) {
-                Text("Familienmitglied einladen").font(.title2.bold())
+                Text("Invite family member").font(.title2.bold())
                 if let t = einladungText {
                     if t.isEmpty {
-                        Text("Einladung ging nicht. Mit dem Heim-Server verbunden?")
+                        Text("Invitation failed. Are you connected to the home server?")
                     } else {
                         QrBild(text: t)
                         let c = Verbinden.lesen(t)?.einladung ?? ""
-                        Text("Im Login „QR-Code scannen“ oder den Code eintippen:").font(.footnote)
+                        Text("In the login screen tap “Scan QR code” or type in the code:").font(.footnote)
                         Text(stride(from: 0, to: c.count, by: 4).map { i in
                             String(c[c.index(c.startIndex, offsetBy: i)..<c.index(c.startIndex, offsetBy: min(i + 4, c.count))])
                         }.joined(separator: "-")).font(.title.monospaced())
-                        Text("Gilt 24 Stunden und nur einmal.").font(.footnote).foregroundStyle(.secondary)
+                        Text("Valid for 24 hours and only once.").font(.footnote).foregroundStyle(.secondary)
                     }
                 } else {
                     ProgressView()
                 }
-                Button("Fertig") { einladungZeigen = false }.buttonStyle(.borderedProminent)
+                Button("Done") { einladungZeigen = false }.buttonStyle(.borderedProminent)
             }
             .padding()
             .presentationDetents([.medium, .large])
         }
-        .confirmationDialog("Abmelden?", isPresented: $abmeldenFragen, titleVisibility: .visible) {
+        .confirmationDialog("Sign out?", isPresented: $abmeldenFragen, titleVisibility: .visible) {
             if offeneEintraege > 0 {
-                Button("Erst synchronisieren") { Task { await sync.sync() } }
-                Button("Trotzdem abmelden", role: .destructive) { konto.abmelden() }
+                Button("Sync first") { Task { await sync.sync() } }
+                Button("Sign out anyway", role: .destructive) { konto.abmelden() }
             } else {
-                Button("Abmelden", role: .destructive) { konto.abmelden() }
+                Button("Sign out", role: .destructive) { konto.abmelden() }
             }
-            Button("Abbrechen", role: .cancel) {}
+            Button("Cancel", role: .cancel) {}
         } message: {
             Text(offeneEintraege > 0
-                 ? "\(offeneEintraege) \(offeneEintraege == 1 ? "Eintrag ist" : "Einträge sind") noch nicht auf dem Server. Sie bleiben auf dem iPhone und werden nach der nächsten Anmeldung hochgeladen."
-                 : "Alles ist auf dem Server. Zum Anmelden brauchst du danach wieder E-Mail und Passwort.")
+                 ? (offeneEintraege == 1 ? "1 entry is not on the server yet. It stays on the iPhone and will be uploaded after the next sign-in." : "\(offeneEintraege) entries are not on the server yet. They stay on the iPhone and will be uploaded after the next sign-in.")
+                 : "Everything is on the server. To sign in again you will need your email and password.")
         }
-        .confirmationDialog("Alle Test-Fahrten löschen?", isPresented: $testLoeschenFragen, titleVisibility: .visible) {
-            Button("Löschen", role: .destructive) { testLoeschen() }
+        .confirmationDialog("Delete all test trips?", isPresented: $testLoeschenFragen, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) { testLoeschen() }
         } message: {
-            Text("Deine Test-Fahrten und Test-Tankungen werden gelöscht. Normale Einträge bleiben.")
+            Text("Your test trips and test fill-ups will be deleted. Normal entries are kept.")
         }
-        .navigationTitle("Einstellungen")
+        .navigationTitle("Settings")
         .sheet(isPresented: $passwortZeigen) { PasswortView() }
         .sheet(item: $bearbeiten) { fz in
             FahrzeugBearbeiten(fahrzeug: fz)
         }
-        .alert("Server-Adressen", isPresented: $adressenZeigen) {
-            TextField("Heimnetz, z. B. http://fahrtenbuch.local:8090", text: $hauptEingabe)
+        .alert("Server addresses", isPresented: $adressenZeigen) {
+            TextField("Home network, e.g. http://fahrtenbuch.local:8090", text: $hauptEingabe)
                 .keyboardType(.URL)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
@@ -237,15 +237,15 @@ struct EinstellungenView: View {
                 .keyboardType(.URL)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-            Button("Abbrechen", role: .cancel) {}
-            Button("Speichern") {
+            Button("Cancel", role: .cancel) {}
+            Button("Save") {
                 let h = Konto.normalisieren(hauptEingabe)
                 if !h.isEmpty { konto.serverUrlAendern(h) }
                 konto.tailscaleUrl = Konto.normalisieren(tailscaleEingabe)
                 Task { await sync.sync() }
             }
         } message: {
-            Text("Zuerst wird die Heimnetz-Adresse versucht, danach Tailscale.")
+            Text("The home network address is tried first, then Tailscale.")
         }
     }
 
@@ -262,15 +262,15 @@ struct EinstellungenView: View {
         for t in tank { t.geloescht = true; t.dirty = true }
         try? context.save()
         let n = fahrten.count + tank.count
-        testMeldung = n == 0 ? "Keine Test-Einträge vorhanden" : "\(n) Test-Einträge gelöscht"
+        testMeldung = n == 0 ? String(localized: "No test entries found") : String(localized: "\(n) test entries deleted")
         Task { await sync.sync() }
     }
 
     private func adressenText(_ a: Anmeldung) -> String {
         guard let aktiv = sync.aktiveAdresse else {
-            return sync.status == .offline ? "nicht erreichbar" : a.serverUrl
+            return sync.status == .offline ? String(localized: "unreachable") : a.serverUrl
         }
-        if aktiv == Konto.normalisieren(a.serverUrl) { return "Heimnetz" }
+        if aktiv == Konto.normalisieren(a.serverUrl) { return String(localized: "Home network") }
         if aktiv == Konto.normalisieren(konto.tailscaleUrl) { return "Tailscale" }
         return aktiv
     }
@@ -285,14 +285,14 @@ struct EinstellungenView: View {
 
     private func problemSenden(_ text: String) async -> String {
         guard !text.isEmpty, let a = konto.anmeldung,
-              let url = await PocketBase.ersteErreichbare([a.serverUrl, konto.tailscaleUrl]) else { return "Senden ging nicht." }
+              let url = await PocketBase.ersteErreichbare([a.serverUrl, konto.tailscaleUrl]) else { return String(localized: "Sending failed.") }
         do {
             try await PocketBase.bericht(server: url, token: a.token, userId: a.userId, text: text,
                                          version: UpdatePruefer.installierteVersion,
                                          geraet: "\(UIDevice.current.model), iOS \(UIDevice.current.systemVersion)")
-            return "Gesendet, danke!"
+            return String(localized: "Sent, thank you!")
         } catch {
-            return "Senden ging nicht."
+            return String(localized: "Sending failed.")
         }
     }
 
@@ -308,48 +308,48 @@ struct EinstellungenView: View {
         var aus: [(name: String, ok: Bool?, text: String)] = []
         let heim = Konto.normalisieren(konto.anmeldung?.serverUrl ?? konto.letzteServerUrl)
         if heim.isEmpty {
-            aus.append(("Heimnetz", nil, "keine Adresse. Unter Server-Adressen eintragen."))
+            aus.append((String(localized: "Home network"), nil, String(localized: "no address. Enter one under Server addresses.")))
         } else {
             let ok = await PocketBase.erreichbar(heim)
-            aus.append(("Heimnetz", ok, ok ? heim : "\(heim) antwortet nicht. Im WLAN zuhause? Pi an?"))
+            aus.append((String(localized: "Home network"), ok, ok ? heim : String(localized: "\(heim) is not responding. On your home Wi-Fi? Is the Pi on?")))
         }
         let ts = Konto.normalisieren(konto.tailscaleUrl)
         if ts.isEmpty {
-            aus.append(("Tailscale", nil, "nicht eingetragen. Für unterwegs Tailscale-App installieren."))
+            aus.append(("Tailscale", nil, String(localized: "not set. Install the Tailscale app for use on the go.")))
         } else {
             let ok = await PocketBase.erreichbar(ts)
-            aus.append(("Tailscale", ok, ok ? ts : "\(ts) antwortet nicht. Tailscale-App öffnen und verbinden."))
+            aus.append(("Tailscale", ok, ok ? ts : String(localized: "\(ts) is not responding. Open the Tailscale app and connect.")))
         }
         let host = URL(string: heim)?.host ?? "fahrtenbuch.local"
         var dlOk = false
         if let u = URL(string: "http://\(host):8091/apps.json"), let (_, r) = try? await URLSession.shared.data(from: u) {
             dlOk = (r as? HTTPURLResponse)?.statusCode == 200
         }
-        aus.append(("SideStore-Quelle", dlOk, dlOk ? "http://\(host):8091/apps.json" : "Port 8091 antwortet nicht, Updates gehen dann nicht."))
+        aus.append((String(localized: "SideStore source"), dlOk, dlOk ? "http://\(host):8091/apps.json" : String(localized: "Port 8091 is not responding, so updates will not work.")))
         let standort = CLLocationManager().authorizationStatus
-        aus.append(("Standort", standort == .authorizedAlways,
-                    standort == .authorizedAlways ? "immer erlaubt" : "Einstellungen → Fahrtenbuch → Standort → „Immer“."))
+        aus.append((String(localized: "Location"), standort == .authorizedAlways,
+                    standort == .authorizedAlways ? String(localized: "always allowed") : String(localized: "Settings → Fahrtenbuch → Location → “Always”.")))
         return aus
     }
 
     private var syncText: String {
         switch sync.status {
-        case .laeuft: return "läuft ..."
+        case .laeuft: return String(localized: "running ...")
         case .fehler(let t): return t
-        case .abgelaufen: return "Anmeldung abgelaufen. Oben auf den roten Hinweis tippen, um dich neu anzumelden."
-        case .offline: return "Server nicht erreichbar"
+        case .abgelaufen: return String(localized: "Signed out. Tap the red notice at the top to sign in again.")
+        case .offline: return String(localized: "Server unreachable")
         case .bereit:
-            guard let d = konto.letzterSync else { return "noch nie" }
+            guard let d = konto.letzterSync else { return String(localized: "never") }
             return "\(F.datum(d)), \(F.uhrzeit(d))"
         }
     }
 
     private var standortText: String {
         switch recorder.berechtigung {
-        case .authorizedAlways: return "Immer"
-        case .authorizedWhenInUse: return "Beim Verwenden"
-        case .denied, .restricted: return "Verboten"
-        default: return "Nicht gefragt"
+        case .authorizedAlways: return String(localized: "Always")
+        case .authorizedWhenInUse: return String(localized: "While using")
+        case .denied, .restricted: return String(localized: "Denied")
+        default: return String(localized: "Not asked")
         }
     }
 }
@@ -365,28 +365,28 @@ struct FahrzeugBearbeiten: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Antrieb") {
-                    Picker("Antrieb", selection: $antrieb) {
+                Section("Drive type") {
+                    Picker("Drive type", selection: $antrieb) {
                         ForEach(Antrieb.arten, id: \.wert) { Text($0.text).tag($0.wert) }
                     }
                     .pickerStyle(.segmented)
                 }
-                Section("Kilometerstand") {
-                    TextField("Kilometerstand", text: $km).keyboardType(.numberPad)
+                Section("Odometer") {
+                    TextField("Odometer", text: $km).keyboardType(.numberPad)
                 }
                 Section {
-                    TextField("Fester Preis pro km (optional)", text: $preis).keyboardType(.decimalPad)
+                    TextField("Fixed price per km (optional)", text: $preis).keyboardType(.decimalPad)
                 } footer: {
-                    Text(antrieb == "elektro" ? "Leer lassen, dann wird der Preis aus den Ladedaten berechnet."
-                                              : "Leer lassen, dann wird der Preis aus den Tankdaten berechnet.")
+                    Text(antrieb == "elektro" ? "Leave empty to calculate the price from the charging data."
+                                              : "Leave empty to calculate the price from the fuel data.")
                 }
             }
             .navigationTitle(fahrzeug.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Sichern") {
+                    Button("Save") {
                         fahrzeug.kmStand = F.zahl(aus: km.replacingOccurrences(of: ".", with: "")) ?? fahrzeug.kmStand
                         fahrzeug.preisProKm = F.zahl(aus: preis) ?? 0
                         fahrzeug.kraftstoff = antrieb

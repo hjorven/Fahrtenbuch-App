@@ -1,7 +1,8 @@
 import SwiftUI
 
 enum F {
-    static let de = Locale(identifier: "de_DE")
+    /// Formatting locale: follows the app language (German or English), always with German number and currency conventions.
+    static let de = Locale(identifier: Bundle.main.preferredLocalizations.first == "de" ? "de_DE" : "en_DE")
 
     static func km(_ v: Double) -> String { v.formatted(.number.precision(.fractionLength(1)).locale(de)) + " km" }
     static func euro(_ v: Double) -> String { v.formatted(.currency(code: "EUR").locale(de)) }
@@ -24,7 +25,7 @@ enum F {
         Double(text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: "."))
     }
 
-    static let zwecke: [(String, String)] = [("privat", "Privat"), ("geschaeftlich", "Geschäftlich"), ("sonstiges", "Sonstiges")]
+    static let zwecke: [(String, String)] = [("privat", String(localized: "Private")), ("geschaeftlich", String(localized: "Business")), ("sonstiges", String(localized: "Other"))]
 }
 
 extension Color {

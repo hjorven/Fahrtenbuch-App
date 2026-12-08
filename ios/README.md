@@ -1,38 +1,41 @@
-# iOS-App
+English | [Deutsch](README.de.md)
 
-SwiftUI für iOS 26 mit Liquid Glass, SwiftData, MapKit, ActivityKit und WidgetKit. Gleiche Funktionen wie die Android-App, gleicher Server.
+# iOS app
 
-## Funktionen (Version 1)
+SwiftUI for iOS 26 with Liquid Glass, SwiftData, MapKit, ActivityKit and WidgetKit. Same features as the Android app, same server.
 
-- Läuft sofort ohne Server (lokaler Modus mit den drei Autos). Server später unter Einstellungen > "Mit Server verbinden", dann werden die bisherigen Fahrten dem Konto zugeordnet und hochgeladen
-- Auto wählen, Fahrt starten und beenden, GPS-Aufzeichnung im Hintergrund (Strecke, Geschwindigkeit, Dauer, Route)
-- Automatisches Fahrtende nach einstellbarer Stillstandszeit (Standard 10 Minuten), zurückdatiert
-- Live Activity auf Sperrbildschirm und in der Dynamic Island, mit "Beenden"-Knopf
-- Homescreen- und Sperrbildschirm-Widget, Schalter im Kontrollzentrum (auch für die Action-Taste)
-- Siri und Kurzbefehle: "Fahrt starten" und "Fahrt beenden", z. B. als Automation beim Verbinden mit dem Auto-Bluetooth
-- Fahrtenliste aller Personen mit Filter, Detailansicht mit Karte, Zweck und Notiz
-- Tanken, Statistik und Monatsabrechnung wie auf Android
+## Features (version 1)
 
-## Aufbau
+- Works right away without a server (local mode with the three cars). Connect a server later under Settings > "Connect to server"; existing trips are then assigned to the account and uploaded
+- Choose a car, start and end a trip, GPS recording in the background (route, speed, duration, map)
+- Automatic trip end after an adjustable standstill time (default 10 minutes), backdated
+- Live Activity on the Lock Screen and in the Dynamic Island, with an "End" button
+- Home Screen and Lock Screen widget, Control Center toggle (also for the Action button)
+- Siri and Shortcuts: "Start trip" and "End trip", e.g. as an automation when connecting to the car's Bluetooth
+- Trip list of all people with filters, detail view with map, purpose and note
+- Refuelling, statistics and monthly settlement like on Android
+- Languages: English and German, following the system language (String Catalogs in `Shared/Localizable.xcstrings`, `Fahrtenbuch/InfoPlist.xcstrings`, `Fahrtenbuch/AppShortcuts.xcstrings`)
+
+## Structure
 
 ```
 ios/
-  project.yml               XcodeGen-Projektdefinition
+  project.yml               XcodeGen project definition
   Fahrtenbuch/
-    Daten/                  SwiftData-Modelle, PocketBase-Client, Sync, Statistik
-    Fahrt/                  Fahrtaufzeichnung (CoreLocation, Live Activity)
-    Ansichten/              SwiftUI-Oberfläche
-  FahrtenbuchWidgets/       Widget + Control + Live Activity (eine Erweiterung)
-  Shared/                   AppIntents, Live-Activity-Daten, gemeinsamer Speicher
+    Daten/                  SwiftData models, PocketBase client, sync, statistics
+    Fahrt/                  Trip recording (CoreLocation, Live Activity)
+    Ansichten/              SwiftUI views
+  FahrtenbuchWidgets/       Widget + Control + Live Activity (one extension)
+  Shared/                   AppIntents, Live Activity data, shared storage, string catalog
 ```
 
-## IPA bekommen
+## Getting the IPA
 
-Ohne Mac: Jeder Push auf den Branch `ios` baut über GitHub Actions (macOS-Runner) eine unsignierte IPA und legt sie als Release `ios-<nummer>` ab. SideStore signiert sie beim Installieren mit der eigenen Apple-ID. Anleitung: [docs/SIDESTORE.md](../docs/SIDESTORE.md) im Branch `main`.
+Without a Mac: every push to the `ios` branch builds an unsigned IPA via GitHub Actions (macOS runner) and publishes it as release `ios-<number>`. SideStore signs it with your own Apple ID when installing. Guide (German): [docs/SIDESTORE.md](../docs/SIDESTORE.md) in the `main` branch.
 
-Hinweis: macOS-Minuten zählen in privaten Repos zehnfach gegen das kostenlose GitHub-Kontingent (2000 Minuten im Monat, also etwa 200 macOS-Minuten). Ein Build dauert einige Minuten.
+Note: macOS minutes count ten times against the free GitHub quota in private repos (2000 minutes per month, i.e. about 200 macOS minutes). A build takes a few minutes.
 
-## Mit Mac selbst bauen
+## Building on a Mac
 
 ```bash
 brew install xcodegen
@@ -41,19 +44,20 @@ xcodegen generate
 open Fahrtenbuch.xcodeproj
 ```
 
-## Nach der Installation
+## After installing
 
-- Beim ersten Start Standort und lokales Netzwerk erlauben (sonst erreicht die App den Server nicht)
-- Für Widget, Kontrollzentrum und Kurzbefehle ohne geöffnete App: Einstellungen > Hintergrund > Standort "Immer" erlauben
-- Bluetooth-Automatik: Kurzbefehle > Automation > Bluetooth > Auto wählen > "Sofort ausführen" > Aktion "Fahrt starten"
+- On first launch allow location and local network access (otherwise the app cannot reach the server)
+- For widget, Control Center and Shortcuts without opening the app: Settings > Background > allow location "Always"
+- Bluetooth automation: Shortcuts > Automation > Bluetooth > choose car > "Run Immediately" > action "Start trip"
 
-## Technische Hinweise
+## Technical notes
 
-- Die App Group wird zur Laufzeit aus der Bundle-ID abgeleitet (`Shared/AppGruppe.swift`), weil SideStore beim Signieren die Team-ID anhängt.
-- Die Intents sind `LiveActivityIntent`s und laufen dadurch immer im App-Prozess, auch wenn sie vom Widget kommen.
+- The App Group is derived from the bundle ID at runtime (`Shared/AppGruppe.swift`), because SideStore appends the team ID when signing.
+- The intents are `LiveActivityIntent`s and therefore always run in the app process, even when triggered from the widget.
+- Number and currency formats always use German conventions (`F.de` in `Daten/Format.swift`: `de_DE` or `en_DE` depending on the app language). The CSV export keeps its German column headers and values.
 
-## Beleg- und Tacho-Scan
+## Receipt and odometer scan
 
-Im Tank-/Ladeformular öffnet "Tankbeleg fotografieren" (bzw. "Ladebeleg") den Dokumentenscanner von iOS (findet den Bon, entzerrt ihn, löst selbst aus). Vision liest den Text auf dem iPhone (keine Cloud), `Daten/ScanLeser.swift` erkennt Menge (L/kWh), Preis pro Einheit, Summe, Datum und Tankstelle. Das Foto liegt unter Application Support/belege/<id>.jpg und wird beim Abgleich an `tankvorgang.beleg` hochgeladen (Server-Migration `1762600000_beleg.js`); Fotos von anderen Handys werden beim Öffnen mit Datei-Token geladen.
+In the fuel/charging form, "Photograph fuel receipt" (or "charging receipt") opens the iOS document scanner (finds the receipt, straightens it, captures automatically). Vision reads the text on the iPhone (no cloud), `Daten/ScanLeser.swift` detects amount (L/kWh), unit price, total, date and station. The photo is stored under Application Support/belege/<id>.jpg and uploaded to `tankvorgang.beleg` during sync (server migration `1762600000_beleg.js`); photos from other phones are loaded with a file token when opened.
 
-"km-Stand vom Tacho fotografieren" gibt es im Tankformular, beim Tacho-Abgleich einer Fahrt und beim Nachtragen; übernommen wird erst nach "Ja, stimmt". Gleiche Regeln und Testfälle wie Android (`LogikTests`).
+"Photograph the odometer" is available in the fuel form, in a trip's odometer check and when adding a trip; the value is only applied after "Yes, correct". Same rules and test cases as Android (`LogikTests`).

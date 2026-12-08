@@ -80,45 +80,44 @@ struct Diagnose: Codable, Equatable {
 
     /// Lesbare Zusammenfassung für die Fahrt-Ansicht und den Export.
     func zeilen() -> [(String, String)] {
-        func ja(_ b: Bool) -> String { b ? "ja" : "nein" }
+        func ja(_ b: Bool) -> String { b ? String(localized: "yes") : String(localized: "no") }
         var z: [(String, String)] = []
         if akkuStart >= 0 {
             let endeText = akkuEnde >= 0 ? " → \(akkuEnde) %" : ""
             let verbrauch = akkuEnde >= 0 && !laedtStart && !laedtEnde ? " (\(akkuStart - akkuEnde) %)" : ""
-            z.append(("Akku", "\(akkuStart) %\(endeText)\(verbrauch)"))
+            z.append((String(localized: "Battery"), "\(akkuStart) %\(endeText)\(verbrauch)"))
         }
-        if laedtStart || laedtEnde { z.append(("Geladen", "Start \(ja(laedtStart)), Ende \(ja(laedtEnde))")) }
-        z.append(("Aufnahme", aufnahmeMeter > 0 ? "alle \(aufnahmeMeter) m" : "normal"))
-        z.append(("GPS-Punkte", "\(punkte), davon \(punkteGezaehlt) gezählt"))
+        if laedtStart || laedtEnde { z.append((String(localized: "Charging"), String(localized: "Start \(ja(laedtStart)), end \(ja(laedtEnde))"))) }
+        z.append((String(localized: "Recording"), aufnahmeMeter > 0 ? String(localized: "every \(aufnahmeMeter) m") : String(localized: "normal")))
+        z.append((String(localized: "GPS points"), String(localized: "\(punkte), of which \(punkteGezaehlt) counted")))
         if verworfenUngenau + verworfenZittern > 0 {
-            z.append(("Verworfen", "\(verworfenUngenau) ungenau, \(verworfenZittern) Zittern im Stand"))
+            z.append((String(localized: "Discarded"), String(localized: "\(verworfenUngenau) inaccurate, \(verworfenZittern) jitter while stationary")))
         }
-        if let a = ausgeduennt, a > 0 { z.append(("Ausgedünnt", "\(a)")) }
+        if let a = ausgeduennt, a > 0 { z.append((String(localized: "Thinned out"), "\(a)")) }
         if punkte > 0 {
-            z.append(("Genauigkeit", "Schnitt \(F.zahl(genauigkeitSchnittM, 1)) m, schlechteste \(Int(genauigkeitMaxM.rounded())) m"))
+            z.append((String(localized: "Accuracy"), String(localized: "average \(F.zahl(genauigkeitSchnittM, 1)) m, worst \(Int(genauigkeitMaxM.rounded())) m")))
         }
-        z.append(("Lücken über 60 s", luecken > 0 ? "\(luecken), längste \(groessteLueckeSek) s" : "keine"))
-        if neustarts > 0 { z.append(("App neu gestartet", "\(neustarts) mal")) }
+        z.append((String(localized: "Gaps over 60 s"), luecken > 0 ? String(localized: "\(luecken), longest \(groessteLueckeSek) s") : String(localized: "none")))
+        if neustarts > 0 { z.append((String(localized: "App restarted"), String(localized: "\(neustarts) times"))) }
         let endeText: String = switch ende {
-        case "manuell": "von Hand beendet"
-        case "stillstand": "automatisch (Stillstand)"
-        case "luecke": "automatisch (lange Lücke)"
-        case "kein_signal": "automatisch (kein GPS mehr)"
-        case "": "läuft noch"
+        case "manuell": String(localized: "ended manually")
+        case "stillstand": String(localized: "automatic (standstill)")
+        case "luecke": String(localized: "automatic (long gap)")
+        case "kein_signal": String(localized: "automatic (GPS lost)")
+        case "": String(localized: "still running")
         default: ende
         }
-        z.append(("Ende", endeText))
-        z.append(("Hintergrund", "Standort immer \(ja(standortImmer)), Hintergrund erlaubt \(ja(akkuOptimierungAus)), " +
-                  "Energiesparen \(ja(energiesparen))"))
-        z.append(("Berechtigungen", "Bewegung \(ja(bewegungErlaubt)), Benachrichtigungen \(ja(benachrichtigungen))"))
+        z.append((String(localized: "End"), endeText))
+        z.append((String(localized: "Background"), String(localized: "Location always \(ja(standortImmer)), background allowed \(ja(akkuOptimierungAus)), low power mode \(ja(energiesparen))")))
+        z.append((String(localized: "Permissions"), String(localized: "Motion \(ja(bewegungErlaubt)), notifications \(ja(benachrichtigungen))")))
         if offenZumSync >= 0 {
-            var s = "\(offenZumSync) offen"
-            s += adresse.isEmpty ? ", kein Server erreichbar" : ", Server \(adresse)"
-            if letzterSyncVorMin >= 0 { s += ", letzter Abgleich vor \(letzterSyncVorMin) min" }
-            z.append(("Sync beim Ende", s))
+            var s = String(localized: "\(offenZumSync) pending")
+            s += adresse.isEmpty ? String(localized: ", no server reachable") : String(localized: ", server \(adresse)")
+            if letzterSyncVorMin >= 0 { s += String(localized: ", last sync \(letzterSyncVorMin) min ago") }
+            z.append((String(localized: "Sync at end"), s))
         }
         let geraetText = [geraet, system, app.isEmpty ? "" : "App \(app)"].filter { !$0.isEmpty }.joined(separator: ", ")
-        z.append(("Gerät", geraetText))
+        z.append((String(localized: "Device"), geraetText))
         return z
     }
 }

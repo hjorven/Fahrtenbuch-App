@@ -164,15 +164,20 @@ final class LogikTests: XCTestCase {
         XCTAssertFalse(s.sollEnden(t(700), imFahrzeug: true))
     }
 
+    /// Expected text in the app language of the test run (English is the base language, German if the simulator is German).
+    private func sprache(_ en: String, _ de: String) -> String {
+        Bundle.main.preferredLocalizations.first == "de" ? de : en
+    }
+
     func testMonatsabrechnungNachricht() {
         let u = { (v: String, a: String, b: Double) in Statistik.Ueberweisung(von: v, an: a, betrag: b) }
         let namen = ["ben": "Ben", "anna": "Anna"]
         let n = Monatsabrechnung.nachricht([u("ich", "ben", 23.4)], ich: "ich", namen: namen, monat: 9)
-        XCTAssertEqual(n?.titel, "Abrechnung Oktober")
-        XCTAssertEqual(n?.text, "Du zahlst Ben 23,40 €.")
+        XCTAssertEqual(n?.titel, sprache("Settlement October", "Abrechnung Oktober"))
+        XCTAssertEqual(n?.text, sprache("You pay Ben 23,40 €.", "Du zahlst Ben 23,40 €."))
         XCTAssertEqual(n?.bezahlen?.an, "ben")
         let b = Monatsabrechnung.nachricht([u("anna", "ich", 5)], ich: "ich", namen: namen, monat: 0)
-        XCTAssertEqual(b?.text, "Anna zahlt dir 5,00 €.")
+        XCTAssertEqual(b?.text, sprache("Anna pays you 5,00 €.", "Anna zahlt dir 5,00 €."))
         XCTAssertNil(b?.bezahlen)
         XCTAssertNil(Monatsabrechnung.nachricht([u("anna", "ben", 5)], ich: "ich", namen: namen, monat: 0))
         XCTAssertNil(Monatsabrechnung.nachricht([u("ich", "ben", 1), u("ich", "anna", 2)], ich: "ich", namen: namen, monat: 0)?.bezahlen)
@@ -207,15 +212,15 @@ final class LogikTests: XCTestCase {
 
     func testWidgetMonatszeile() {
         XCTAssertEqual(Monatsabrechnung.zeile(Statistik.Saldo(fahrerId: "ich", km: 312.4, anteil: 10, bezahlt: 22.3), monat: 10),
-                       "November: 312 km · du bekommst 12,30 €")
-        XCTAssertEqual(Monatsabrechnung.zeile(Statistik.Saldo(fahrerId: "ich", km: 5, anteil: 0, bezahlt: 0), monat: 0), "Januar: 5 km")
+                       sprache("November: 312 km · you get 12,30 €", "November: 312 km · du bekommst 12,30 €"))
+        XCTAssertEqual(Monatsabrechnung.zeile(Statistik.Saldo(fahrerId: "ich", km: 5, anteil: 0, bezahlt: 0), monat: 0), sprache("January: 5 km", "Januar: 5 km"))
     }
 
     func testFehlertextMitWasTun() {
-        XCTAssertTrue(Fehlertext.aus(PBFehler(status: 401, text: "x")).contains("neu anmelden"))
+        XCTAssertTrue(Fehlertext.aus(PBFehler(status: 401, text: "x")).contains(sprache("sign in again", "neu anmelden")))
         XCTAssertEqual(Fehlertext.aus(PBFehler(status: 400, text: "Datum liegt in der Zukunft.")), "Datum liegt in der Zukunft.")
-        XCTAssertTrue(Fehlertext.aus(PBFehler(status: 400, text: "HTTP 400"), "Speichern").hasPrefix("Speichern ging nicht"))
-        XCTAssertTrue(Fehlertext.aus(PBFehler(status: 502, text: "HTTP 502")).contains("Problem melden"))
+        XCTAssertTrue(Fehlertext.aus(PBFehler(status: 400, text: "HTTP 400"), "Speichern").hasPrefix(sprache("Speichern didn't work", "Speichern ging nicht")))
+        XCTAssertTrue(Fehlertext.aus(PBFehler(status: 502, text: "HTTP 502")).contains(sprache("Report a problem", "Problem melden")))
         XCTAssertEqual(Fehlertext.aus(URLError(.timedOut)), Fehlertext.offline)
     }
 

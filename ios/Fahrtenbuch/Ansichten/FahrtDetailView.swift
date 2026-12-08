@@ -34,32 +34,32 @@ struct FahrtDetailView: View {
                         MapPolyline(coordinates: punkte)
                             .stroke(Color(hex: fz?.farbe ?? ""), style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
                         if let a = punkte.first { Marker("Start", systemImage: "flag", coordinate: a).tint(.green) }
-                        if let b = punkte.last { Marker("Ziel", systemImage: "flag.checkered", coordinate: b).tint(.red) }
+                        if let b = punkte.last { Marker("Destination", systemImage: "flag.checkered", coordinate: b).tint(.red) }
                     }
                     .frame(height: 280)
                     .listRowInsets(EdgeInsets())
                 }
             }
             Section {
-                LabeledContent("Auto", value: fz?.name ?? "Auto")
-                LabeledContent("Fahrer", value: n[fahrt.fahrerId] ?? "Fahrer")
-                LabeledContent("Datum", value: F.tag(fahrt.start))
+                LabeledContent("Car", value: fz?.name ?? String(localized: "Car"))
+                LabeledContent("Driver", value: n[fahrt.fahrerId] ?? String(localized: "Driver"))
+                LabeledContent("Date", value: F.tag(fahrt.start))
                 if let ende = fahrt.ende {
-                    LabeledContent("Zeit", value: "\(F.uhrzeit(fahrt.start))–\(F.uhrzeit(ende)) (\(F.dauer(ende.timeIntervalSince(fahrt.start))))")
+                    LabeledContent("Time", value: "\(F.uhrzeit(fahrt.start))–\(F.uhrzeit(ende)) (\(F.dauer(ende.timeIntervalSince(fahrt.start))))")
                 } else {
-                    LabeledContent("Zeit", value: "läuft seit \(F.uhrzeit(fahrt.start))")
+                    LabeledContent("Time", value: String(localized: "running since \(F.uhrzeit(fahrt.start))"))
                 }
-                LabeledContent("Strecke", value: F.km(fahrt.km))
+                LabeledContent("Distance", value: F.km(fahrt.km))
                 if abs(fahrt.km - fahrt.streckeKm) > 0.05 && fahrt.streckeKm > 0 {
-                    LabeledContent("GPS gemessen", value: F.km(fahrt.streckeKm))
+                    LabeledContent("Measured by GPS", value: F.km(fahrt.streckeKm))
                 }
                 if !fahrt.startOrt.isEmpty || !fahrt.zielOrt.isEmpty {
-                    LabeledContent("Von", value: fahrt.startOrt)
-                    LabeledContent("Nach", value: fahrt.zielOrt)
+                    LabeledContent("From", value: fahrt.startOrt)
+                    LabeledContent("To", value: fahrt.zielOrt)
                 }
-                LabeledContent("Kilometerstand", value: "\(F.kmStand(fahrt.kmStart)) → \(F.kmStand(fahrt.kmEnde))")
-                LabeledContent("Durchschnitt", value: "\(F.zahl(fahrt.schnittKmh, 0)) km/h")
-                LabeledContent("Höchstgeschwindigkeit", value: "\(F.zahl(fahrt.maxKmh, 0)) km/h")
+                LabeledContent("Odometer", value: "\(F.kmStand(fahrt.kmStart)) → \(F.kmStand(fahrt.kmEnde))")
+                LabeledContent("Average", value: "\(F.zahl(fahrt.schnittKmh, 0)) km/h")
+                LabeledContent("Top speed", value: "\(F.zahl(fahrt.maxKmh, 0)) km/h")
             }
             if fahrt.test {
                 let diagnose = Diagnose.aus(fahrt.diagnose)
@@ -69,34 +69,34 @@ struct FahrtDetailView: View {
                             LabeledContent(z.0, value: z.1)
                         }
                     } else {
-                        Text("Keine Diagnose gespeichert.")
+                        Text("No diagnostics saved.")
                     }
-                    ShareLink(item: diagnoseText(fz?.name ?? "", diagnose), subject: Text("Fahrtenbuch Diagnose")) {
-                        Label("Diagnose exportieren", systemImage: "square.and.arrow.up")
+                    ShareLink(item: diagnoseText(fz?.name ?? "", diagnose), subject: Text("Fahrtenbuch diagnostics")) {
+                        Label("Export diagnostics", systemImage: "square.and.arrow.up")
                     }
                 } header: {
-                    Text("Test-Fahrt")
+                    Text("Test trip")
                 } footer: {
-                    Text("Zählt nicht in Statistik, km-Stand und Display.")
+                    Text("Not counted in statistics, odometer or display.")
                 }
             }
-            Section("Zweck") {
-                Picker("Zweck", selection: $zweck) {
+            Section("Purpose") {
+                Picker("Purpose", selection: $zweck) {
                     ForEach(F.zwecke, id: \.0) { Text($0.1).tag($0.0) }
                 }
                 .pickerStyle(.segmented)
                 .disabled(!eigene)
             }
-            Section("Notiz") {
-                TextField("Notiz", text: $notiz, axis: .vertical)
+            Section("Note") {
+                TextField("Note", text: $notiz, axis: .vertical)
                     .disabled(!eigene)
             }
             if eigene && fahrt.ende != nil {
                 Section {
-                    Button("Tacho-Stand eintragen", systemImage: "gauge.with.dots.needle.50percent") { tacho = true }
-                    Button("Bearbeiten", systemImage: "pencil") { bearbeiten = true }
-                    Button("Teilen", systemImage: "scissors") { teilen = true }
-                    Button("Mit nächster Fahrt zusammenlegen", systemImage: "arrow.triangle.merge") {
+                    Button("Enter odometer reading", systemImage: "gauge.with.dots.needle.50percent") { tacho = true }
+                    Button("Edit", systemImage: "pencil") { bearbeiten = true }
+                    Button("Split", systemImage: "scissors") { teilen = true }
+                    Button("Merge with next trip", systemImage: "arrow.triangle.merge") {
                         naechste = naechsteFahrt()
                         zusammenFragen = true
                     }
@@ -105,49 +105,49 @@ struct FahrtDetailView: View {
             // Roadmap Nr. 6: vorläufige Fahrt bestätigen, Mitfahrer, Fahrer ändern.
             if eigene && fahrt.vorlaeufig && fahrt.ende != nil {
                 Section {
-                    Button("Ja, das war meine Fahrt") { fahrt.vorlaeufig = false; fahrt.dirty = true; speichernUndSync() }
-                    Button("Jemand anderes ist gefahren") { fahrerWaehlen = true }.disabled(!fahrt.aufServer)
-                    Button("Löschen", role: .destructive) { loeschenFragen = true }
+                    Button("Yes, that was my trip") { fahrt.vorlaeufig = false; fahrt.dirty = true; speichernUndSync() }
+                    Button("Someone else drove") { fahrerWaehlen = true }.disabled(!fahrt.aufServer)
+                    Button("Delete", role: .destructive) { loeschenFragen = true }
                 } header: {
-                    Text("War das deine Fahrt?")
+                    Text("Was this your trip?")
                 } footer: {
-                    Text("Automatisch aufgezeichnet. Sie zählt erst, wenn du sie bestätigst.")
+                    Text("Recorded automatically. It only counts once you confirm it.")
                 }
             }
             if fahrt.ende != nil && !fahrt.test {
                 Section {
-                    LabeledContent("Mitfahrer", value: fahrt.mitfahrer.isEmpty ? "niemand" : fahrt.mitfahrer.map { n[$0] ?? "jemand" }.joined(separator: ", "))
+                    LabeledContent("Passengers", value: fahrt.mitfahrer.isEmpty ? String(localized: "nobody") : fahrt.mitfahrer.map { n[$0] ?? String(localized: "someone") }.joined(separator: ", "))
                     if !eigene {
                         let dabei = fahrt.mitfahrer.contains(Konto.shared.userId)
-                        Button(dabei ? "Ich war doch nicht dabei" : "Ich bin mitgefahren") { Task { await mitfahren(raus: dabei) } }
+                        Button(dabei ? "I wasn't on this trip after all" : "I was a passenger") { Task { await mitfahren(raus: dabei) } }
                     }
                     if let mitFehler { Text(mitFehler).font(.footnote).foregroundStyle(.red) }
                 } footer: {
                     if !fahrt.mitfahrer.isEmpty {
-                        Text("Die Kosten der Fahrt teilen sich \(1 + fahrt.mitfahrer.count) Personen, die km zählen beim Fahrer.")
+                        Text("The cost of this trip is shared by \(1 + fahrt.mitfahrer.count) people; the km count for the driver.")
                     }
                 }
             }
             if eigene {
                 Section {
                     if fahrt.ende != nil && fahrt.aufServer && !fahrt.test {
-                        Button("Fahrer ändern") { fahrerWaehlen = true }
+                        Button("Change driver") { fahrerWaehlen = true }
                     }
-                    Button("Fahrt löschen", role: .destructive) { loeschenFragen = true }
+                    Button("Delete trip", role: .destructive) { loeschenFragen = true }
                 }
             } else {
                 Section {
-                    Text("Nur \(n[fahrt.fahrerId] ?? "der Fahrer") kann diese Fahrt bearbeiten.")
+                    Text("Only \(n[fahrt.fahrerId] ?? String(localized: "the driver")) can edit this trip.")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
             }
         }
-        .navigationTitle(fz?.name ?? "Fahrt")
+        .navigationTitle(fz?.name ?? String(localized: "Trip"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if eigene && (zweck != fahrt.zweck || notiz != fahrt.notiz) {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Sichern") {
+                    Button("Save") {
                         sichern()
                         withAnimation { gespeichert = true }
                         Task {
@@ -170,7 +170,7 @@ struct FahrtDetailView: View {
         }
         .overlay(alignment: .bottom) {
             if gespeichert {
-                Text("Gespeichert")
+                Text("Saved")
                     .font(.subheadline.bold())
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
@@ -192,16 +192,16 @@ struct FahrtDetailView: View {
         }
         .confirmationDialog(zusammenTitel, isPresented: $zusammenFragen, titleVisibility: .visible) {
             if let b = naechste {
-                Button("Zusammenlegen") { zusammenlegen(b) }
+                Button("Merge") { zusammenlegen(b) }
             }
         } message: {
             if let b = naechste {
-                Text("Die Fahrt ab \(F.uhrzeit(b.start)) (\(F.km(b.km))) wird an diese angehängt.")
+                Text("The trip from \(F.uhrzeit(b.start)) (\(F.km(b.km))) will be appended to this one.")
             } else {
-                Text("Es gibt keine spätere eigene Fahrt mit diesem Auto.")
+                Text("There is no later trip of yours with this car.")
             }
         }
-        .confirmationDialog("Wer ist gefahren?", isPresented: $fahrerWaehlen, titleVisibility: .visible) {
+        .confirmationDialog("Who drove?", isPresented: $fahrerWaehlen, titleVisibility: .visible) {
             ForEach(benutzer.filter { $0.id != Konto.shared.userId && $0.id != Konto.lokal }, id: \.id) { b in
                 Button(b.name) {
                     fahrt.fahrerId = b.id
@@ -212,10 +212,10 @@ struct FahrtDetailView: View {
                 }
             }
         } message: {
-            Text("Die Fahrt gehört dann dieser Person und zählt dort. Zurück geht es nur über sie.")
+            Text("The trip then belongs to this person and counts for them. Only they can change it back.")
         }
-        .confirmationDialog("Fahrt löschen?", isPresented: $loeschenFragen, titleVisibility: .visible) {
-            Button("Löschen", role: .destructive) {
+        .confirmationDialog("Delete trip?", isPresented: $loeschenFragen, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) {
                 fahrt.geloescht = true
                 fahrt.dirty = true
                 try? context.save()
@@ -223,11 +223,11 @@ struct FahrtDetailView: View {
                 dismiss()
             }
         } message: {
-            Text("Die Fahrt verschwindet auf allen Geräten.")
+            Text("The trip will disappear on all devices.")
         }
     }
 
-    private var zusammenTitel: String { naechste == nil ? "Keine nächste Fahrt" : "Fahrten zusammenlegen?" }
+    private var zusammenTitel: String { naechste == nil ? String(localized: "No next trip") : String(localized: "Merge trips?") }
 
     private func speichernUndSync() {
         try? context.save()
@@ -235,14 +235,14 @@ struct FahrtDetailView: View {
     }
 
     private func mitfahren(raus: Bool) async {
-        guard let a = Konto.shared.anmeldung else { mitFehler = "Mitfahren geht nur mit Server-Anmeldung."; return }
+        guard let a = Konto.shared.anmeldung else { mitFehler = String(localized: "Joining as a passenger requires signing in to the server."); return }
         guard let url = await PocketBase.ersteErreichbare([a.serverUrl, Konto.shared.tailscaleUrl]) else { mitFehler = Fehlertext.offline; return }
         do {
             fahrt.mitfahrer = try await PocketBase.mitfahren(server: url, token: a.token, fahrt: fahrt.id, raus: raus)
             try? context.save()
             mitFehler = nil
         } catch {
-            mitFehler = Fehlertext.aus(error, "Mitfahren")
+            mitFehler = Fehlertext.aus(error, String(localized: "Joining as a passenger"))
         }
     }
 
@@ -256,7 +256,7 @@ struct FahrtDetailView: View {
 
     /// Nächste eigene Fahrt mit demselben Auto, die sich anhängen lässt.
     private func diagnoseText(_ auto: String, _ d: Diagnose?) -> String {
-        var s = "Test-Fahrt \(auto), \(F.tag(fahrt.start)), \(F.km(fahrt.km))\n"
+        var s = String(localized: "Test trip \(auto), \(F.tag(fahrt.start)), \(F.km(fahrt.km))\n")
         for (t, w) in d?.zeilen() ?? [] { s += "\(t): \(w)\n" }
         return s + "\n" + fahrt.diagnose
     }
@@ -313,7 +313,7 @@ struct TeilenView: View {
                                 .stroke(farbe, style: StrokeStyle(lineWidth: 5, lineCap: .round))
                             MapPolyline(coordinates: Array(punkte[i...]))
                                 .stroke(.gray, style: StrokeStyle(lineWidth: 5, lineCap: .round))
-                            Marker("Teilen", systemImage: "scissors", coordinate: punkte[i]).tint(.orange)
+                            Marker("Split", systemImage: "scissors", coordinate: punkte[i]).tint(.orange)
                         }
                         .frame(height: 280)
                         .listRowInsets(EdgeInsets())
@@ -323,22 +323,22 @@ struct TeilenView: View {
                     Section {
                         Slider(value: $anteilOhneRoute, in: 0.05...0.95)
                     } footer: {
-                        Text("Diese Fahrt hat keine Route, die Strecke wird anteilig aufgeteilt.")
+                        Text("This trip has no route; the distance is split proportionally.")
                     }
                 }
                 Section {
-                    LabeledContent("Erster Teil", value: F.km(km1))
-                    LabeledContent("Zweiter Teil", value: F.km(fahrt.km - km1))
+                    LabeledContent("First part", value: F.km(km1))
+                    LabeledContent("Second part", value: F.km(fahrt.km - km1))
                 } footer: {
-                    Text("Die Uhrzeit am Teilpunkt wird anhand der Strecke geschätzt und lässt sich danach bearbeiten.")
+                    Text("The time at the split point is estimated from the distance and can be edited afterwards.")
                 }
             }
-            .navigationTitle("Fahrt teilen")
+            .navigationTitle("Split trip")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Teilen") { teilen(anteil: anteil, punkt: mitRoute ? i : nil) }
+                    Button("Split") { teilen(anteil: anteil, punkt: mitRoute ? i : nil) }
                 }
             }
             .onAppear { index = Double(max(punkte.count / 2, 1)) }

@@ -6,8 +6,8 @@ import Foundation
 // greift nur die App-Version wirklich auf die Aufzeichnung zu.
 
 struct FahrtStartenIntent: LiveActivityIntent {
-    static let title: LocalizedStringResource = "Fahrt starten"
-    static let description = IntentDescription("Startet die Aufzeichnung mit dem zuletzt gewählten Auto.")
+    static let title: LocalizedStringResource = "Start trip"
+    static let description = IntentDescription("Starts recording with the most recently chosen car.")
 
     init() {}
 
@@ -21,8 +21,8 @@ struct FahrtStartenIntent: LiveActivityIntent {
 }
 
 struct FahrtBeendenIntent: LiveActivityIntent {
-    static let title: LocalizedStringResource = "Fahrt beenden"
-    static let description = IntentDescription("Beendet die laufende Fahrt.")
+    static let title: LocalizedStringResource = "End trip"
+    static let description = IntentDescription("Ends the current trip.")
 
     init() {}
 
@@ -38,8 +38,8 @@ struct FahrtBeendenIntent: LiveActivityIntent {
 /// Roadmap Nr. 6: iOS meldet Apps kein Bluetooth-Ereignis. Die Kurzbefehl-Automation "Bluetooth
 /// verbunden" ruft deshalb diesen Intent auf, der nur fragt ("Fährst du?") und nie still startet.
 struct FahrtFragenIntent: AppIntent {
-    static let title: LocalizedStringResource = "Fragen: Fährst du?"
-    static let description = IntentDescription("Zeigt eine Mitteilung mit „Ich fahre“ und „Nein“. Für die Automation beim Verbinden mit dem Auto-Bluetooth.")
+    static let title: LocalizedStringResource = "Ask: Are you driving?"
+    static let description = IntentDescription("Shows a notification with “I'm driving” and “No”. For the automation when connecting to the car's Bluetooth.")
     static let openAppWhenRun = false
 
     init() {}
@@ -55,9 +55,9 @@ struct FahrtFragenIntent: AppIntent {
 
 /// Für den Schalter im Kontrollzentrum.
 struct FahrtUmschaltenIntent: SetValueIntent, LiveActivityIntent {
-    static let title: LocalizedStringResource = "Fahrt umschalten"
+    static let title: LocalizedStringResource = "Toggle trip"
 
-    @Parameter(title: "Fahrt läuft")
+    @Parameter(title: "Trip running")
     var value: Bool
 
     init() {}

@@ -22,9 +22,9 @@ enum FahrtFehler: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .nichtAngemeldet: "Bitte zuerst in der App anmelden."
-        case .keinFahrzeug: "Bitte in der App ein Auto wählen."
-        case .keinStandort: "Standortzugriff fehlt. Bitte in den Einstellungen erlauben."
+        case .nichtAngemeldet: String(localized: "Please sign in to the app first.")
+        case .keinFahrzeug: String(localized: "Please choose a car in the app.")
+        case .keinStandort: String(localized: "Location access is missing. Please allow it in Settings.")
         }
     }
 }
@@ -120,7 +120,7 @@ final class FahrtRecorder {
         }
 
         let fzId = fahrt.fahrzeugId
-        let name = (try? context.fetch(FetchDescriptor<Fahrzeug>(predicate: #Predicate { $0.id == fzId })).first?.name) ?? "Auto"
+        let name = (try? context.fetch(FetchDescriptor<Fahrzeug>(predicate: #Predicate { $0.id == fzId })).first?.name) ?? String(localized: "Car")
         laufend = LaufendeFahrt(fahrtId: fahrt.id, fahrzeugId: fahrt.fahrzeugId, fahrzeugName: name,
                                 start: fahrt.start, km: meterVorher / 1000)
 
@@ -371,8 +371,8 @@ final class FahrtRecorder {
         if f.vorlaeufig {
             // Roadmap Nr. 6.3: unbestätigte Fahrt am Ende nachfragen (bestätigen im Fahrt-Detail).
             let inhalt = UNMutableNotificationContent()
-            inhalt.title = "War das deine Fahrt?"
-            inhalt.body = "\(F.km(f.streckeKm)) vorläufig aufgezeichnet. In der App bestätigen, Fahrer ändern oder löschen."
+            inhalt.title = String(localized: "Was this your trip?")
+            inhalt.body = String(localized: "\(F.km(f.streckeKm)) recorded provisionally. Confirm, change the driver or delete it in the app.")
             Task { try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "vorlaeufigEnde", content: inhalt, trigger: nil)) }
         }
         aufraeumen()

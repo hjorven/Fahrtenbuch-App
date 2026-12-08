@@ -21,8 +21,8 @@ struct PlanungAbschnitte: View {
     @State private var betrag = ""
     @State private var notiz = ""
 
-    static let kostenArten = [("werkstatt", "Werkstatt"), ("versicherung", "Versicherung"), ("steuer", "Steuer"),
-                              ("waesche", "Wäsche"), ("parken", "Parken"), ("sonstiges", "Sonstiges")]
+    static let kostenArten = [("werkstatt", String(localized: "Repairs")), ("versicherung", String(localized: "Insurance")), ("steuer", String(localized: "Tax")),
+                              ("waesche", String(localized: "Car wash")), ("parken", String(localized: "Parking")), ("sonstiges", String(localized: "Other"))]
 
     /// Betrag aus der Eingabe ("189,90", "1.200,50 €", "45"), nil wenn unsinnig (wie der Server: 0 bis 50 000).
     nonisolated static func betragLesen(_ text: String) -> Double? {
@@ -32,12 +32,12 @@ struct PlanungAbschnitte: View {
         return (v * 100).rounded() / 100
     }
 
-    private static let arten = [("tuev", "TÜV"), ("inspektion", "Inspektion"), ("reifen", "Reifen"), ("versicherung", "Versicherung"), ("sonstiges", "Sonstiges")]
+    private static let arten = [("tuev", "TÜV"), ("inspektion", String(localized: "Service")), ("reifen", String(localized: "Tyres")), ("versicherung", String(localized: "Insurance")), ("sonstiges", String(localized: "Other"))]
 
-    private func auto(_ id: String) -> String { fahrzeuge.first { $0.id == id }?.name ?? "Auto" }
+    private func auto(_ id: String) -> String { fahrzeuge.first { $0.id == id }?.name ?? String(localized: "Car") }
 
     var body: some View {
-        Section("Auto reservieren") {
+        Section("Reserve car") {
             if let fehler { Text(fehler).foregroundStyle(.red).font(.footnote) }
             ForEach(reservierungen.indices, id: \.self) { i in
                 let r = reservierungen[i]
@@ -47,31 +47,31 @@ struct PlanungAbschnitte: View {
                     Text("\(F.datum(v)) \(F.uhrzeit(v))–\(F.uhrzeit(b))").font(.footnote).foregroundStyle(.secondary)
                 }
             }
-            Button("Auto reservieren") { autoId = fahrzeuge.first?.id ?? ""; neueReservierung = true }
+            Button("Reserve car") { autoId = fahrzeuge.first?.id ?? ""; neueReservierung = true }
         }
-        Section("Termine (TÜV, Inspektion …)") {
+        Section("Appointments (TÜV, service …)") {
             ForEach(termine.indices, id: \.self) { i in
                 let t = termine[i]
                 let f = PbDatum.datum(t.s("faellig")) ?? Date()
                 let tage = Int(f.timeIntervalSinceNow / 86400)
                 HStack {
                     VStack(alignment: .leading) {
-                        Text("\(Self.arten.first { $0.0 == t.s("art") }?.1 ?? "Termin") · \(auto(t.s("fahrzeug")))")
-                        Text("\(F.datum(f)) · \(tage < 0 ? "seit \(-tage) Tagen fällig" : "in \(tage) Tagen")")
+                        Text("\(Self.arten.first { $0.0 == t.s("art") }?.1 ?? String(localized: "Appointment")) · \(auto(t.s("fahrzeug")))")
+                        Text("\(F.datum(f)) · \(tage < 0 ? (tage == -1 ? String(localized: "overdue for 1 day") : String(localized: "overdue for \(-tage) days")) : (tage == 1 ? String(localized: "in 1 day") : String(localized: "in \(tage) days")))")
                             .font(.footnote).foregroundStyle(tage <= 30 ? .red : .secondary)
                     }
                     Spacer()
-                    Button("Erledigt") { Task { await aendern("termin", t.s("id"), ["erledigt": true]) } }
+                    Button("Done") { Task { await aendern("termin", t.s("id"), ["erledigt": true]) } }
                 }
             }
-            Button("Termin eintragen") { autoId = fahrzeuge.first?.id ?? ""; neuerTermin = true }
+            Button("Add appointment") { autoId = fahrzeuge.first?.id ?? ""; neuerTermin = true }
         }
-        Section("Sonstige Kosten (Werkstatt, Parken …)") {
+        Section("Other costs (repairs, parking …)") {
             ForEach(kosten.prefix(10).indices, id: \.self) { i in
                 let k = kosten[i]
                 HStack {
                     VStack(alignment: .leading) {
-                        Text("\(k.b("test") ? "TEST · " : "")\(Self.kostenArten.first { $0.0 == k.s("art") }?.1 ?? "Kosten") · \(auto(k.s("fahrzeug")))")
+                        Text("\(k.b("test") ? "TEST · " : "")\(Self.kostenArten.first { $0.0 == k.s("art") }?.1 ?? String(localized: "Costs")) · \(auto(k.s("fahrzeug")))")
                         Text(F.datum(PbDatum.datum(k.s("datum")) ?? Date()) + (k.s("notiz").isEmpty ? "" : " · \(k.s("notiz"))"))
                             .font(.footnote).foregroundStyle(.secondary).lineLimit(1)
                     }
@@ -79,29 +79,29 @@ struct PlanungAbschnitte: View {
                     Text(F.euro(k.d("betrag")))
                 }
                 .swipeActions {
-                    Button("Löschen", role: .destructive) { Task { await aendern("kosten", k.s("id"), ["geloescht": true]) } }
+                    Button("Delete", role: .destructive) { Task { await aendern("kosten", k.s("id"), ["geloescht": true]) } }
                 }
             }
-            Button("Kosten eintragen") { autoId = fahrzeuge.first?.id ?? ""; betrag = ""; notiz = ""; datum = Date(); neueKosten = true }
+            Button("Add costs") { autoId = fahrzeuge.first?.id ?? ""; betrag = ""; notiz = ""; datum = Date(); neueKosten = true }
         }
         .task { await laden() }
         .sheet(isPresented: $neueKosten) {
             NavigationStack {
                 Form {
-                    Picker("Auto", selection: $autoId) { ForEach(fahrzeuge) { Text($0.name).tag($0.id) } }
-                    Picker("Art", selection: $kostenArt) { ForEach(Self.kostenArten, id: \.0) { Text($0.1).tag($0.0) } }
-                    TextField("Betrag in €", text: $betrag).keyboardType(.decimalPad)
+                    Picker(String(localized: "Car"), selection: $autoId) { ForEach(fahrzeuge) { Text($0.name).tag($0.id) } }
+                    Picker("Type", selection: $kostenArt) { ForEach(Self.kostenArten, id: \.0) { Text($0.1).tag($0.0) } }
+                    TextField("Amount in €", text: $betrag).keyboardType(.decimalPad)
                     if !betrag.isEmpty && Self.betragLesen(betrag) == nil {
-                        Text("Bitte einen Betrag zwischen 0 und 50 000 € eingeben").font(.footnote).foregroundStyle(.red)
+                        Text("Please enter an amount between 0 and 50,000 €").font(.footnote).foregroundStyle(.red)
                     }
-                    TextField("Notiz (optional)", text: $notiz)
-                    DatePicker("Am", selection: $datum, in: ...Date(), displayedComponents: .date)
+                    TextField("Note (optional)", text: $notiz)
+                    DatePicker("On", selection: $datum, in: ...Date(), displayedComponents: .date)
                 }
-                .navigationTitle("Kosten eintragen")
+                .navigationTitle("Add costs")
                 .toolbar {
-                    ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { neueKosten = false } }
+                    ToolbarItem(placement: .cancellationAction) { Button("Cancel") { neueKosten = false } }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Sichern") {
+                        Button("Save") {
                             neueKosten = false
                             let ich = Konto.shared.anmeldung?.userId ?? ""
                             Task {
@@ -118,15 +118,15 @@ struct PlanungAbschnitte: View {
         .sheet(isPresented: $neuerTermin) {
             NavigationStack {
                 Form {
-                    Picker("Auto", selection: $autoId) { ForEach(fahrzeuge) { Text($0.name).tag($0.id) } }
-                    Picker("Art", selection: $art) { ForEach(Self.arten, id: \.0) { Text($0.1).tag($0.0) } }
-                    DatePicker("Fällig am", selection: $datum, displayedComponents: .date)
+                    Picker(String(localized: "Car"), selection: $autoId) { ForEach(fahrzeuge) { Text($0.name).tag($0.id) } }
+                    Picker("Type", selection: $art) { ForEach(Self.arten, id: \.0) { Text($0.1).tag($0.0) } }
+                    DatePicker("Due on", selection: $datum, displayedComponents: .date)
                 }
-                .navigationTitle("Termin eintragen")
+                .navigationTitle("Add appointment")
                 .toolbar {
-                    ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { neuerTermin = false } }
+                    ToolbarItem(placement: .cancellationAction) { Button("Cancel") { neuerTermin = false } }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Sichern") {
+                        Button("Save") {
                             neuerTermin = false
                             Task { await anlegen("termin", ["fahrzeug": autoId, "art": art, "faellig": PbDatum.text(datum)]) }
                         }
@@ -137,15 +137,15 @@ struct PlanungAbschnitte: View {
         .sheet(isPresented: $neueReservierung) {
             NavigationStack {
                 Form {
-                    Picker("Auto", selection: $autoId) { ForEach(fahrzeuge) { Text($0.name).tag($0.id) } }
-                    DatePicker("Ab", selection: $von)
-                    DatePicker("Bis", selection: $bis)
+                    Picker(String(localized: "Car"), selection: $autoId) { ForEach(fahrzeuge) { Text($0.name).tag($0.id) } }
+                    DatePicker("From", selection: $von)
+                    DatePicker("Until", selection: $bis)
                 }
-                .navigationTitle("Auto reservieren")
+                .navigationTitle("Reserve car")
                 .toolbar {
-                    ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { neueReservierung = false } }
+                    ToolbarItem(placement: .cancellationAction) { Button("Cancel") { neueReservierung = false } }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Reservieren") {
+                        Button("Reserve") {
                             neueReservierung = false
                             Task {
                                 await anlegen("reservierung", ["fahrzeug": autoId, "wer": Konto.shared.anmeldung?.userId ?? "",
@@ -165,7 +165,7 @@ struct PlanungAbschnitte: View {
     }
 
     private func laden() async {
-        guard let (url, token) = await verbindung() else { fehler = "Server nicht erreichbar."; return }
+        guard let (url, token) = await verbindung() else { fehler = String(localized: "Server unreachable."); return }
         do {
             let jetzt = Date()
             termine = try await PocketBase.liste(server: url, token: token, collection: "termin", seit: "")
@@ -180,16 +180,16 @@ struct PlanungAbschnitte: View {
                 .sorted { $0.s("datum") > $1.s("datum") }
             fehler = nil
         } catch {
-            fehler = "Termine und Reservierungen nicht lesbar (älterer Server?)."
+            fehler = String(localized: "Could not read appointments and reservations (older server?).")
         }
     }
 
     private func anlegen(_ col: String, _ body: JSON) async {
-        guard let (url, token) = await verbindung() else { fehler = "Server nicht erreichbar."; return }
+        guard let (url, token) = await verbindung() else { fehler = String(localized: "Server unreachable."); return }
         do {
             try await PocketBase.anlegen(server: url, token: token, collection: col, body: body)
         } catch {
-            fehler = Fehlertext.aus(error, "Speichern")  // z. B. "Das Auto ist in der Zeit schon reserviert."
+            fehler = Fehlertext.aus(error, String(localized: "Saving"))  // z. B. "Das Auto ist in der Zeit schon reserviert."
         }
         await laden()
     }

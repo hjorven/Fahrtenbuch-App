@@ -221,9 +221,9 @@ extension Fahrzeug {
 
 enum Antrieb {
     static let arten: [(wert: String, text: String)] = [
-        ("diesel", "Diesel"), ("benzin", "Benzin"), ("elektro", "Elektro"), ("sonstiges", "Sonstiges"),
+        ("diesel", "Diesel"), ("benzin", String(localized: "Petrol")), ("elektro", String(localized: "Electric")), ("sonstiges", String(localized: "Other")),
     ]
-    static let ladeorte: [(wert: String, text: String)] = [("zuhause", "Zuhause"), ("oeffentlich", "Öffentlich")]
+    static let ladeorte: [(wert: String, text: String)] = [("zuhause", String(localized: "Home")), ("oeffentlich", String(localized: "Public"))]
 
     /// Schlüssel für den Namensabgleich mit dem Server.
     static func namensSchluessel(_ name: String) -> String {

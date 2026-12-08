@@ -20,9 +20,9 @@ struct StatistikView: View {
 
         List {
             Section {
-                Picker("Ansicht", selection: $jahrAnsicht) {
-                    Text("Monat").tag(false)
-                    Text("Jahr").tag(true)
+                Picker("View", selection: $jahrAnsicht) {
+                    Text("Month").tag(false)
+                    Text("Year").tag(true)
                 }
                 .pickerStyle(.segmented)
                 HStack {
@@ -51,15 +51,15 @@ struct StatistikView: View {
 
             if let t = Statistik.tachoAbweichung(fahrten) {
                 Section {
-                    LabeledContent("GPS gegenüber Tacho", value: "\(t.prozent >= 0 ? "+" : "")\(F.zahl(t.prozent)) %")
+                    LabeledContent("GPS vs. odometer", value: "\(t.prozent >= 0 ? "+" : "")\(F.zahl(t.prozent)) %")
                 } header: {
-                    Text("Tacho-Abgleich")
+                    Text("Odometer check")
                 } footer: {
-                    Text("Aus \(t.fahrten) Fahrten mit eingetragenem Tacho-Stand: GPS \(F.km(t.gpsKm)), Tacho \(F.km(t.tachoKm)).")
+                    Text("From \(t.fahrten) trips with an odometer reading: GPS \(F.km(t.gpsKm)), odometer \(F.km(t.tachoKm)).")
                 }
             }
         }
-        .navigationTitle("Statistik")
+        .navigationTitle("Statistics")
         .toolbar { StandardToolbar() }
     }
 
@@ -83,16 +83,16 @@ struct StatistikView: View {
         let summe = werte.reduce(0) { $0 + $1.km }
         Section {
             Chart(werte) { w in
-                BarMark(x: .value("Monat", monatsKuerzel(w.monat)), y: .value("km", w.km))
-                    .foregroundStyle(by: .value("Auto", w.auto))
+                BarMark(x: .value("Month", monatsKuerzel(w.monat)), y: .value("km", w.km))
+                    .foregroundStyle(by: .value("Car", w.auto))
             }
             .chartXScale(domain: (1...12).map(monatsKuerzel))
             .chartForegroundStyleScale(domain: fahrzeuge.filter(\.aktiv).map(\.name),
                                        range: fahrzeuge.filter(\.aktiv).map { Color(hex: $0.farbe) })
             .frame(height: 220)
-            LabeledContent("Gesamt im Jahr", value: F.km(summe))
+            LabeledContent("Total for the year", value: F.km(summe))
         } header: {
-            Text("Kilometer pro Monat")
+            Text("Kilometres per month")
         }
     }
 
@@ -115,28 +115,28 @@ struct StatistikView: View {
             .reduce(0.0) { $0 + $1.km }
         let kosten = imZeitraum.reduce(0.0) { $0 + $1.kosten }
         let verlauf = Statistik.verbrauchVerlauf(eigene, elektrisch: fz.elektrisch)
-        let zeitraumText = jahrAnsicht ? "im Jahr" : "im Monat"
+        let zeitraumText = jahrAnsicht ? String(localized: "(year)") : String(localized: "(month)")
         Section {
-            LabeledContent("Gefahren \(zeitraumText)", value: F.km(km))
-            LabeledContent(fz.elektrisch ? "Ladekosten \(zeitraumText)" : "Getankt \(zeitraumText)", value: F.euro(kosten))
+            LabeledContent("Driven \(zeitraumText)", value: F.km(km))
+            LabeledContent(fz.elektrisch ? "Charging costs \(zeitraumText)" : "Fuel costs \(zeitraumText)", value: F.euro(kosten))
             if fz.elektrisch {
                 let zuhause = imZeitraum.filter { $0.ladeort == "zuhause" }.reduce(0.0) { $0 + $1.liter }
                 let oeffentlich = imZeitraum.filter { $0.ladeort != "zuhause" }.reduce(0.0) { $0 + $1.liter }
-                LabeledContent("Zuhause geladen (kostenlos)", value: "\(F.zahl(zuhause)) kWh")
-                LabeledContent("Öffentlich geladen", value: "\(F.zahl(oeffentlich)) kWh")
+                LabeledContent("Charged at home (free)", value: "\(F.zahl(zuhause)) kWh")
+                LabeledContent("Charged publicly", value: "\(F.zahl(oeffentlich)) kWh")
                 if zuhause + oeffentlich > 0 {
-                    LabeledContent("Anteil zuhause", value: "\(F.zahl(zuhause / (zuhause + oeffentlich) * 100, 0)) %")
+                    LabeledContent("Share at home", value: "\(F.zahl(zuhause / (zuhause + oeffentlich) * 100, 0)) %")
                 }
             }
-            LabeledContent("Verbrauch", value: verbrauch.map { "\(F.zahl($0.literPro100km)) \(fz.einheit)/100 km" }
-                           ?? (fz.elektrisch ? "zu wenig Ladedaten" : "zu wenig Tankdaten"))
-            LabeledContent(fz.preisProKm > 0 ? "Preis pro km (fest)" : "Kosten pro km",
+            LabeledContent("Consumption", value: verbrauch.map { "\(F.zahl($0.literPro100km)) \(fz.einheit)/100 km" }
+                           ?? (fz.elektrisch ? String(localized: "not enough charging data") : String(localized: "not enough fuel data")))
+            LabeledContent(fz.preisProKm > 0 ? "Price per km (fixed)" : "Cost per km",
                            value: kpk[fz.id].map { "\(F.zahl($0, 3)) €" } ?? "–")
             if verlauf.count >= 2 {
                 Chart(verlauf) { p in
-                    LineMark(x: .value("Datum", p.datum), y: .value(fz.einheit, p.wert))
+                    LineMark(x: .value("Date", p.datum), y: .value(fz.einheit, p.wert))
                         .foregroundStyle(Color(hex: fz.farbe))
-                    PointMark(x: .value("Datum", p.datum), y: .value(fz.einheit, p.wert))
+                    PointMark(x: .value("Date", p.datum), y: .value(fz.einheit, p.wert))
                         .foregroundStyle(Color(hex: fz.farbe))
                 }
                 .chartYAxisLabel("\(fz.einheit)/100 km")
@@ -161,12 +161,12 @@ struct StatistikView: View {
         let offen = Statistik.ueberweisungen(abrechnung)
         Section {
             if abrechnung.isEmpty {
-                Text("Keine Fahrten in diesem Monat").foregroundStyle(.secondary)
+                Text("No trips this month").foregroundStyle(.secondary)
             }
             ForEach(abrechnung) { s in
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(n[s.fahrerId] ?? "Fahrer").font(.headline)
+                        Text(n[s.fahrerId] ?? String(localized: "Driver")).font(.headline)
                         Text(detail(s)).font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()
@@ -176,46 +176,46 @@ struct StatistikView: View {
                 }
             }
         } header: {
-            Text("Abrechnung")
+            Text("Settlement")
         } footer: {
-            Text("Anteil = eigene km mal Kosten pro km des Autos. Die Kosten pro km kommen aus den letzten Tank- oder Ladevorgängen oder aus dem festen Preis in den Einstellungen. Laden zuhause zählt als kostenlos.")
+            Text("Share = your own km times the car's cost per km. The cost per km comes from the latest fill-ups or charges, or from the fixed price in Settings. Charging at home counts as free.")
         }
 
         if !abrechnung.isEmpty {
             Section {
                 if offen.isEmpty {
-                    Label("Alles ausgeglichen", systemImage: "checkmark.circle").foregroundStyle(.green)
+                    Label("All settled", systemImage: "checkmark.circle").foregroundStyle(.green)
                 }
                 ForEach(offen) { u in
                     HStack {
-                        Text("\(n[u.von] ?? "Fahrer") an \(n[u.an] ?? "Fahrer"): \(F.euro(u.betrag))")
+                        Text("\(n[u.von] ?? String(localized: "Driver")) to \(n[u.an] ?? String(localized: "Driver")): \(F.euro(u.betrag))")
                         Spacer()
                         if u.von == Konto.shared.userId || u.an == Konto.shared.userId {
-                            Button("Bezahlt") { eintragen(u, monat) }
+                            Button("Paid") { eintragen(u, monat) }
                                 .buttonStyle(.glass)
                         }
                     }
                 }
                 ForEach(ausgleichMonat) { a in
-                    Text("\(n[a.von] ?? "Fahrer") hat \(n[a.an] ?? "Fahrer") \(F.euro(a.betrag)) gezahlt (\(F.datum(a.datum)))")
+                    Text("\(n[a.von] ?? String(localized: "Driver")) paid \(n[a.an] ?? String(localized: "Driver")) \(F.euro(a.betrag)) (\(F.datum(a.datum)))")
                         .font(.subheadline).foregroundStyle(.secondary)
                         .swipeActions {
                             if a.von == Konto.shared.userId || a.an == Konto.shared.userId {
-                                Button("Löschen", role: .destructive) { loeschen(a) }
+                                Button("Delete", role: .destructive) { loeschen(a) }
                             }
                         }
                 }
             } header: {
-                Text("Ausgleich")
+                Text("Settle up")
             } footer: {
-                Text("\"Bezahlt\" trägt die Überweisung ein, danach steht der Monat für beide auf ausgeglichen.")
+                Text("\"Paid\" records the transfer; after that the month shows as settled for both.")
             }
         }
     }
 
     private func detail(_ s: Statistik.Saldo) -> String {
-        var t = "\(F.km(s.km)) · Anteil \(F.euro(s.anteil)) · bezahlt \(F.euro(s.bezahlt))"
-        if abs(s.ausgleich) > 0.005 { t += " · Ausgleich \(s.ausgleich > 0 ? "+" : "")\(F.euro(s.ausgleich))" }
+        var t = String(localized: "\(F.km(s.km)) · share \(F.euro(s.anteil)) · paid \(F.euro(s.bezahlt))")
+        if abs(s.ausgleich) > 0.005 { t += String(localized: " · settled \(s.ausgleich > 0 ? "+" : "")\(F.euro(s.ausgleich))") }
         return t
     }
 
@@ -241,9 +241,9 @@ struct StatistikView: View {
     }
 
     private func saldoText(_ s: Double) -> String {
-        if s > 0.005 { return "bekommt \(F.euro(s))" }
-        if s < -0.005 { return "zahlt \(F.euro(-s))" }
-        return "ausgeglichen"
+        if s > 0.005 { return String(localized: "gets \(F.euro(s))") }
+        if s < -0.005 { return String(localized: "pays \(F.euro(-s))") }
+        return String(localized: "settled")
     }
 
     private func grenzen() -> (Date, Date) {

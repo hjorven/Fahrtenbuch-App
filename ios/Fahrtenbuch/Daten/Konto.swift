@@ -73,7 +73,7 @@ final class Konto {
     var userId: String { anmeldung?.userId ?? Konto.lokal }
 
     /// Name im lokalen Modus.
-    var lokalerName: String = UserDefaults.standard.string(forKey: "lokalerName") ?? "Ich" {
+    var lokalerName: String = UserDefaults.standard.string(forKey: "lokalerName") ?? String(localized: "Me") {
         didSet { d.set(lokalerName, forKey: "lokalerName") }
     }
 

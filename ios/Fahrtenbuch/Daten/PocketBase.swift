@@ -161,7 +161,7 @@ enum PocketBase {
     /// Belegfoto als Datei an einen Tankvorgang hängen (multipart PATCH). Gibt den Dateinamen zurück ("" = Server kennt das Feld nicht).
     static func belegHochladen(server: String, token: String, id: String, jpeg: Data) async throws -> String {
         guard let url = URL(string: server.trimmingCharacters(in: CharacterSet(charactersIn: "/")) + "/api/collections/tankvorgang/records/\(id)") else {
-            throw PBFehler(status: 0, text: "Ungültige Server-Adresse")
+            throw PBFehler(status: 0, text: String(localized: "Invalid server address"))
         }
         let grenze = "fahrtenbuch-\(UUID().uuidString)"
         var body = Data()
@@ -192,7 +192,7 @@ enum PocketBase {
 
     private static func senden(_ server: String, _ token: String?, _ methode: String, _ pfad: String, _ body: JSON) async throws -> JSON {
         guard let url = URL(string: server.trimmingCharacters(in: CharacterSet(charactersIn: "/")) + pfad) else {
-            throw PBFehler(status: 0, text: "Ungültige Server-Adresse")
+            throw PBFehler(status: 0, text: String(localized: "Invalid server address"))
         }
         var req = URLRequest(url: url)
         req.httpMethod = methode

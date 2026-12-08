@@ -222,11 +222,11 @@ enum Plausibel {
     /// nil = in Ordnung, sonst der Fehlertext.
     static func tank(menge: Double?, preisProEinheit: Double?, kmStand: Double?) -> String? {
         // 0 lehnt der Server ab (Pflichtfeld), die Tankung bliebe sonst im Sync hängen.
-        guard let kmStand, kmStand != 0 else { return "Kilometerstand fehlt" }
-        if kmStand < 0 || kmStand > maxKmStand { return "Kilometerstand ist unplausibel" }
-        guard let menge, menge > 0 else { return "Menge fehlt" }
-        if menge > maxMenge { return "Mehr als \(Int(maxMenge)) auf einmal ist unplausibel" }
-        if let p = preisProEinheit, p > maxPreisEinheit { return "Mehr als \(Int(maxPreisEinheit)) € pro Einheit ist unplausibel" }
+        guard let kmStand, kmStand != 0 else { return String(localized: "Odometer reading missing") }
+        if kmStand < 0 || kmStand > maxKmStand { return String(localized: "Odometer reading is implausible") }
+        guard let menge, menge > 0 else { return String(localized: "Amount missing") }
+        if menge > maxMenge { return String(localized: "More than \(Int(maxMenge)) at once is implausible") }
+        if let p = preisProEinheit, p > maxPreisEinheit { return String(localized: "More than \(Int(maxPreisEinheit)) € per unit is implausible") }
         return nil
     }
 
@@ -234,16 +234,16 @@ enum Plausibel {
     static let zukunftSpielraum: TimeInterval = 600
 
     static func fahrt(start: Date, ende: Date?, kmStart: Double, kmEnde: Double, jetzt: Date = Date()) -> String? {
-        if let ende, ende < start { return "Das Ende liegt vor dem Start" }
+        if let ende, ende < start { return String(localized: "The end is before the start") }
         let grenze = jetzt.addingTimeInterval(zukunftSpielraum)
-        if start > grenze || (ende ?? start) > grenze { return "Die Fahrt liegt in der Zukunft" }
-        if kmStart < 0 || kmEnde < 0 { return "Kilometer dürfen nicht negativ sein" }
-        if kmEnde > 0 && kmEnde < kmStart { return "km am Ende kleiner als am Start" }
-        if kmEnde > maxKmStand { return "Kilometerstand ist unplausibel" }
+        if start > grenze || (ende ?? start) > grenze { return String(localized: "The trip is in the future") }
+        if kmStart < 0 || kmEnde < 0 { return String(localized: "Kilometres must not be negative") }
+        if kmEnde > 0 && kmEnde < kmStart { return String(localized: "km at end lower than at start") }
+        if kmEnde > maxKmStand { return String(localized: "Odometer reading is implausible") }
         if let ende, kmStart > 0, kmEnde > kmStart {
             let stunden = max(ende.timeIntervalSince(start), 60) / 3600
             if (kmEnde - kmStart) / stunden > maxSchnittKmh {
-                return "\(Int(kmEnde - kmStart)) km in dieser Zeit sind unplausibel, bitte km-Stand oder Uhrzeit prüfen"
+                return String(localized: "\(Int(kmEnde - kmStart)) km in this time is implausible, please check the odometer reading or time")
             }
         }
         return nil

@@ -31,12 +31,12 @@ struct FahrtenbuchApp: App {
 /// Siri und Kurzbefehle, z. B. Automation "Wenn mit Bluetooth Auto verbunden".
 struct FahrtenbuchShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
-        AppShortcut(intent: FahrtStartenIntent(), phrases: ["Fahrt starten mit \(.applicationName)"],
-                    shortTitle: "Fahrt starten", systemImageName: "car.fill")
-        AppShortcut(intent: FahrtFragenIntent(), phrases: ["Frag ob ich fahre mit \(.applicationName)"],
-                    shortTitle: "Fährst du?", systemImageName: "questionmark.circle")
-        AppShortcut(intent: FahrtBeendenIntent(), phrases: ["Fahrt beenden mit \(.applicationName)"],
-                    shortTitle: "Fahrt beenden", systemImageName: "stop.circle.fill")
+        AppShortcut(intent: FahrtStartenIntent(), phrases: ["Start a trip with \(.applicationName)"],
+                    shortTitle: "Start trip", systemImageName: "car.fill")
+        AppShortcut(intent: FahrtFragenIntent(), phrases: ["Ask if I'm driving with \(.applicationName)"],
+                    shortTitle: "Are you driving?", systemImageName: "questionmark.circle")
+        AppShortcut(intent: FahrtBeendenIntent(), phrases: ["End the trip with \(.applicationName)"],
+                    shortTitle: "End trip", systemImageName: "stop.circle.fill")
     }
 }
 
@@ -85,19 +85,19 @@ struct Hauptansicht: View {
 
     private var tabs: some View {
         TabView {
-            Tab("Fahrt", systemImage: "car.fill") {
+            Tab("Trip", systemImage: "car.fill") {
                 NavigationStack { FahrtView() }
                     .offlineHinweis()
             }
-            Tab("Fahrten", systemImage: "list.bullet") {
+            Tab("Trips", systemImage: "list.bullet") {
                 NavigationStack { FahrtenView() }
                     .offlineHinweis()
             }
-            Tab("Tanken", systemImage: "fuelpump.fill") {
+            Tab("Fuel", systemImage: "fuelpump.fill") {
                 NavigationStack { TankenView() }
                     .offlineHinweis()
             }
-            Tab("Statistik", systemImage: "chart.bar.fill") {
+            Tab("Statistics", systemImage: "chart.bar.fill") {
                 NavigationStack { StatistikView() }
                     .offlineHinweis()
             }
@@ -119,7 +119,7 @@ struct OfflineHinweis: ViewModifier {
             if Konto.shared.testModus {
                 HStack(spacing: 10) {
                     Image(systemName: "flask.fill")
-                    Text("TEST-MODUS: neue Fahrten und Tankungen zählen nicht mit. Ausschalten in den Einstellungen.")
+                    Text("TEST MODE: new trips and fill-ups are not counted. Turn it off in Settings.")
                         .font(.subheadline.bold())
                     Spacer(minLength: 0)
                 }
@@ -136,8 +136,8 @@ struct OfflineHinweis: ViewModifier {
                     HStack(spacing: 10) {
                         Image(systemName: "icloud.slash")
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Keine Verbindung zum Heim-Server").font(.subheadline.bold())
-                            Text("Alles wird auf dem iPhone gespeichert und später übertragen. Tippen: erneut versuchen.").font(.subheadline)
+                            Text("No connection to the home server").font(.subheadline.bold())
+                            Text("Everything is saved on the iPhone and uploaded later. Tap to try again.").font(.subheadline)
                         }
                         Spacer(minLength: 0)
                     }
@@ -157,8 +157,8 @@ struct OfflineHinweis: ViewModifier {
                     HStack(spacing: 10) {
                         Image(systemName: "person.crop.circle.badge.exclamationmark")
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Anmeldung abgelaufen").font(.subheadline.bold())
-                            Text("Tippen, um dich neu anzumelden. Deine Fahrten bleiben auf dem iPhone.").font(.subheadline)
+                            Text("Signed out").font(.subheadline.bold())
+                            Text("Tap to sign in again. Your trips stay on the iPhone.").font(.subheadline)
                         }
                         Spacer(minLength: 0)
                     }
@@ -184,9 +184,9 @@ struct UpdateBanner: View {
     var body: some View {
         if let neu = pruefer.neu, !pruefer.ausgeblendet, FahrtRecorder.shared.laufend == nil {
             VStack(alignment: .leading, spacing: 10) {
-                Label("Neue Version der App ist da", systemImage: "arrow.down.app.fill")
+                Label("A new version of the app is available", systemImage: "arrow.down.app.fill")
                     .font(.headline)
-                Text("1. LocalDevVPN einschalten.\n2. Unten auf \"SideStore öffnen\" tippen.\n3. Bei Fahrtenbuch auf \"Update\" tippen und warten.\nAlle Fahrten bleiben erhalten.")
+                Text("1. Turn on LocalDevVPN.\n2. Tap \"Open SideStore\" below.\n3. Tap \"Update\" next to Fahrtenbuch and wait.\nAll trips are kept.")
                     .font(.body)
                     .fixedSize(horizontal: false, vertical: true)
                 if let m = pruefer.meldung {
@@ -196,15 +196,15 @@ struct UpdateBanner: View {
                     Button {
                         pruefer.sideStoreOeffnen()
                     } label: {
-                        Text("SideStore öffnen")
+                        Text("Open SideStore")
                             .font(.headline)
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }
                     .buttonStyle(.borderedProminent)
-                    Button("Später") { pruefer.ausgeblendet = true }
+                    Button("Later") { pruefer.ausgeblendet = true }
                         .frame(minHeight: 44)
                 }
-                Text("Version \(neu.version), installiert: \(UpdatePruefer.installierteVersion)")
+                Text("Version \(neu.version), installed: \(UpdatePruefer.installierteVersion)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

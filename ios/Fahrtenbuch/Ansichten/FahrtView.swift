@@ -26,22 +26,22 @@ struct FahrtView: View {
                     Button(role: .destructive) {
                         beendenFragen = true
                     } label: {
-                        Label("Fahrt beenden", systemImage: "stop.fill")
+                        Label("End trip", systemImage: "stop.fill")
                             .font(.title3.bold())
                             .frame(maxWidth: .infinity, minHeight: 56)
                     }
                     .buttonStyle(.glassProminent)
                     .tint(.red)
-                    .confirmationDialog("Fahrt beenden?", isPresented: $beendenFragen, titleVisibility: .visible) {
-                        Button("Ja, beenden", role: .destructive) { Task { await recorder.beenden() } }
-                        Button("Weiterfahren", role: .cancel) {}
+                    .confirmationDialog("End trip?", isPresented: $beendenFragen, titleVisibility: .visible) {
+                        Button("Yes, end it", role: .destructive) { Task { await recorder.beenden() } }
+                        Button("Keep driving", role: .cancel) {}
                     } message: {
-                        Text("Die Fahrt wird gespeichert.")
+                        Text("The trip will be saved.")
                     }
                 } else {
                     ForEach(vergessen) { a in
                         Button { nachtragen = a } label: {
-                            Label("Fahrt vergessen? \(a.von.formatted(date: .omitted, time: .shortened))–\(a.bis.formatted(date: .omitted, time: .shortened)) → Nachtragen",
+                            Label("Forgot a trip? \(a.von.formatted(date: .omitted, time: .shortened))–\(a.bis.formatted(date: .omitted, time: .shortened)) → Add it",
                                   systemImage: "car.badge.gearshape")
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding()
@@ -49,7 +49,7 @@ struct FahrtView: View {
                         }
                         .buttonStyle(.plain)
                         .contextMenu {
-                            Button("Keine Fahrt, ausblenden", systemImage: "eye.slash") {
+                            Button("Not a trip, hide", systemImage: "eye.slash") {
                                 var weg = UserDefaults.standard.array(forKey: "vergessenAus") as? [Double] ?? []
                                 weg = Array((weg + [a.von.timeIntervalSince1970]).suffix(50))
                                 UserDefaults.standard.set(weg, forKey: "vergessenAus")
@@ -57,25 +57,25 @@ struct FahrtView: View {
                             }
                         }
                     }
-                    Text("Auto wählen").font(.headline)
+                    Text("Choose car").font(.headline)
                     if fahrzeuge.isEmpty {
-                        Text("Noch keine Autos. Bitte oben rechts synchronisieren.")
+                        Text("No cars yet. Please sync using the button at the top right.")
                             .foregroundStyle(.secondary)
                     }
                     let n = namen(benutzer)
                     let u = unterwegs()
                     ForEach(fahrzeuge) { fz in
                         FahrzeugKarte(fahrzeug: fz, gewaehlt: fz.id == gewaehlt,
-                                      unterwegs: u[fz.id].map { "unterwegs mit \(n[$0.fahrerId] ?? "jemandem") seit \(F.uhrzeit($0.start))" }) {
+                                      unterwegs: u[fz.id].map { String(localized: "on the road with \(n[$0.fahrerId] ?? String(localized: "someone")) since \(F.uhrzeit($0.start))") }) {
                             waehlen(fz)
                         }
                     }
                     if let fehler {
                         Text(fehler).foregroundStyle(.red).font(.body)
                         if recorder.berechtigung == .denied || recorder.berechtigung == .restricted {
-                            Text("Bitte in den Einstellungen bei \"Standort\" \"Immer\" oder \"Beim Verwenden der App\" wählen.")
+                            Text("Please choose \"Always\" or \"While Using the App\" under \"Location\" in Settings.")
                                 .font(.body)
-                            Button("Einstellungen öffnen") {
+                            Button("Open Settings") {
                                 if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                             }
                             .buttonStyle(.bordered)
@@ -84,14 +84,14 @@ struct FahrtView: View {
                     }
                     let autoGewaehlt = gewaehlt != nil && fahrzeuge.contains { $0.id == gewaehlt }
                     if !autoGewaehlt && !fahrzeuge.isEmpty {
-                        Text("Zuerst oben das Auto antippen, mit dem du fährst.")
+                        Text("First tap the car you are driving above.")
                             .font(.body)
                             .foregroundStyle(.tint)
                     }
                     Button {
                         starten()
                     } label: {
-                        Label("Fahrt starten", systemImage: "play.fill")
+                        Label("Start trip", systemImage: "play.fill")
                             .font(.title3.bold())
                             .frame(maxWidth: .infinity, minHeight: 56)
                     }
@@ -101,7 +101,7 @@ struct FahrtView: View {
 
                 let letzte = Array(fahrten.prefix(3))
                 if !letzte.isEmpty {
-                    Text("Letzte Fahrten").font(.headline).padding(.top, 8)
+                    Text("Recent trips").font(.headline).padding(.top, 8)
                     let n = namen(benutzer)
                     VStack(spacing: 0) {
                         ForEach(letzte) { f in
@@ -185,14 +185,14 @@ struct LaufendeKarte: View {
                 Text("km/h").font(.title3)
             }
             HStack {
-                Wert(titel: "Strecke") { Text(F.km(fahrt.km)) }
-                Wert(titel: "Dauer") { Text(fahrt.start, style: .timer) }
+                Wert(titel: "Distance") { Text(F.km(fahrt.km)) }
+                Wert(titel: "Duration") { Text(fahrt.start, style: .timer) }
                 Wert(titel: "Max") { Text("\(F.zahl(fahrt.maxKmh, 0)) km/h") }
             }
             if let seit = fahrt.stehtSeit, Date().timeIntervalSince(seit) > 60 {
                 Text(Bewegung.shared.imFahrzeug(Date())
-                     ? "Steht seit \(F.dauer(Date().timeIntervalSince(seit))), Stau erkannt: Fahrt läuft weiter"
-                     : "Steht seit \(F.dauer(Date().timeIntervalSince(seit))), endet automatisch nach \(autoStop) min")
+                     ? "Stopped for \(F.dauer(Date().timeIntervalSince(seit))), traffic jam detected: trip continues"
+                     : "Stopped for \(F.dauer(Date().timeIntervalSince(seit))), ends automatically after \(autoStop) min")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -205,7 +205,7 @@ struct LaufendeKarte: View {
 }
 
 private struct Wert<Inhalt: View>: View {
-    let titel: String
+    let titel: LocalizedStringKey
     @ViewBuilder let inhalt: Inhalt
 
     var body: some View {
@@ -259,7 +259,7 @@ struct FahrtZeile: View {
         HStack(spacing: 12) {
             Circle().fill(Color(hex: fahrzeug?.farbe ?? "")).frame(width: 10, height: 10)
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(fahrt.test ? "TEST · " : "")\(fahrzeug?.name ?? "Auto") · \(F.km(fahrt.km))").font(.body)
+                Text("\(fahrt.test ? "TEST · " : "")\(fahrzeug?.name ?? String(localized: "Car")) · \(F.km(fahrt.km))").font(.body)
                 Text(untertitel).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer()
@@ -268,9 +268,9 @@ struct FahrtZeile: View {
     }
 
     private var untertitel: String {
-        let zeit = fahrt.ende.map { "\(F.uhrzeit(fahrt.start))–\(F.uhrzeit($0))" } ?? "seit \(F.uhrzeit(fahrt.start)), läuft"
+        let zeit = fahrt.ende.map { "\(F.uhrzeit(fahrt.start))–\(F.uhrzeit($0))" } ?? String(localized: "since \(F.uhrzeit(fahrt.start)), running")
         let ziel = fahrt.zielOrt.isEmpty ? "" : " · \(fahrt.zielOrt)"
         let tag = mitTag ? fahrt.start.formatted(.dateTime.weekday(.abbreviated).day().month(.twoDigits).locale(F.de)) + " · " : ""
-        return "\(tag)\(fahrer ?? "Fahrer") · \(zeit)\(ziel)"
+        return "\(tag)\(fahrer ?? String(localized: "Driver")) · \(zeit)\(ziel)"
     }
 }
