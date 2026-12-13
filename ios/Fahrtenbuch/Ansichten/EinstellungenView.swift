@@ -285,7 +285,7 @@ struct EinstellungenView: View {
 
     private func problemSenden(_ text: String) async -> String {
         guard !text.isEmpty, let a = konto.anmeldung,
-              let url = await PocketBase.ersteErreichbare([a.serverUrl, konto.tailscaleUrl]) else { return "Senden ging nicht." }
+              let url = await PocketBase.ersteErreichbare(konto.kandidaten(a)) else { return "Senden ging nicht." }
         do {
             try await PocketBase.bericht(server: url, token: a.token, userId: a.userId, text: text,
                                          version: UpdatePruefer.installierteVersion,
@@ -298,7 +298,7 @@ struct EinstellungenView: View {
 
     private func einladungErstellen() async -> String? {
         guard let a = konto.anmeldung,
-              let url = await PocketBase.ersteErreichbare([a.serverUrl, konto.tailscaleUrl]),
+              let url = await PocketBase.ersteErreichbare(konto.kandidaten(a)),
               let code = try? await PocketBase.einladung(server: url, token: a.token) else { return nil }
         let dl = URL(string: a.serverUrl).flatMap { $0.host }.map { "http://\($0):8091" } ?? ""
         return Verbinden.bauen(.init(heim: a.serverUrl, tail: konto.tailscaleUrl, dl: dl, einladung: code))

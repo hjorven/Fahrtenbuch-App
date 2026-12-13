@@ -40,6 +40,29 @@ final class Konto {
         didSet { d.set(tailscaleUrl, forKey: "tailscaleUrl") }
     }
 
+    /// Alle Adressen, die der Server zuletzt über /api/fahrtenbuch/info genannt hat, plus eine im WLAN
+    /// gefundene. Werden zusätzlich durchprobiert, damit ein umgezogener Server ohne Eintippen gefunden wird.
+    var serverAdressen: [String] = UserDefaults.standard.stringArray(forKey: "serverAdressen") ?? [] {
+        didSet { d.set(serverAdressen, forKey: "serverAdressen") }
+    }
+
+    /// Letzte automatische Suche im WLAN (nicht bei jedem Abgleich suchen).
+    var letzteSucheUm: Date = .distantPast
+
+    /// Reihenfolge beim Verbinden: Hauptadresse, Tailscale, dann alle vom Server genannten.
+    func kandidaten(_ a: Anmeldung) -> [String] {
+        [a.serverUrl, tailscaleUrl] + serverAdressen
+    }
+
+    /// "http://192.168.1.5:8090" -> true, "http://fahrtenbuch.local:8090" -> false.
+    nonisolated static func istIp(_ url: String) -> Bool {
+        let ohneSchema = url.components(separatedBy: "://").last ?? ""
+        var host = ohneSchema.split(separator: "/", omittingEmptySubsequences: false).first.map(String.init) ?? ""
+        if host.hasPrefix("[") { return true }
+        if let p = host.lastIndex(of: ":") { host = String(host[..<p]) }
+        return !host.isEmpty && host.allSatisfy { $0.isNumber || $0 == "." }
+    }
+
     /// Test-Modus: neue Fahrten und Tankungen werden als Test markiert (zählen nirgends mit).
     var testModus: Bool = UserDefaults.standard.bool(forKey: "testModus") {
         didSet { d.set(testModus, forKey: "testModus") }
