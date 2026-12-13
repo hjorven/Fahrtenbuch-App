@@ -35,6 +35,7 @@ class FahrtenbuchApp : Application() {
         api = PocketBaseApi()
         belege = Belege(this)
         sync = SyncManager(db, prefs, api, belege)
+        sync.suchen = { de.hjorven.fahrtenbuch.ui.serverSuchen(this, wartenMs = 3000) }
         sync.appVersion = try {
             packageManager.getPackageInfo(packageName, 0).versionName ?: ""
         } catch (_: Exception) {
