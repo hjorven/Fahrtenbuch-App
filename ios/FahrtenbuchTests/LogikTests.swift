@@ -436,4 +436,13 @@ final class LogikTests: XCTestCase {
         let v = ScanLeser.tacho([ScanLeser.TachoText(text: "49990", hoehe: 50), ScanLeser.TachoText(text: "50120", hoehe: 30)], bisher: 50_000)
         XCTAssertEqual(v, [50_120])
     }
+
+    func testIstIpErkenntFesteAdressen() {
+        XCTAssertTrue(Konto.istIp("http://192.168.178.43:8090"))
+        XCTAssertTrue(Konto.istIp("http://100.126.148.27:8090"))
+        XCTAssertTrue(Konto.istIp("http://[fd00::1]:8090"))
+        XCTAssertFalse(Konto.istIp("http://fahrtenbuch.local:8090"))
+        XCTAssertFalse(Konto.istIp("http://fahrtenbuch.tailnet.ts.net:8090"))
+        XCTAssertFalse(Konto.istIp(""))
+    }
 }

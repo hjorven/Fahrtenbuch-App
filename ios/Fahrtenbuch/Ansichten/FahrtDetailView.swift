@@ -236,7 +236,7 @@ struct FahrtDetailView: View {
 
     private func mitfahren(raus: Bool) async {
         guard let a = Konto.shared.anmeldung else { mitFehler = "Mitfahren geht nur mit Server-Anmeldung."; return }
-        guard let url = await PocketBase.ersteErreichbare([a.serverUrl, Konto.shared.tailscaleUrl]) else { mitFehler = Fehlertext.offline; return }
+        guard let url = await PocketBase.ersteErreichbare(Konto.shared.kandidaten(a)) else { mitFehler = Fehlertext.offline; return }
         do {
             fahrt.mitfahrer = try await PocketBase.mitfahren(server: url, token: a.token, fahrt: fahrt.id, raus: raus)
             try? context.save()
