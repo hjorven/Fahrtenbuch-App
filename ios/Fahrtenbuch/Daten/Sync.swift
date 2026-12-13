@@ -52,7 +52,7 @@ final class SyncManager {
     private func einmal() async -> Bool {
         guard let a = konto.anmeldung else { return false }
         status = .laeuft
-        guard let url = await PocketBase.ersteErreichbare([a.serverUrl, konto.tailscaleUrl]) else {
+        guard let url = await adresseFinden(a) else {
             aktiveAdresse = nil
             status = .offline
             return false
@@ -102,11 +102,36 @@ final class SyncManager {
         } catch {}
     }
 
-    /// Fehlende Tailscale-Adresse vom Server übernehmen (Roadmap Nr. 3). Eingetragene bleiben.
+    /// Erst die bekannten Adressen. Antwortet keine, im WLAN suchen (höchstens alle 2 Minuten), damit
+    /// ein Server mit neuer IP ohne Eintippen wieder gefunden wird.
+    private func adresseFinden(_ a: Anmeldung) async -> String? {
+        if let url = await PocketBase.ersteErreichbare(konto.kandidaten(a)) { return url }
+        guard Date().timeIntervalSince(konto.letzteSucheUm) > 120 else { return nil }
+        konto.letzteSucheUm = Date()
+        guard let roh = await ServerSuche.suchen(warten: 3) else { return nil }
+        let gefunden = Konto.normalisieren(roh)
+        guard !gefunden.isEmpty, await PocketBase.erreichbar(gefunden) else { return nil }
+        if !konto.serverAdressen.contains(gefunden) { konto.serverAdressen.append(gefunden) }
+        // Eine fest eingetragene IP, die nicht mehr antwortet, durch die gefundene ersetzen.
+        // Namen wie fahrtenbuch.local bleiben stehen, die folgen dem Server von selbst.
+        if Konto.istIp(Konto.normalisieren(a.serverUrl)) { konto.serverUrlAendern(gefunden) }
+        return gefunden
+    }
+
+    /// Adressen vom Server übernehmen (Roadmap Nr. 3). Der Server weiß am besten, wie er erreichbar
+    /// ist: geänderte Werte ersetzen die gespeicherten, leere lassen Eingetragenes stehen.
     private func adressenErgaenzen(_ url: String, _ token: String) async {
-        guard konto.tailscaleUrl.isEmpty, let i = try? await PocketBase.info(server: url, token: token) else { return }
-        let t = i.s("tailscale_ip").isEmpty ? i.s("tailscale") : i.s("tailscale_ip")
-        if !t.isEmpty { konto.tailscaleUrl = Konto.normalisieren(t) }
+        guard let i = try? await PocketBase.info(server: url, token: token) else { return }
+        let t = Konto.normalisieren(i.s("tailscale_ip").isEmpty ? i.s("tailscale") : i.s("tailscale_ip"))
+        if !t.isEmpty && t != konto.tailscaleUrl { konto.tailscaleUrl = t }
+        let alle = ["heimnetz", "heimnetz_ip", "tailscale", "tailscale_ip"].map { Konto.normalisieren(i.s($0)) }.filter { !$0.isEmpty }
+        if !alle.isEmpty && alle != konto.serverAdressen { konto.serverAdressen = alle }
+        // Fest eingetragene IP, die gerade nicht die erreichbare ist: auf den Heimnetz-Namen umstellen.
+        let name = Konto.normalisieren(i.s("heimnetz"))
+        if let a = konto.anmeldung, Konto.istIp(Konto.normalisieren(a.serverUrl)),
+           Konto.normalisieren(a.serverUrl) != url, !name.isEmpty, await PocketBase.erreichbar(name) {
+            konto.serverUrlAendern(name)
+        }
     }
 
     private func tokenPruefen(_ a: Anmeldung, _ url: String) async throws -> String {
@@ -271,7 +296,7 @@ final class SyncManager {
         let datei = Belege.datei(t.id)
         if Belege.vorhanden(t.id) { return datei }
         guard !t.beleg.isEmpty, let a = konto.anmeldung,
-              let url = await PocketBase.ersteErreichbare([a.serverUrl, konto.tailscaleUrl]) else { return nil }
+              let url = await PocketBase.ersteErreichbare(konto.kandidaten(a)) else { return nil }
         guard let daten = try? await PocketBase.belegLaden(server: url, token: a.token, id: t.id, name: t.beleg) else { return nil }
         try? daten.write(to: datei, options: .atomic)
         return datei

@@ -61,7 +61,7 @@ final class UpdatePruefer {
     func pruefen(erzwingen: Bool = false) async {
         if !erzwingen && Date().timeIntervalSince(zuletzt) < 3 * 3600 { return }
         let k = Konto.shared
-        let adressen = Self.quellen([k.anmeldung?.serverUrl ?? "", k.letzteServerUrl, k.tailscaleUrl])
+        let adressen = Self.quellen([k.anmeldung?.serverUrl ?? "", k.letzteServerUrl, k.tailscaleUrl] + k.serverAdressen)
         let bundleId = Bundle.main.bundleIdentifier ?? "de.hjorven.fahrtenbuch"
         var gefunden: NeueVersion?
         var erreicht = false
