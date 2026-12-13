@@ -57,33 +57,61 @@ class SyncManager(
     private val _aktiveAdresse = MutableStateFlow<String?>(null)
     val aktiveAdresse: StateFlow<String?> = _aktiveAdresse
 
-    /** Erst die Hauptadresse (Heimnetz), dann Tailscale. Null, wenn keine antwortet. */
+    /**
+     * Sucht den Server im WLAN (mDNS, _fahrtenbuch._tcp). Setzt FahrtenbuchApp, weil die Suche einen
+     * Context braucht. Null = keine Suche möglich.
+     */
+    var suchen: (suspend () -> String?)? = null
+
+    /**
+     * Erst die Hauptadresse (Heimnetz), dann die gemerkte IP, Tailscale und alle Adressen, die der
+     * Server zuletzt genannt hat. Antwortet keine, wird im WLAN gesucht (höchstens alle 2 Minuten),
+     * damit ein Server mit neuer IP ohne Eintippen wieder gefunden wird. Null, wenn nichts antwortet.
+     */
     suspend fun adresseFinden(a: Anmeldung): String? {
-        val kandidaten = listOf(a.serverUrl, prefs.letzteIpUrl, prefs.tailscaleUrl)
+        val haupt = Prefs.normalisieren(a.serverUrl)
+        val kandidaten = (listOf(a.serverUrl, prefs.letzteIpUrl, prefs.tailscaleUrl) + prefs.serverAdressen)
             .map { Prefs.normalisieren(it) }
             .filter { it.isNotEmpty() }
             .distinct()
-        val url = kandidaten.firstOrNull { api.erreichbar(it) } ?: return null
-        if (url == Prefs.normalisieren(a.serverUrl)) ipMerken(url)
-        return url
+        val url = kandidaten.firstOrNull { api.erreichbar(it) }
+        if (url != null) {
+            if (url == haupt) ipMerken(url)
+            return url
+        }
+        val jetzt = System.currentTimeMillis()
+        val suche = suchen ?: return null
+        if (jetzt - prefs.letzteSucheUm < SUCHE_PAUSE_MS) return null
+        prefs.letzteSucheUm = jetzt
+        val gefunden = Prefs.normalisieren(suche() ?: return null)
+        if (gefunden.isEmpty() || !api.erreichbar(gefunden)) return null
+        Log.i(TAG, "Server im WLAN gefunden: $gefunden")
+        prefs.letzteIpUrl = gefunden
+        // Eine fest eingetragene IP, die nicht mehr antwortet, durch die gefundene ersetzen.
+        // Namen wie fahrtenbuch.local bleiben stehen, die folgen dem Server von selbst.
+        if (istIp(haupt)) prefs.serverUrlAendern(gefunden)
+        return gefunden
     }
 
     /**
-     * Fehlende Ersatzadressen vom Server übernehmen (Tailscale für unterwegs, IP falls .local hakt).
-     * Eingetragene Adressen bleiben, wie sie sind. Ältere Server ohne den Hook: einfach nichts.
+     * Adressen vom Server übernehmen (Tailscale für unterwegs, IP falls .local hakt). Der Server
+     * weiß am besten, wie er erreichbar ist: geänderte Werte ersetzen die gespeicherten. Leere
+     * Werte lassen Eingetragenes stehen. Ältere Server ohne den Hook: einfach nichts.
      */
     private suspend fun adressenErgaenzen(url: String, token: String) {
-        if (prefs.tailscaleUrl.isNotBlank() && prefs.letzteIpUrl.isNotBlank()) return
         try {
             val i = api.info(url, token)
-            fun feld(n: String) = (i[n] as? kotlinx.serialization.json.JsonPrimitive)?.content.orEmpty()
-            if (prefs.tailscaleUrl.isBlank()) {
-                val t = feld("tailscale_ip").ifBlank { feld("tailscale") }
-                if (t.isNotBlank()) prefs.tailscaleUrl = Prefs.normalisieren(t)
-            }
-            if (prefs.letzteIpUrl.isBlank() && feld("heimnetz_ip").isNotBlank()) {
-                prefs.letzteIpUrl = Prefs.normalisieren(feld("heimnetz_ip"))
-            }
+            fun feld(n: String) = Prefs.normalisieren((i[n] as? kotlinx.serialization.json.JsonPrimitive)?.content.orEmpty())
+            val t = feld("tailscale_ip").ifBlank { feld("tailscale") }
+            if (t.isNotBlank() && t != prefs.tailscaleUrl) prefs.tailscaleUrl = t
+            val ip = feld("heimnetz_ip")
+            if (ip.isNotBlank() && ip != prefs.letzteIpUrl) prefs.letzteIpUrl = ip
+            val alle = listOf("heimnetz", "heimnetz_ip", "tailscale", "tailscale_ip").map { feld(it) }.filter { it.isNotBlank() }
+            if (alle.isNotEmpty() && alle != prefs.serverAdressen) prefs.serverAdressen = alle
+            // Fest eingetragene IP, die gerade nicht die erreichbare ist: auf den Heimnetz-Namen umstellen.
+            val haupt = Prefs.normalisieren(prefs.anmeldung.value?.serverUrl ?: "")
+            val name = feld("heimnetz")
+            if (istIp(haupt) && haupt != url && name.isNotBlank() && api.erreichbar(name)) prefs.serverUrlAendern(name)
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -390,6 +418,13 @@ class SyncManager(
 
     companion object {
         private const val TAG = "Sync"
+        private const val SUCHE_PAUSE_MS = 2 * 60_000L
+
+        /** "http://192.168.1.5:8090" -> true, "http://fahrtenbuch.local:8090" -> false. */
+        fun istIp(url: String): Boolean {
+            val host = url.substringAfter("://").substringBefore('/').substringBeforeLast(':')
+            return host.isNotEmpty() && (host.all { it.isDigit() || it == '.' } || host.startsWith("["))
+        }
     }
 }
 

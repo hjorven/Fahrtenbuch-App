@@ -110,6 +110,19 @@ class Prefs(context: Context) {
         get() = sp.getString("letzteIpUrl", "") ?: ""
         set(v) = sp.edit().putString("letzteIpUrl", v).apply()
 
+    /**
+     * Alle Adressen, die der Server zuletzt über /api/fahrtenbuch/info genannt hat (eine pro Zeile).
+     * Werden zusätzlich durchprobiert, damit ein umgezogener Server ohne Eintippen gefunden wird.
+     */
+    var serverAdressen: List<String>
+        get() = (sp.getString("serverAdressen", "") ?: "").lines().filter { it.isNotBlank() }
+        set(v) = sp.edit().putString("serverAdressen", v.joinToString("\n")).apply()
+
+    /** Zeitpunkt der letzten automatischen Suche im WLAN (nicht bei jedem Abgleich suchen). */
+    var letzteSucheUm: Long
+        get() = sp.getLong("letzteSucheUm", 0)
+        set(v) = sp.edit().putLong("letzteSucheUm", v).apply()
+
     /** Hauptadresse ändern, ohne neu anzumelden. */
     fun serverUrlAendern(url: String) {
         val a = _anmeldung.value ?: return
