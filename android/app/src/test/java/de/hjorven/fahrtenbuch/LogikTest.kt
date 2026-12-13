@@ -10,6 +10,7 @@ import de.hjorven.fahrtenbuch.data.Fahrt
 import de.hjorven.fahrtenbuch.data.Fahrzeug
 import de.hjorven.fahrtenbuch.data.PbDatum
 import de.hjorven.fahrtenbuch.data.Prefs
+import de.hjorven.fahrtenbuch.data.SyncManager
 import de.hjorven.fahrtenbuch.data.ScanLeser
 import de.hjorven.fahrtenbuch.data.Polyline
 import de.hjorven.fahrtenbuch.data.Statistik
@@ -657,5 +658,15 @@ class LogikTest {
         assertFalse(Antrieb.unbenutztesStartauto("Kombi", 1200.0, 0, true))
         assertFalse(Antrieb.unbenutztesStartauto("Kombi", 0.0, 0, false))
         assertFalse(Antrieb.unbenutztesStartauto("Mein Auto", 0.0, 0, true))
+    }
+
+    @Test
+    fun istIpErkenntFesteAdressen() {
+        assertTrue(SyncManager.istIp("http://192.168.178.43:8090"))
+        assertTrue(SyncManager.istIp("http://100.126.148.27:8090"))
+        assertTrue(SyncManager.istIp("http://[fd00::1]:8090"))
+        assertFalse(SyncManager.istIp("http://fahrtenbuch.local:8090"))
+        assertFalse(SyncManager.istIp("http://fahrtenbuch.tailnet.ts.net:8090"))
+        assertFalse(SyncManager.istIp(""))
     }
 }
