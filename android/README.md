@@ -12,7 +12,7 @@ Kotlin, Jetpack Compose, Material 3 with dynamic colour. Offline first with Room
 - Start and destination as addresses (reverse geocoding).
 - Trip list of all people with a filter per car, detail view with map (OpenStreetMap via osmdroid), purpose, note, passengers. Trips can be split, merged and handed to another driver.
 - Fill-ups and charging sessions, other costs, due dates and reservations per car.
-- Statistics per car and month: km, consumption, cost per km, cost split per person, CSV export. At the start of a month a notification shows who pays whom, with a **Paid** button.
+- Statistics per car and month: km, consumption, cost per km, cost split per person, CSV export. At the start of a month a notification shows who pays whom, with a Paid button.
 - Home screen widget (Glance) and a Quick Settings tile to start and stop; ongoing notification with "End trip".
 - In-app updates: the app checks the Pi for a newer APK and installs it after one tap.
 - Help page, error messages that say what to do, and "Report a problem" with diagnostics.
