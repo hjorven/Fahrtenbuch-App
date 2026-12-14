@@ -60,7 +60,7 @@ All data, including receipt photos, is in `server/pb_data/`. Turn on PocketBase'
 15 3 * * * rsync -a --delete ~/Fahrtenbuch-App/server/pb_data/backups/ /mnt/backup/fahrtenbuch/
 ```
 
-`backup-probe/` checks once a month that the newest backup opens and matches the live database; install it with `cd backup-probe && sudo ./install.sh`. The display warns when the newest backup is older than 2 days.
+`backup-probe/` checks once a month that the newest backup opens and compares its record counts with the live database; install it with `cd backup-probe && sudo ./install.sh`. The display warns when the newest backup is older than 2 days.
 
 ## PocketBase version
 

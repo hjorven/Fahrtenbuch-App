@@ -27,9 +27,11 @@ Fahrtenbuch is a trip log for a family's cars, with iPhone and Android apps and 
 - [`server/README.md`](server/README.md): setting up PocketBase, migrations, hooks, backups
 - [`server/display-bridge/README.md`](server/display-bridge/README.md): the Python service that feeds the ESP32 display
 - [`server/downloads/README.md`](server/downloads/README.md): app updates served from the Pi
-- `server/backup-probe/`: monthly check that the newest backup opens and matches the live database
+- `server/backup-probe/`: monthly check that the newest backup opens, with record counts compared to the live database
 
 ## Run locally
+
+Requirements: Docker; for the test script Linux x86_64 with curl, jq and unzip.
 
 ```bash
 git clone -b server https://github.com/hjorven/Fahrtenbuch-App.git

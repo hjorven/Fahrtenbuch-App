@@ -37,7 +37,7 @@ sudo -u fbdisplay bash -c 'set -a; . /etc/fahrtenbuch-display.env; python3 /opt/
 
 `--trocken` (dry run) prints every message that would go to the display; `--einmal` (once) sends one round and exits.
 
-Unit tests for the calculations, the map and the weather (also run in GitHub Actions):
+Unit tests for the calculations, the map and the weather (also run in GitHub Actions; the map tests need Pillow, `python3-pil`):
 
 ```bash
 python3 -m unittest -v test_bridge test_karte test_wetter
@@ -65,6 +65,8 @@ The `server` message carries `backup_alter_h` (age of the newest backup in hours
 | `reboot` | `sudo systemctl reboot` |
 | `poweroff` | `sudo systemctl poweroff`, after sending `{"t":"aus"}` to the display |
 | `neu_laden` | send all data again |
+| `konten` | send the account list for the password reset screen (only with a PIN) |
+| `reset_code` | create a password reset code for an account (only with a PIN) |
 
 The sudoers rule in `/etc/sudoers.d/fahrtenbuch-display` allows exactly these commands plus `docker inspect` on the container. The user is deliberately not in the `docker` group, which would be equal to root. If `PIN` is set, the display has to send the PIN with each command.
 
@@ -77,9 +79,9 @@ The sudoers rule in `/etc/sudoers.d/fahrtenbuch-display` allows exactly these co
 - **Map of the last trip** (`karte.py`): rendered with Pillow in 4 colours, roads from OpenStreetMap via Overpass, cached in `/var/cache/fahrtenbuch-display`.
 - **Weather and ice warning** (`wetter.py`): only when `WETTER_ORT=lat,lon` is set, otherwise no location leaves the Pi. Source is Open-Meteo, asked at most every 30 minutes.
 
-The bridge already sends both, but the published firmware on the `display` branch does not show them yet.
+The bridge already sends both, and a `qr` message with a full connect code for the apps, but the published firmware on the `display` branch does not show them yet.
 
-## Without a display
+## When the display is unplugged
 
 If the serial port is missing (display unplugged), the service keeps running, logs one warning and retries every 10 seconds. As soon as the port is back, it sends all data.
 
