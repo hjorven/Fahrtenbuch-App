@@ -22,7 +22,7 @@ Dann in Coding-Agent: *"Lies docs/PC-AUFGABEN.md und arbeite die offenen Punkte 
 
 ## 1. SideStore auf dem iPhone einrichten (Pairing-Datei per USB)
 
-Passend zu [SIDESTORE.md](SIDESTORE.md). Einmal pro iPhone (Admin, danach Ben). Danach erneuert SideStore die Apps alle 7 Tage selbst über WLAN, ohne Kabel.
+Passend zu [SIDESTORE.md](SIDESTORE.md). Einmal pro iPhone (Admin, danach Alex). Danach erneuert SideStore die Apps alle 7 Tage selbst über WLAN, ohne Kabel.
 
 - [ ] **Vorbereitung am iPhone (Admin macht das):** Gerätecode ist gesetzt, **LocalDevVPN** aus dem App Store installiert und einmal verbunden.
 - [ ] **USB-Dienst prüfen:** iPhones brauchen `usbmuxd`.
@@ -55,7 +55,7 @@ Passend zu [SIDESTORE.md](SIDESTORE.md). Einmal pro iPhone (Admin, danach Ben). 
   gh release list --repo hjorven/Fahrtenbuch-App --limit 5
   ```
 - [ ] **Automatisch erneuern:** Kurzbefehl "Refresh All Apps" plus tägliche Automation anlegen (Schritte in SIDESTORE.md, Abschnitt "Automatisch erneuern").
-- [ ] **Dasselbe für das iPhone von Ben** (mit seiner eigenen Apple-ID).
+- [ ] **Dasselbe für das iPhone von Alex** (mit seiner eigenen Apple-ID).
 
 ## 2. Server aktualisieren (HP ProBook)
 
@@ -72,7 +72,7 @@ Neue Migration: Namen aller Benutzer sind für alle Angemeldeten sichtbar.
   docker compose logs --tail=50   # Migration "users_lesbar" muss ohne Fehler durchlaufen
   curl -s http://localhost:8090/api/health
   ```
-- [ ] Prüfen, ob die drei Benutzer (Ben, Anna, Admin) in der Admin-Oberfläche `http://<probook-ip>:8090/_/` unter Collections > users existieren, sonst anlegen (siehe `server/README.md` im Branch `server`).
+- [ ] Prüfen, ob die drei Benutzer (Alex, Sam, Admin) in der Admin-Oberfläche `http://<probook-ip>:8090/_/` unter Collections > users existieren, sonst anlegen (siehe `server/README.md` im Branch `server`).
 
 ## 3. Signierschlüssel für Android-Updates (einmalig)
 

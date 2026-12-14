@@ -53,7 +53,7 @@ Der Pi hat `server` ausgecheckt (`~/Fahrtenbuch-App`).
 9. **Display zeigt nur Übersicht und Menü.** Admin wünscht wechselnde, schön gemachte Ansichten (Karte der letzten Fahrt im Nachtmodus, Rekorde, Zusammenfassung). Siehe Phase 6b.
 9b. **Thread "Raspberry Pi planen" steht als blockiert**, ist aber erledigt: Server und Display laufen auf dem Pi.
 10. **Fahrten unterwegs:** Eine laufende Fahrt wird lokal jede Minute gespeichert, aber erst beim Start und am Ende hochgeladen (Android zusätzlich alle 30 min über WorkManager, iOS gar nicht zwischendurch). Unterwegs sehen die anderen also nur "unterwegs seit ...", nicht die Strecke, und bei einem Absturz fehlt auf dem Server alles seit dem Start. Siehe Phase 4b.
-11. **Offen beim Admin:** Annas Android (Ein-Klick-Update ab 1.0.31), Bens iPhone (SideStore), echte km-Stände eintragen, E-Auto-Entscheidung.
+11. **Offen beim Admin:** Sams Android (Ein-Klick-Update ab 1.0.31), Alex' iPhone (SideStore), echte km-Stände eintragen, E-Auto-Entscheidung.
 
 ---
 

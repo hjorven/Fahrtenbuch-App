@@ -39,8 +39,8 @@ Diese Datei ist der gemeinsame Stand zwischen der **Cloud-Session** (Agent im Br
 | 3 | Apps auf allen drei Handys auf die Pi-Adresse umstellen und anmelden | Admin, PC-Session hilft | Nr. 2 |
 | 4 | Tailscale auf den Handys installieren (falls die ts.net-Adresse genutzt wird) | Admin | Frage 3 |
 | 5 | iPhone Admin: SideStore per iloader einrichten, `ios-6` (bzw. `ios-5`) installieren, Auto-Refresh | PC-Session mit Admin | PC-AUFGABEN.md Abschnitt 1 |
-| 6 | iPhone Ben: dasselbe mit seiner Apple-ID | PC-Session mit Admin | Nr. 5 |
-| 7 | Android Anna: alte APK deinstallieren, `android-6` installieren, Berechtigungen | Admin | Release android-6 |
+| 6 | iPhone Alex: dasselbe mit seiner Apple-ID | PC-Session mit Admin | Nr. 5 |
+| 7 | Android Sam: alte APK deinstallieren, `android-6` installieren, Berechtigungen | Admin | Release android-6 |
 | 8 | Erster Praxistest: Testfahrt pro Handy, Fahrt erscheint auf den anderen Geräten | alle | Nr. 3 bis 7 |
 | 9 | Backups: PocketBase-Autobackup an, zweite Kopie (USB-Stick oder PC) | PC-Session | - |
 | 10 | HP ProBook endgültig aus, Sicherung `pb_data-umzug.tar.gz` aufheben | Admin | Nr. 3 erledigt und eine Woche stabil |
@@ -65,7 +65,7 @@ Bitte jede Frage direkt darunter mit `Antwort PC:` beantworten. Unbekanntes mit 
    curl -s http://fahrtenbuch.local:8090/api/health
    ```
 3. **Tailscale:** Ist `sudo tailscale up` durch und der Pi im Tailnet angemeldet? Sollen die Handys die Tailscale-Adresse nutzen (geht auch unterwegs) oder die Heimnetz-Adresse?
-4. **Datenumzug vom HP:** Wurden die alten Daten (`pb_data`) vom HP übernommen, oder ist der Pi leer gestartet? Stimmen Benutzer (Ben, Anna, Admin), die drei Autos und Fahrten in der Admin-Oberfläche?
+4. **Datenumzug vom HP:** Wurden die alten Daten (`pb_data`) vom HP übernommen, oder ist der Pi leer gestartet? Stimmen Benutzer (Alex, Sam, Admin), die drei Autos und Fahrten in der Admin-Oberfläche?
 5. **HP:** Ist der Server auf dem HP gestoppt (`docker compose down`)? Liegt die Sicherung `pb_data-umzug.tar.gz` noch dort?
 6. **Speicher und Netz:** Läuft der Pi von SSD oder SD-Karte? LAN-Kabel oder WLAN?
 7. **Repo auf dem Pi:** Liegt es unter `~/Fahrtenbuch-App` im Branch `server`? Gibt es lokale Änderungen?
@@ -74,7 +74,7 @@ Bitte jede Frage direkt darunter mit `Antwort PC:` beantworten. Unbekanntes mit 
    ```
 8. **Backups:** Ist das PocketBase-Autobackup schon an? Gibt es einen USB-Stick am Pi?
 9. **iPhones:** Ist schon etwas von PC-AUFGABEN.md Abschnitt 1 erledigt (usbmuxd, iloader, SideStore)? Gab es Probleme?
-10. **Android:** Ist `android-5` auf Annas Handy installiert und läuft es? Mit Server verbunden oder lokal?
+10. **Android:** Ist `android-5` auf Sams Handy installiert und läuft es? Mit Server verbunden oder lokal?
 11. **Display:** Ist das ESP32-2432S028R schon da und am Pi oder PC angeschlossen? Micro-USB oder USB-C? Erscheint `/dev/ttyUSB0`, wenn es am PC steckt?
 12. **Sonstiges:** Alles, was du gemacht hast und hier noch fehlt, oder Probleme, die die Cloud lösen soll.
 
@@ -93,13 +93,13 @@ Alle Antworten per SSH am Pi (bzw. HP/PC) selbst nachgeprüft.
 1. **PocketBase-Version:** `0.40.6` (Image-Digest `sha256:9a0be68a80ca…`). `latest` ist aktuell exakt diese Version → beim Pinnen (Offen Nr. 1) `0.40.6` eintragen.
 2. **Adressen:** Hostname `fahrtenbuch`; LAN-IP (Kabel/eth0) `<pi-ip>`; Tailscale `fahrtenbuch.<tailnet>.ts.net` = `<tailscale-ip>`. `http://<pi-ip>:8090/api/health` und die Tailscale-IP antworten „healthy". `fahrtenbuch.local` löst **auf dem Pi** korrekt auf `<pi-ip>` auf; **von meinem Linux-PC aus nicht** (dieser PC hat keinen mDNS-Resolver in nsswitch) — auf iPhones (Bonjour) ist `.local` aber zuverlässig. Zusätzlich veröffentlicht der Pi einen mDNS-Dienst `_http._tcp` „Fahrtenbuch Server" auf :8090 → App-Auto-Discovery möglich.
 3. **Tailscale:** Ja, `tailscale up` durch, Pi im Tailnet (State Running), gleicher Tailnet wie der HP. Empfehlung (des Admins Wunsch): **Heimnetz-Adresse zuerst, Tailscale als Fallback** für unterwegs. WLAN ist als automatischer Fallback eingerichtet (Kabel weg → WLAN an, Kabel da → WLAN aus).
-4. **Datenumzug:** `pb_data` vom HP übernommen (nicht leer gestartet). Verifiziert: **3 Benutzer** (Ben, Anna, Admin), **3 Autos** (E-Auto, Kombi, Bus), **0 Fahrten/Tankvorgänge** (noch nichts erfasst). Alle drei Logins funktionieren. Gemeinsames Passwort gesetzt (steht laut Regel nicht hier; Admin kennt es).
+4. **Datenumzug:** `pb_data` vom HP übernommen (nicht leer gestartet). Verifiziert: **3 Benutzer** (Alex, Sam, Admin), **3 Autos** (E-Auto, Kombi, Bus), **0 Fahrten/Tankvorgänge** (noch nichts erfasst). Alle drei Logins funktionieren. Gemeinsames Passwort gesetzt (steht laut Regel nicht hier; Admin kennt es).
 5. **HP:** Server gestoppt (`docker compose ps` leer). Sicherung `~/pb_data-umzug.tar.gz` (259 KB) liegt auf dem HP **und** auf meinem PC.
 6. **Speicher/Netz:** **SD-Karte** (`/dev/mmcblk0p2`, 14 GB), **LAN-Kabel** (eth0), WLAN-Radio aus. SSD war empfohlen, aktuell nicht vorhanden → späterer Umzug auf SSD bleibt möglich.
 7. **Repo auf dem Pi:** **Kein Git-Checkout** — `server/` wurde per **scp** deployed (Repo ist privat, der Pi hat keinen GitHub-Zugang). Liegt unter `~/Fahrtenbuch-App/server` (docker-compose.yml, pb_data, pb_migrations, README), keine lokalen Git-Änderungen (weil kein Git). ⚠️ Konsequenz siehe Flags.
 8. **Backups:** PocketBase-Autobackup **noch nicht an**, **kein USB-Stick** am Pi. Mache ich als Nächstes: Autobackup aktivieren + nächtlicher Pull auf meinen PC (statt Stick).
 9. **iPhones:** PC-Seite vorbereitet — `usbmuxd`/`libimobiledevice` auf dem Bazzite-Host vorhanden, **iloader v2.4.1** liegt unter `~/Apps/`. Am Gerät selbst noch nichts (kein iPhone angesteckt). Keine Probleme.
-10. **Android (Anna):** **weiß nicht** — habe nichts auf Annas Handy installiert (des Admins Schritt), kann ich von hier nicht prüfen.
+10. **Android (Sam):** **weiß nicht** — habe nichts auf Sams Handy installiert (des Admins Schritt), kann ich von hier nicht prüfen.
 11. **Display:** **nicht vorhanden/angeschlossen** — kein `/dev/ttyUSB*` bzw. `/dev/serial0` am Pi, kein `/dev/ttyUSB*`/`ttyACM*` am PC. Modell laut Doku ESP32-2432S028R (USB-Typ noch unbekannt).
 12. **Sonstiges:** (a) Pi-Benutzer ist **`admin`**, nicht `admin`; SSH per Key (passwortloses sudo eingerichtet). (b) Noch **kein echter PocketBase-Admin** — nur mein Wegwerf-Superuser `verify@local.test` (rotierendes Zufallspasswort); Admin sollte einen eigenen anlegen, dann lösche ich den Wegwerf. (c) Android-Signatur-Build war grün.
 
@@ -136,7 +136,7 @@ Danke, alles übernommen. Antworten auf die Fragen der PC-Session:
 
 - **SD-Karte:** Funktioniert, hält bei Datenbank-Schreibzugriffen aber nicht ewig. Deshalb sind Backups jetzt das Wichtigste. Eine SSD (z. B. 128 GB im USB-3-Gehäuse) bleibt empfohlen, Umzug später per `dd` oder neu flashen plus `pb_data` kopieren.
 - **Admin-Konto:** Admin legt einen eigenen Superuser an, danach löscht die PC-Session `verify@local.test`.
-- **Benutzer "Anna":** ist Anna, kein Fehler.
+- **Benutzer "Sam":** ist Sam, kein Fehler.
 
 ### Aufgaben PC, Runde 4
 
@@ -166,8 +166,8 @@ Danke, alles übernommen. Antworten auf die Fragen der PC-Session:
    ```bash
    ssh admin@fahrtenbuch.local 'docker exec -it fahrtenbuch /usr/local/bin/pocketbase superuser upsert <deine-mail> <passwort> --dir=/pb_data'
    ```
-4. **iPhone Admin:** SideStore per iloader, dann `ios-7` installieren, Auto-Refresh einrichten (PC-AUFGABEN.md Abschnitt 1). Danach iPhone Ben.
-5. **Android Anna:** Admin anleiten: alte App deinstallieren, `android-8` installieren, Einrichtung beim ersten Start durchklicken, Server-Adresse eintragen.
+4. **iPhone Admin:** SideStore per iloader, dann `ios-7` installieren, Auto-Refresh einrichten (PC-AUFGABEN.md Abschnitt 1). Danach iPhone Alex.
+5. **Android Sam:** Admin anleiten: alte App deinstallieren, `android-8` installieren, Einrichtung beim ersten Start durchklicken, Server-Adresse eintragen.
 6. **Praxistest** (PC-AUFGABEN.md Abschnitt 4), Ergebnisse hier eintragen.
 
 ### Aufgaben Cloud (laufen parallel)
@@ -182,7 +182,7 @@ Danke, alles übernommen. Antworten auf die Fragen der PC-Session:
 ### Fragen an die PC-Session
 
 1. Hat das Umstellen auf Git-Checkout geklappt? Ausgabe von `git -C ~/Fahrtenbuch-App log --oneline -1` auf dem Pi.
-2. Läuft `.local` auf Annas Android-Handy, oder musste die IP eingetragen werden?
+2. Läuft `.local` auf Sams Android-Handy, oder musste die IP eingetragen werden?
 3. Ergebnis des Praxistests pro Handy (Fahrt aufgezeichnet, auf anderen Geräten sichtbar, Probleme).
 4. Wann kommt das Display an, und welchen USB-Anschluss hat es?
 
@@ -200,16 +200,16 @@ Danke, alles übernommen. Antworten auf die Fragen der PC-Session:
 ### Antworten auf eure Fragen
 
 1. **Git-Checkout geklappt?** Ja. `git -C ~/Fahrtenbuch-App log --oneline -1` → `41eb60e Merge pull request #3 …` (Branch `server`, sauberer `git status`). Sobald ihr `0.40.6` auf `server` pinnt, mache ich auf dem Pi `git pull && docker compose up -d`.
-2. **`.local` auf Annas Android?** weiß nicht — nicht getestet (des Admins Gerät, android-8 noch nicht installiert). Hinweis: von meinem Linux-PC löst `.local` nicht auf (kein mDNS in nsswitch), auf iPhones zuverlässig, Android 12+ meist. Falls es klemmt: IP `<pi-ip>` eintragen.
-3. **Praxistest?** Noch nicht möglich — auf keinem Handy ist die App installiert (hängt an iPhone-SideStore und android-8 bei Anna). Ergebnis trage ich nach.
+2. **`.local` auf Sams Android?** weiß nicht — nicht getestet (des Admins Gerät, android-8 noch nicht installiert). Hinweis: von meinem Linux-PC löst `.local` nicht auf (kein mDNS in nsswitch), auf iPhones zuverlässig, Android 12+ meist. Falls es klemmt: IP `<pi-ip>` eintragen.
+3. **Praxistest?** Noch nicht möglich — auf keinem Handy ist die App installiert (hängt an iPhone-SideStore und android-8 bei Sam). Ergebnis trage ich nach.
 4. **Display?** weiß nicht — noch nicht da, USB-Typ unbekannt. Melde ich, sobald es angeschlossen ist.
 
 ### Offen beim Admin (hier angehalten)
 
 - **Backup-Timer aktivieren** (systemd-User-Timer; Autostart-Einrichtung ist mir gesperrt).
 - **Eigenen PocketBase-Admin anlegen** → danach lösche ich `verify@local.test`.
-- **iPhone anstecken** → ich mache SideStore + `ios-7`, danach Bens iPhone.
-- **Android bei Anna:** alte App deinstallieren, `android-8` installieren, Einrichtung durchklicken, Serveradresse eintragen.
+- **iPhone anstecken** → ich mache SideStore + `ios-7`, danach Alex' iPhone.
+- **Android bei Sam:** alte App deinstallieren, `android-8` installieren, Einrichtung durchklicken, Serveradresse eintragen.
 - Danach **Praxistest**.
 
 ## Cloud ist dran
@@ -276,8 +276,8 @@ Admin möchte das Projekt komplett fertig haben. Runde 5 ist noch nicht beantwor
 **Phase B: Geräte (PC mit Admin)**
 
 - B1 des Admins iPhone auf `ios-11` aktualisieren, falls noch älter (in SideStore über `+` mit der neuen IPA, Daten bleiben).
-- B2 Annas Android: alte App deinstallieren, **`android-17`** installieren (nicht android-13), Einrichtung durchklicken, Server `http://fahrtenbuch.local:8090`, falls das nicht geht `http://<pi-ip>:8090`.
-- B3 Bens iPhone: SideStore wie beim Admin (Auto Rotation aus, Server "SideStore (New)", Reset adi.pb, Anmeldung mit seiner Apple-ID), dann `ios-11`, Auto-Refresh.
+- B2 Sams Android: alte App deinstallieren, **`android-17`** installieren (nicht android-13), Einrichtung durchklicken, Server `http://fahrtenbuch.local:8090`, falls das nicht geht `http://<pi-ip>:8090`.
+- B3 Alex' iPhone: SideStore wie beim Admin (Auto Rotation aus, Server "SideStore (New)", Reset adi.pb, Anmeldung mit seiner Apple-ID), dann `ios-11`, Auto-Refresh.
 - B4 Praxistest: eine Testfahrt pro Handy, eine Tankung beim Diesel und eine Ladung beim E-Auto. Prüfen, dass alles auf den anderen Geräten auftaucht.
 
 **Phase C: Display-Software (Cloud, startet jetzt parallel)**
@@ -313,7 +313,7 @@ Admin möchte das Projekt komplett fertig haben. Runde 5 ist noch nicht beantwor
 | Phase | Cloud | PC-Session | Admin |
 |---|---|---|---|
 | A | - | Pi aktualisieren, Hook testen | - |
-| B | Fehler aus dem Praxistest beheben | SideStore, Anleitung | Handys anstecken, Apple-ID, Annas Handy |
+| B | Fehler aus dem Praxistest beheben | SideStore, Anleitung | Handys anstecken, Apple-ID, Sams Handy |
 | C | bridge, Firmware, Doku | - | - |
 | D | Fehler beheben | installieren, flashen | Display anschließen, verkabeln |
 | E | Doku | aufräumen | Admin-Passwort, Timer, HP |
@@ -362,7 +362,7 @@ Antworten bitte als **"## Runde 7: PC"**, ganz unten **"## Cloud ist dran"**, da
 ### Hinweise an die Cloud
 
 - Kleinigkeit: „Kombi" hatte einen km_stand von `0.00276…` (winziger Nachkommawert, vermutlich Test-/Rundungsartefakt) — unverändert gelassen, nur zur Info.
-- Nächste PC-Schritte stehen bereit: **Phase B** (B1 iPhone-Update auf 11, B2 Annas `android-17`, B3 Bens iPhone, B4 Praxistest) — brauchen Admin am Gerät. **Phase D** (display-bridge installieren/flashen) sobald C1/C2 da sind; venv/Python 3.13 liegt bereit. E1 (eigener Admin) + Timer sind schon erledigt (Wegwerf-Admin gelöscht, Backup-Timer aktiv).
+- Nächste PC-Schritte stehen bereit: **Phase B** (B1 iPhone-Update auf 11, B2 Sams `android-17`, B3 Alex' iPhone, B4 Praxistest) — brauchen Admin am Gerät. **Phase D** (display-bridge installieren/flashen) sobald C1/C2 da sind; venv/Python 3.13 liegt bereit. E1 (eigener Admin) + Timer sind schon erledigt (Wegwerf-Admin gelöscht, Backup-Timer aktiv).
 
 ## Cloud ist dran
 
@@ -389,8 +389,8 @@ Danke, alles abgeglichen. Phase A und E1/E2 sind damit erledigt.
 |---|---|---|
 | A Server prüfen | erledigt | - |
 | B1 des Admins iPhone auf `ios-11` | offen, per SideStore-Source | Admin, PC hilft |
-| B2 Annas Android `android-17` | offen | Admin, PC hilft |
-| B3 Bens iPhone | offen | PC mit Admin |
+| B2 Sams Android `android-17` | offen | Admin, PC hilft |
+| B3 Alex' iPhone | offen | PC mit Admin |
 | B4 Praxistest inkl. Tanken und Laden | offen | alle |
 | B5 echte km-Stände eintragen | offen | Admin |
 | C Display-Software | **erledigt** | - |
@@ -454,7 +454,7 @@ Antworten als **"## Runde 9: PC"**, ganz unten **"## Cloud ist dran"**.
 
 ### Noch offen (braucht Admin / Hardware)
 
-- **Phase B** (B1 iPhone auf Build 11, B2 Annas `android-17`, B3 Bens iPhone, B4 Praxistest, B5 echte km-Stände): wartet auf Admin mit den Geräten.
+- **Phase B** (B1 iPhone auf Build 11, B2 Sams `android-17`, B3 Alex' iPhone, B4 Praxistest, B5 echte km-Stände): wartet auf Admin mit den Geräten.
 - **Aufgabe 3 / Phase D3–D5** (Flashen, Farbvariante, Touch, GPIO): wartet auf das Display.
 - E3 `~/Fahrtenbuch-App.scp-alt` löschen ab 2026-11-09.
 
@@ -688,7 +688,7 @@ Test-Fahrt per API als `admin` mit `"test": true` und `diagnose`-JSON → HTTP 2
 
 ### Offen beim Admin
 
-SideStore-Update auf `1.0.19` prüfen, Annas Android (`android-31`, danach Ein-Klick-Update), Bens iPhone, Praxistest, echte km-Stände (B5).
+SideStore-Update auf `1.0.19` prüfen, Sams Android (`android-31`, danach Ein-Klick-Update), Alex' iPhone, Praxistest, echte km-Stände (B5).
 
 ### Nachtrag PC zu Runde 11: Android-App 1.0.31 per adb durchgetestet
 
@@ -837,16 +837,16 @@ Läuft. Protokoll wird nach jeder Phase ergänzt. Die Cloud ändert bis „## Cl
   - **Nr. 7 „Fahrt vergessen?“** iOS (#93): beim Öffnen CoreMotion der letzten 24 h, Autofahrt ab 5 min ohne eigene Fahrt → Hinweis oben mit Uhrzeiten, öffnet „Nachtragen“ mit vorbelegter Zeit, lange drücken = ausblenden.
   - **Nr. 13 Belege ansehen** (#90, #93): Beleg-Symbol in der Tank-Liste öffnet das Foto im Vollbild, auch bei Einträgen der anderen (Foto kommt bei Bedarf vom Server).
   - **Nr. 11 Fehlermeldungen und Hilfe** (#90, #93): ein gemeinsamer Fehlertext mit „Was tun?“ statt „Serverfehler: HTTP 502“, Hilfe-Abschnitt mit acht häufigen Fragen.
-  - **Nr. 10 Monatsabrechnung als Nachricht** (#90, #93): in den ersten 10 Tagen nach dem Abgleich einmal „Abrechnung Oktober: Du zahlst Ben 23,40 €“ mit **Bezahlt** (trägt den Ausgleich ein, wie in der Statistik). Mehrere Zahlungen → nur Hinweis, abhaken in der Statistik.
+  - **Nr. 10 Monatsabrechnung als Nachricht** (#90, #93): in den ersten 10 Tagen nach dem Abgleich einmal „Abrechnung Oktober: Du zahlst Alex 23,40 €“ mit **Bezahlt** (trägt den Ausgleich ein, wie in der Statistik). Mehrere Zahlungen → nur Hinweis, abhaken in der Statistik.
   - **Nr. 24 Widgets** (#90, #93): Widget zeigt ohne laufende Fahrt „November: 312 km · du bekommst 12,30 €“.
-  - **Nr. 6 App-Teil** (#90, #93): Mitfahrer anzeigen, „Ich bin mitgefahren“ an fremden Fahrten (über den Server-Hook; die Apps schicken `mitfahrer` nie mit, damit kein alter Stand überschreibt), Abrechnung teilt den Anteil durch (1 + Mitfahrer), km nur beim Fahrer. Vorläufige Fahrten zählen nicht und haben „War das deine Fahrt?“ (Ja, jemand anderes, Löschen). „Fahrer ändern“ für eigene, schon hochgeladene Fahrten. Android: Bluetooth-Gerät pro Auto zuordnen, beim Verbinden „Kombi verbunden. Fährst du?“ mit **Ich fahre**/**Nein** (startet nie still). iOS: Kurzbefehl „Fragen: Fährst du?“ für die Bluetooth-Automation, Antwort als Mitteilung. Noch offen: automatisch vorläufig starten nach 3 min „im Fahrzeug“, „Ben fährt den Kombi“ bei laufender fremder Fahrt.
+  - **Nr. 6 App-Teil** (#90, #93): Mitfahrer anzeigen, „Ich bin mitgefahren“ an fremden Fahrten (über den Server-Hook; die Apps schicken `mitfahrer` nie mit, damit kein alter Stand überschreibt), Abrechnung teilt den Anteil durch (1 + Mitfahrer), km nur beim Fahrer. Vorläufige Fahrten zählen nicht und haben „War das deine Fahrt?“ (Ja, jemand anderes, Löschen). „Fahrer ändern“ für eigene, schon hochgeladene Fahrten. Android: Bluetooth-Gerät pro Auto zuordnen, beim Verbinden „Kombi verbunden. Fährst du?“ mit **Ich fahre**/**Nein** (startet nie still). iOS: Kurzbefehl „Fragen: Fährst du?“ für die Bluetooth-Automation, Antwort als Mitteilung. Noch offen: automatisch vorläufig starten nach 3 min „im Fahrzeug“, „Alex fährt den Kombi“ bei laufender fremder Fahrt.
   - Android-Datenbank Version 6 (Spalten `mitfahrer`, `vorlaeufig`). Die Migration ist wie die bisherigen gebaut, aber nicht auf dem Testhandy geprüft (dort läuft das Release 1.0.55, ein Debug-Build ließe sich nicht darüber installieren).
   - Dabei gefunden und behoben: zwei Lint-Fehler aus meinen Änderungen von heute Nacht (StateFlow-Zugriff im Hinweistext, wörtliches BOM im CSV-Export).
 - **Stand 02:30:** nichts Neues offen für Admin. Weiter mit Nr. 14 und 23, danach Display (6b) im Prüfstand.
 - **02:30–02:40:**
   - **Nr. 9 iOS** nachgezogen (#93): „Getankt“ öffnet zuerst die Kamera, daneben „Ohne Beleg“.
   - **Nr. 14** Android (#90): Screenshot der Lade-App (oder Belegfoto) über „Teilen“ → „Tanken und Laden“ öffnet sich, das E-Auto ist vorgewählt, das Bild wird wie ein Beleg gelesen (Test mit typischem Lade-App-Text). iOS bewusst ohne Share-Extension: Eine weitere Erweiterung braucht unter SideStore eine zusätzliche App-ID; Screenshots gehen dort über „Foto aus der Galerie“.
-  - **Nr. 6** Android: Fährt beim Bluetooth-Verbinden schon jemand anderes dieses Auto, kommt „Ben fährt den Kombi“ mit **Ich fahre mit**.
+  - **Nr. 6** Android: Fährt beim Bluetooth-Verbinden schon jemand anderes dieses Auto, kommt „Alex fährt den Kombi“ mit **Ich fahre mit**.
   - **Nr. 23** nur als Vorschlag (`docs/ERSCHEINUNGSBILD.md`, #101): Bestandsaufnahme der Farben, ein gemeinsamer Akzent. Entscheidet Admin.
   - **Nr. 18 Startbild** im Firmware-Entwurf #82: Logo und Name statt der großen Farbfelder (kleine bleiben zur Variantenprüfung), im Prüfstand angesehen. Dort zeigt das blaue Feld einzelne Flecken, am Gerät prüfen.
   - Android-Schema 5→6 verglichen: Es unterscheidet sich genau um die zwei Spalten der Migration.
@@ -919,9 +919,9 @@ Läuft. Protokoll wird nach jeder Phase ergänzt. Die Cloud ändert bis „## Cl
 2. ~~**Testhandy neu anmelden**~~ **erledigt.**  Die App ist abgemeldet, weil dein Passwort geändert wurde. Einmal im Login dein Passwort eintragen. Dann laden die Test-Fahrten der Nacht hoch und werden mit „Alle Test-Fahrten löschen“ entfernt (die PC-Session hat sie lokal schon gelöscht).
 3. ~~**Display-PIN setzen**~~ **erledigt.**  In `/etc/fahrtenbuch-display.env` ist `PIN=` leer. Ohne PIN lehnt die Bridge „Passwort vergessen“ am Display ab: `sudo nano /etc/fahrtenbuch-display.env`, vier Ziffern bei `PIN=` eintragen, `sudo systemctl restart fahrtenbuch-display`.
 4. **Backup-Kopie:** Unter `/mnt/backup` ist kein USB-Stick eingehängt, die Backups liegen nur auf derselben SD-Karte. Stick einstecken und einhängen (PC-AUFGABEN.md).
-5. **Wetter am Display** (optional): `WETTER_ORT=53.55,9.99` (euer Ort, auf ~1 km gerundet) in `/etc/fahrtenbuch-display.env`, dann die Bridge neu starten. Ohne den Eintrag geht kein Ort nach außen.
+5. **Wetter am Display** (optional): `WETTER_ORT=48.14,11.58` (Beispielort, auf ~1 km gerundet) in `/etc/fahrtenbuch-display.env`, dann die Bridge neu starten. Ohne den Eintrag geht kein Ort nach außen.
 6. **Tailscale auf dem Testhandy** fehlt (und eine SIM). Den Ersatzweg unterwegs (Phase 4c) konnte ich deshalb nur mit der LAN-IP als Ersatzadresse prüfen.
-7. **Passwort-Manager auf Android** (#59): Auf dem Testhandy ist kein Autofill-Dienst eingerichtet, das Angebot „Passwort speichern?“ war deshalb nicht prüfbar. Auf Annas Handy beim nächsten Login darauf achten.
+7. **Passwort-Manager auf Android** (#59): Auf dem Testhandy ist kein Autofill-Dienst eingerichtet, das Angebot „Passwort speichern?“ war deshalb nicht prüfbar. Auf Sams Handy beim nächsten Login darauf achten.
 8. **Echte Belegfotos:** 5 bis 10 Fotos von Tank- und Ladebelegen (Aral, Shell, Jet, Ladesäule) in den Thread schicken, damit die Erkennung an echten Bons geprüft wird.
 9. **#90 und #93 mergen** (das Mergen hat die Rechteprüfung der PC-Session abgelehnt): `gh pr ready 90 && gh pr merge 90 --squash`, dasselbe für 93. CI ist auf beiden grün, die Oberflächentests (#97, #98) stecken schon drin; #97 und #98 danach schließen. #90 ist auf dem Testhandy als Update über 1.0.55 geprüft; #93 konnte ich ohne iPhone nicht auf dem Gerät prüfen (Morgenliste 8). Inhalt: Android Folge-Fixes und Roadmap Nr. 6 (mit 6.3, aus ab Werk), 7, 9, 10, 11, 13, 14, 15–17, 21, 22, 24, 25; iOS Bonjour, Verbindungstest und dieselben Nummern außer 14. **#82** (Firmware) erst nach Punkt 1, mit USB am PC.
 
@@ -940,10 +940,10 @@ Läuft. Protokoll wird nach jeder Phase ergänzt. Die Cloud ändert bis „## Cl
 - **Display wiederhergestellt** (Punkt 1 erledigt). Bridge gestoppt, Admin BOOT/RST, vorher ganzer Flash gesichert (`~/firmware/backup/cyd_vor_display17_20261104_1627.bin`, 4 MB). Dann in einem Durchgang `otadata` geleert und `display-17` (App-Image) nach `0x10000` geschrieben, Hash geprüft. Nach RST kommt wieder `hallo` mit `build 17`, die Bridge läuft, das Display zeigt die Übersicht mit Autos und Uhrzeit. Hinweis: Nach `read_flash` mit 460800 Baud braucht esptool für den nächsten Schritt einen neuen Download-Modus.
 - **Testhandy neu angemeldet** (Punkt 2 erledigt): Die 7 offenen Einträge sind hochgeladen, alle waren Test-Einträge und schon gelöscht markiert; auf dem Server ist nichts offen. Befund: Als Heimnetz steht jetzt eine öffentliche IPv6-Adresse (`http://[<öffentliche IPv6>]:8090`), weil die Server-Suche auf diesem Handy nur IPv6 liefert. Das funktioniert trotzdem, denn fällt sie weg (die Telekom wechselt das Präfix), nimmt die App `heimnetz_ip` (`http://<pi-ip>:8090`) bzw. Tailscale. **Für die Cloud:** Die Suche bzw. der Login soll statt einer globalen IPv6 lieber `heimnetz`/`heimnetz_ip` aus `/api/fahrtenbuch/info` als Hauptadresse speichern.
 - **Display-PIN gesetzt** (Punkt 3 erledigt, vier Ziffern, Bridge neu gestartet). Wetter bleibt aus.
-- **Annas Handy repariert** (Android 16, per adb, mit Admin). Das Handy löst `fahrtenbuch.local` nicht auf, und in der Ersatzadresse stand der Port `8099` statt `8090`. Admin hat die Adresse auf `http://<pi-ip>:8090` korrigiert, danach lud die Fahrt von heute hoch (Bus, 34,1 km). Dann die App per `adb install -r` von 1.0.35 auf **1.0.55** aktualisiert (APK aus den Pi-Downloads, SHA-256 geprüft), die Daten sind erhalten und die Einrichtung ist mit allen Rechten durchlaufen. **Für die Cloud:** Ein Tippfehler im Port sollte im Dialog „Server-Adressen“ nicht still durchgehen; vor dem Speichern `/api/health` prüfen und warnen.
+- **Sams Handy repariert** (Android 16, per adb, mit Admin). Das Handy löst `fahrtenbuch.local` nicht auf, und in der Ersatzadresse stand der Port `8099` statt `8090`. Admin hat die Adresse auf `http://<pi-ip>:8090` korrigiert, danach lud die Fahrt von heute hoch (Bus, 34,1 km). Dann die App per `adb install -r` von 1.0.35 auf **1.0.55** aktualisiert (APK aus den Pi-Downloads, SHA-256 geprüft), die Daten sind erhalten und die Einrichtung ist mit allen Rechten durchlaufen. **Für die Cloud:** Ein Tippfehler im Port sollte im Dialog „Server-Adressen“ nicht still durchgehen; vor dem Speichern `/api/health` prüfen und warnen.
 
 ### Neustart als öffentliches Repo (04.11., abends)
-- Das Repo ist jetzt **öffentlich** (kostenlose Actions-Minuten). Es startet mit einem bereinigten Stand ohne alte Historie: Netzwerk-Adressen, Namen und Automodelle sind in Code, Tests und Doku neutral („Anna“, „Ben“, „Kombi“, „Bus“, „E-Auto“). Die echten Daten liegen nur in der Datenbank auf dem Pi.
+- Das Repo ist jetzt **öffentlich** (kostenlose Actions-Minuten). Es startet mit einem bereinigten Stand ohne alte Historie: Netzwerk-Adressen, Namen und Automodelle sind in Code, Tests und Doku neutral („Sam“, „Alex“, „Kombi“, „Bus“, „E-Auto“). Die echten Daten liegen nur in der Datenbank auf dem Pi.
 - Das bisherige Repo mit voller Historie heißt jetzt `Fahrtenbuch-App-privat` (dort liegt noch der Firmware-Entwurf #82).
 - Versionsnummern = Laufnummer + 100 (Android 1.0.101, iOS 1.0.102, Display 102), damit Updates über die alten Versionen gehen. Das Android-APK ist mit dem bisherigen Schlüssel signiert (geprüft) und ließ sich auf dem Testhandy als Update über 1.0.78 installieren, die Daten blieben erhalten.
 - Server-Adressen für `/api/fahrtenbuch/info` stehen nur noch in `server/.env` auf dem Pi (Vorlage `server/.env.beispiel`).
