@@ -9,7 +9,7 @@ PlatformIO with the Arduino framework, LVGL 9.2 for the interface, TFT_eSPI for 
 - **Overview** (Übersicht): kilometres per car this month and this year, odometer, running trips. Tapping a car opens its detail page with km per month as a bar chart, km per driver and costs.
 - **Trips** (Fahrten): the last 20 trips; tap one for details.
 - **Records** (Rekorde): longest trips for the month, year or all time, longest per car, fastest trip, most km.
-- **More** (Mehr): costs per car (diesel in litres, the electric car in kWh), server info, the server address for the apps as a QR code, and the server menu.
+- **More** (Mehr): costs per car (diesel in litres, the electric car in kWh), server info, the server address as a QR code (a plain URL; the apps' scanner does not read it yet), and the server menu.
 
 Server menu: restart PocketBase, back up now, restart the Pi, shut down the Pi. Each of these has to be held for 3 seconds, and restart and shutdown ask once more. If a PIN is set on the Pi, type it into the PIN field at the top. Two buttons below only need a tap: reload, and rotate.
 
@@ -17,7 +17,7 @@ After 2 minutes without a touch it goes back to the overview. From 22:00 to 6:00
 
 ## Rotating the screen
 
-If the picture is upside down, tap **Drehen** (rotate) in the server menu. Picture and touch turn by 180°. The setting is stored on the display and applies straight after a restart, even without the Pi. The Pi can also set it:
+If the picture is upside down, tap Drehen (rotate) in the server menu. Picture and touch turn by 180°. The setting is stored on the display and applies straight after a restart, even without the Pi. The Pi can also set it:
 
 ```json
 {"t":"einstellung","drehung":180}
@@ -53,7 +53,7 @@ The tool is in the release and in `tools/`. It stops the display bridge, sends t
 
 If bytes get lost on the wire, the display asks for that block again (`"status":"nochmal"`). If a whole run fails, the tool tries up to three times. With `--build N` it checks after the restart that `display-N` is really running. The build number is also shown on the display under More.
 
-The partition table has two app slots for this (`min_spiffs.csv`). Older firmware without update support had only one, so it has to be flashed **once** with esptool (next section). After that, never again.
+The partition table has two app slots for this (`min_spiffs.csv`). Older firmware without update support had only one, so it has to be flashed once with esptool (next section). After that, never again.
 
 ## Flashing with esptool (first install or emergency)
 
@@ -83,7 +83,7 @@ sudo systemctl start fahrtenbuch-display    # then press RST on the display
 
 The firmware listens on both UARTs at the same time, so one file works for every connection.
 
-## Touch is off
+## Touch point is off
 
 If the touch point is off, adjust `TOUCH_X_MIN/MAX` and `TOUCH_Y_MIN/MAX` at the top of `src/main.cpp`.
 
