@@ -49,7 +49,7 @@ open Fahrtenbuch.xcodeproj
 
 ## Tests
 
-- `FahrtenbuchTests/LogikTests.swift`: 37 unit tests for stop detection, cost split, monthly settlement, receipt and odometer parsing. Same rules and test cases as on Android.
+- `FahrtenbuchTests/LogikTests.swift`: 37 unit tests for stop detection, cost split, monthly settlement, receipt and odometer parsing. Same rules as on Android; most cases are mirrored.
 - `FahrtenbuchUITests/OberflaecheTests.swift`: one UI test that walks through the screens in the simulator and saves screenshots.
 
 Both run in GitHub Actions before the build.
@@ -62,7 +62,7 @@ Both run in GitHub Actions before the build.
 
 ## Technical notes
 
-- The App Group name is derived from the bundle ID at runtime (`Shared/AppGruppe.swift`), because SideStore changes the team ID when it signs the app.
+- The App Group name is derived from the bundle ID at runtime (`Shared/AppGruppe.swift`), because SideStore appends its team ID to the bundle ID and App Group when it signs the app.
 - The intents are `LiveActivityIntent`s, so they always run in the app process, even when they come from the widget.
 - Widget, Control Center toggle and Live Activity share one extension, because a free Apple ID only allows 10 app IDs per week.
 
@@ -70,4 +70,4 @@ Both run in GitHub Actions before the build.
 
 In the fill-up form, "photograph receipt" opens the iOS document scanner, which finds the receipt, straightens it and takes the picture itself. Vision reads the text on the iPhone (no cloud), and `Daten/ScanLeser.swift` picks out amount (litres or kWh), price per unit, total, date and station. The photo is stored under Application Support/belege/<id>.jpg and uploaded to `tankvorgang.beleg` on the next sync; photos from other phones are loaded with a file token when the entry is opened.
 
-"Photograph odometer" is available in the fill-up form, in the odometer check of a trip and when adding a trip by hand; the number is only used after "Yes". Same rules and test cases as on Android (`LogikTests`).
+"Photograph odometer" is available in the fill-up form, in the odometer check of a trip and when adding a trip by hand; the number is only used after "Yes". Same rules as on Android, tested in `LogikTests`.
