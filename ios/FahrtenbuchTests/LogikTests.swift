@@ -53,19 +53,19 @@ final class LogikTests: XCTestCase {
     }
 
     func testAbrechnungMitAusgleich() {
-        let f = [fahrt("anna", km: 100), fahrt("ben", km: 300), fahrt("ben", km: 50, ende: nil)]
-        let tk = [tank("anna", km: 1000, menge: 40, preis: 80)]
+        let f = [fahrt("sam", km: 100), fahrt("alex", km: 300), fahrt("alex", km: 50, ende: nil)]
+        let tk = [tank("sam", km: 1000, menge: 40, preis: 80)]
         let kpk = ["a": 0.2]
         var s = Statistik.abrechnung(fahrten: f, tankungen: tk, kostenProKm: kpk, von: t(-10), bis: t(10_000))
-        let anna = s.first { $0.fahrerId == "anna" }!
-        let ben = s.first { $0.fahrerId == "ben" }!
+        let sam = s.first { $0.fahrerId == "sam" }!
+        let alex = s.first { $0.fahrerId == "alex" }!
         // Laufende Fahrt zählt nicht mit.
-        XCTAssertEqual(ben.km, 300)
-        XCTAssertEqual(anna.saldo, 60, accuracy: 0.001)
-        XCTAssertEqual(ben.saldo, -60, accuracy: 0.001)
-        XCTAssertEqual(Statistik.ueberweisungen(s), [Statistik.Ueberweisung(von: "ben", an: "anna", betrag: 60)])
+        XCTAssertEqual(alex.km, 300)
+        XCTAssertEqual(sam.saldo, 60, accuracy: 0.001)
+        XCTAssertEqual(alex.saldo, -60, accuracy: 0.001)
+        XCTAssertEqual(Statistik.ueberweisungen(s), [Statistik.Ueberweisung(von: "alex", an: "sam", betrag: 60)])
 
-        let a = Ausgleich(von: "ben", an: "anna", betrag: 60, zeitraum: "2026-09")
+        let a = Ausgleich(von: "alex", an: "sam", betrag: 60, zeitraum: "2026-09")
         container.mainContext.insert(a)
         s = Statistik.abrechnung(fahrten: f, tankungen: tk, kostenProKm: kpk, von: t(-10), bis: t(10_000), ausgleiche: [a])
         XCTAssertTrue(s.allSatisfy { abs($0.saldo) < 0.005 })
@@ -166,16 +166,16 @@ final class LogikTests: XCTestCase {
 
     func testMonatsabrechnungNachricht() {
         let u = { (v: String, a: String, b: Double) in Statistik.Ueberweisung(von: v, an: a, betrag: b) }
-        let namen = ["ben": "Ben", "anna": "Anna"]
-        let n = Monatsabrechnung.nachricht([u("ich", "ben", 23.4)], ich: "ich", namen: namen, monat: 9)
+        let namen = ["alex": "Alex", "sam": "Sam"]
+        let n = Monatsabrechnung.nachricht([u("ich", "alex", 23.4)], ich: "ich", namen: namen, monat: 9)
         XCTAssertEqual(n?.titel, "Abrechnung Oktober")
-        XCTAssertEqual(n?.text, "Du zahlst Ben 23,40 €.")
-        XCTAssertEqual(n?.bezahlen?.an, "ben")
-        let b = Monatsabrechnung.nachricht([u("anna", "ich", 5)], ich: "ich", namen: namen, monat: 0)
-        XCTAssertEqual(b?.text, "Anna zahlt dir 5,00 €.")
+        XCTAssertEqual(n?.text, "Du zahlst Alex 23,40 €.")
+        XCTAssertEqual(n?.bezahlen?.an, "alex")
+        let b = Monatsabrechnung.nachricht([u("sam", "ich", 5)], ich: "ich", namen: namen, monat: 0)
+        XCTAssertEqual(b?.text, "Sam zahlt dir 5,00 €.")
         XCTAssertNil(b?.bezahlen)
-        XCTAssertNil(Monatsabrechnung.nachricht([u("anna", "ben", 5)], ich: "ich", namen: namen, monat: 0))
-        XCTAssertNil(Monatsabrechnung.nachricht([u("ich", "ben", 1), u("ich", "anna", 2)], ich: "ich", namen: namen, monat: 0)?.bezahlen)
+        XCTAssertNil(Monatsabrechnung.nachricht([u("sam", "alex", 5)], ich: "ich", namen: namen, monat: 0))
+        XCTAssertNil(Monatsabrechnung.nachricht([u("ich", "alex", 1), u("ich", "sam", 2)], ich: "ich", namen: namen, monat: 0)?.bezahlen)
         var k = Calendar(identifier: .gregorian)
         k.timeZone = TimeZone(identifier: "Europe/Berlin")!
         let (z, von, bis) = Monatsabrechnung.vormonat(k.date(from: DateComponents(year: 2026, month: 11, day: 3, hour: 12))!, kalender: k)
@@ -185,16 +185,16 @@ final class LogikTests: XCTestCase {
     }
 
     func testAbrechnungMitMitfahrernUndVorlaeufig() {
-        let a = fahrt("ben", km: 100, start: 100, ende: 200, auto: "bus")
-        a.mitfahrer = ["anna"]
-        let b = fahrt("ben", km: 500, start: 300, ende: 400, auto: "bus")
+        let a = fahrt("alex", km: 100, start: 100, ende: 200, auto: "bus")
+        a.mitfahrer = ["sam"]
+        let b = fahrt("alex", km: 500, start: 300, ende: 400, auto: "bus")
         b.vorlaeufig = true
         let r = Dictionary(uniqueKeysWithValues: Statistik.abrechnung(fahrten: [a, b], tankungen: [], kostenProKm: ["bus": 0.2],
                                                                       von: t(0), bis: t(1000)).map { ($0.fahrerId, $0) })
-        XCTAssertEqual(r["ben"]?.km ?? 0, 100, accuracy: 1e-9)
-        XCTAssertEqual(r["ben"]?.anteil ?? 0, 10, accuracy: 1e-9)
-        XCTAssertEqual(r["anna"]?.km ?? -1, 0, accuracy: 1e-9)
-        XCTAssertEqual(r["anna"]?.anteil ?? 0, 10, accuracy: 1e-9)
+        XCTAssertEqual(r["alex"]?.km ?? 0, 100, accuracy: 1e-9)
+        XCTAssertEqual(r["alex"]?.anteil ?? 0, 10, accuracy: 1e-9)
+        XCTAssertEqual(r["sam"]?.km ?? -1, 0, accuracy: 1e-9)
+        XCTAssertEqual(r["sam"]?.anteil ?? 0, 10, accuracy: 1e-9)
     }
 
     func testUnbenutzteStartautosNichtDoppeltHochladen() {

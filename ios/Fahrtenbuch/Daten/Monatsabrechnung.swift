@@ -3,7 +3,7 @@ import SwiftData
 import UserNotifications
 
 /// Monatsabrechnung als Nachricht (Roadmap Nr. 10): In den ersten 10 Tagen eines Monats kommt nach
-/// dem Abgleich einmal "Abrechnung Oktober: Du zahlst Ben 23,40 €" mit **Bezahlt**. Der Knopf trägt
+/// dem Abgleich einmal "Abrechnung Oktober: Du zahlst Alex 23,40 €" mit **Bezahlt**. Der Knopf trägt
 /// den Ausgleich ein wie in der Statistik. iOS gleicht beim Öffnen der App ab, die Nachricht kommt
 /// also beim ersten Öffnen im neuen Monat.
 @MainActor
