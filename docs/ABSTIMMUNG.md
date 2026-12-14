@@ -919,7 +919,7 @@ Läuft. Protokoll wird nach jeder Phase ergänzt. Die Cloud ändert bis „## Cl
 2. ~~**Testhandy neu anmelden**~~ **erledigt.**  Die App ist abgemeldet, weil dein Passwort geändert wurde. Einmal im Login dein Passwort eintragen. Dann laden die Test-Fahrten der Nacht hoch und werden mit „Alle Test-Fahrten löschen“ entfernt (die PC-Session hat sie lokal schon gelöscht).
 3. ~~**Display-PIN setzen**~~ **erledigt.**  In `/etc/fahrtenbuch-display.env` ist `PIN=` leer. Ohne PIN lehnt die Bridge „Passwort vergessen“ am Display ab: `sudo nano /etc/fahrtenbuch-display.env`, vier Ziffern bei `PIN=` eintragen, `sudo systemctl restart fahrtenbuch-display`.
 4. **Backup-Kopie:** Unter `/mnt/backup` ist kein USB-Stick eingehängt, die Backups liegen nur auf derselben SD-Karte. Stick einstecken und einhängen (PC-AUFGABEN.md).
-5. **Wetter am Display** (optional): `WETTER_ORT=48.14,11.58` (euer Ort, auf ~1 km gerundet) in `/etc/fahrtenbuch-display.env`, dann die Bridge neu starten. Ohne den Eintrag geht kein Ort nach außen.
+5. **Wetter am Display** (optional): `WETTER_ORT=48.14,11.58` (Beispielort, auf ~1 km gerundet) in `/etc/fahrtenbuch-display.env`, dann die Bridge neu starten. Ohne den Eintrag geht kein Ort nach außen.
 6. **Tailscale auf dem Testhandy** fehlt (und eine SIM). Den Ersatzweg unterwegs (Phase 4c) konnte ich deshalb nur mit der LAN-IP als Ersatzadresse prüfen.
 7. **Passwort-Manager auf Android** (#59): Auf dem Testhandy ist kein Autofill-Dienst eingerichtet, das Angebot „Passwort speichern?“ war deshalb nicht prüfbar. Auf Sams Handy beim nächsten Login darauf achten.
 8. **Echte Belegfotos:** 5 bis 10 Fotos von Tank- und Ladebelegen (Aral, Shell, Jet, Ladesäule) in den Thread schicken, damit die Erkennung an echten Bons geprüft wird.
