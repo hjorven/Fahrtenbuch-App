@@ -1,13 +1,14 @@
-# Updates für die Apps über den Pi
+# App updates from the Pi
 
-Das Repo ist privat. Handys kommen ohne Anmeldung nicht an die GitHub-Releases. Deshalb:
+The phones get new app versions from the Raspberry Pi, without an app store and without a GitHub login:
 
-1. Jeder Build auf `android` bzw. `ios` legt die neueste APK/IPA plus `android.json` bzw. `ios.json` in den Branch **`downloads`** (immer nur ein Commit, kein Verlauf).
-2. Auf dem Pi holt `abholen.py` diesen Branch alle 10 Minuten über den vorhandenen Deploy-Key ab und legt die Dateien in `~/ipas`. Der nginx-Container `fahrtenbuch-ipas` liefert den Ordner auf Port **8091** aus.
-3. `abholen.py` erzeugt daraus die SideStore-Quelle `apps.json`. Version, Build-Nummer, Größe und Rechte stammen aus der IPA selbst, deshalb passen Quelle und Datei immer zusammen. Name und Kennung einer schon vorhandenen `apps.json` bleiben erhalten, SideStore sieht sie als dieselbe Quelle.
-4. Die Android-App fragt `http://<Server>:8091/android.json` und aktualisiert sich mit einem Tipp. Die iOS-App fragt `apps.json` und zeigt einen Knopf, der SideStore öffnet.
+1. Every build on `android` or `ios` commits the newest APK or IPA, plus `android.json` or `ios.json`, to the **`downloads`** branch. That branch always holds a single commit, no history.
+2. On the Pi, `abholen.py` ("fetch") runs every 10 minutes from a systemd timer. It fetches the `downloads` branch and puts the files into `~/ipas`. A small nginx container on the Pi, `fahrtenbuch-ipas`, serves that folder on port **8091**. The container is set up by hand and is not part of this repo.
+3. `abholen.py` turns `ios.json` into a SideStore source, `apps.json`. Version, build number, size and entitlements come from the CI build, so source and file always match. The name and identifier of an existing `apps.json` are kept, so SideStore treats it as the same source.
+4. It also writes a start page, `index.html`, with install links and, if `python3-qrcode` is installed, QR codes.
+5. The Android app checks `http://<server>:8091/android.json` and updates itself after one tap. The iOS app checks `apps.json` and shows a button that opens SideStore.
 
-## Einrichten (einmal)
+## Set up (once)
 
 ```bash
 ssh admin@fahrtenbuch.local
@@ -15,7 +16,9 @@ cd ~/Fahrtenbuch-App && git pull
 cd server/downloads && sudo ./install.sh
 ```
 
-Prüfen:
+Run it with `sudo` as a normal user, not as root. It can be run again at any time.
+
+Check:
 
 ```bash
 systemctl list-timers fahrtenbuch-downloads.timer --no-pager
@@ -23,13 +26,25 @@ curl -s http://localhost:8091/apps.json | python3 -m json.tool | head -40
 curl -s http://localhost:8091/android.json
 ```
 
-## Wenn etwas nicht geht
+## When something goes wrong
 
 ```bash
 journalctl -u fahrtenbuch-downloads -n 50 --no-pager
 sudo -u admin python3 /opt/fahrtenbuch-downloads/abholen.py --trocken
 ```
 
-`--trocken` zeigt nur, was angeboten würde, und ändert nichts.
+`--trocken` (dry run) only shows what would be offered and changes nothing.
 
-Einstellungen stehen in `/etc/fahrtenbuch-downloads.env` (`FB_ZIEL`, `FB_REPO`, `FB_BASIS`).
+Settings are in `/etc/fahrtenbuch-downloads.env`:
+
+| Variable | Meaning |
+|---|---|
+| `FB_ZIEL` | Folder that the web server on port 8091 serves |
+| `FB_REPO` | Git checkout on the Pi, used to fetch the `downloads` branch |
+| `FB_BASIS` | Address the phones use to reach the Pi (goes into `apps.json`) |
+
+## Tests
+
+```bash
+python3 -m unittest -v test_abholen
+```
