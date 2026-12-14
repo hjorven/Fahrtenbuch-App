@@ -1,63 +1,63 @@
-# iPhone-Installation mit SideStore
+# Installing the iPhone app with SideStore
 
-Ohne bezahlten Apple-Developer-Account wird die IPA über SideStore installiert. Ein Computer wird nur einmal für die Ersteinrichtung gebraucht, danach läuft das Erneuern der 7-Tage-Signatur auf dem iPhone selbst.
+There is no paid Apple developer account, so the app is not on the App Store or TestFlight. CI builds an IPA without an Apple signature, and [SideStore](https://sidestore.io) signs it on the iPhone with the user's own free Apple ID. A computer is needed once for the first setup. After that, the 7-day signature is renewed on the iPhone itself.
 
-## Einmalige Einrichtung (pro iPhone)
+## One-time setup (per iPhone)
 
-1. Gerätecode am iPhone setzen (Pflicht, sonst lässt sich das VPN-Profil nicht installieren).
-2. **LocalDevVPN** aus dem App Store installieren und einmal verbinden.
-3. **iloader** auf einem PC installieren (Linux-AppImage läuft auf Bazzite, sonst einer der Windows-Rechner).
-4. iPhone per USB anschließen, entsperren, dem Computer vertrauen.
-5. Mit iloader SideStore installieren und die Pairing-Datei übertragen.
-6. In SideStore mit der eigenen Apple-ID anmelden (Ben und Admin jeweils mit ihrer eigenen).
-7. Im Tab "My Apps" einmal refreshen.
+1. Set a passcode on the iPhone (required, otherwise the VPN profile cannot be installed).
+2. Install LocalDevVPN from the App Store and connect it once.
+3. Install iloader on a computer (there is a Linux AppImage; Windows works too).
+4. Connect the iPhone over USB, unlock it, and trust the computer.
+5. Use iloader to install SideStore and transfer the pairing file.
+6. Sign in to SideStore with your own Apple ID.
+7. Refresh once in the "My Apps" tab.
 
-## Fahrtenbuch installieren
+## Installing Fahrtenbuch
 
-1. IPA aus dem GitHub-Release herunterladen (oder direkt aus SideStore per URL).
-2. LocalDevVPN verbinden.
-3. SideStore öffnen, `+` tippen, IPA auswählen.
+1. Download the IPA from the latest [`ios-*` release](https://github.com/hjorven/Fahrtenbuch-App/releases), or let SideStore fetch it by URL.
+2. Connect LocalDevVPN.
+3. Open SideStore, tap `+` and pick the IPA.
 
-## Updates (ein Tipp in SideStore)
+## Updates (one tap in SideStore)
 
-Neue Versionen kommen ohne Kabel und ohne Datei-Auswahl:
+New versions arrive without a cable or file picker:
 
-1. Jeder iOS-Build legt die IPA in den Branch `downloads`. Der Pi holt ihn alle 10 Minuten ab (`server/downloads/`) und baut daraus die SideStore-Quelle `http://fahrtenbuch.local:8091/apps.json`.
-2. Die App zeigt oben einen Hinweis "Neue Version der App ist da" mit dem Knopf **SideStore öffnen**.
-3. In SideStore bei Fahrtenbuch auf **Update** tippen (LocalDevVPN muss an sein). Alle Fahrten bleiben erhalten.
+1. Every iOS build puts the IPA on the `downloads` branch. The Pi fetches it every 10 minutes and builds the SideStore source `http://fahrtenbuch.local:8091/apps.json` from it.
+2. The app shows a banner when a new version is available, with a button that opens SideStore.
+3. In SideStore, tap Update next to Fahrtenbuch (LocalDevVPN must be on). All trips stay on the phone.
 
-Die Quelle wird einmal pro iPhone hinzugefügt: SideStore > Sources > `+` > `http://fahrtenbuch.local:8091/apps.json`. Danach steht das Fahrtenbuch in "My Apps" mit Update-Knopf.
+The source is added once per iPhone: SideStore > Sources > `+` > `http://fahrtenbuch.local:8091/apps.json`. Fahrtenbuch then appears in "My Apps" with an update button.
 
-Ab Build 1.0.N trägt jede IPA eine eigene Versionsnummer (früher immer `1.0`, deshalb hat SideStore kein Update angezeigt). Das erste Update von einem alten Build klappt über die Quelle. Falls SideStore trotzdem nichts anbietet: in "My Apps" nach unten ziehen zum Aktualisieren, sonst einmal über `+` die Datei `http://fahrtenbuch.local:8091/fahrtenbuch.ipa` installieren (Daten bleiben).
+Each IPA carries its own build number (`1.0.N`), so SideStore can tell versions apart. If SideStore does not offer an update, pull down in "My Apps" to refresh, or install `http://fahrtenbuch.local:8091/fahrtenbuch.ipa` once through `+`. The data stays.
 
-Android läuft über denselben Weg: Die App zeigt "Neue Version der App ist da", ein Tipp auf **Jetzt aktualisieren** lädt und prüft die APK, danach fragt Android einmal "Aktualisieren?". Beim allerersten Update fragt Android zusätzlich nach der Erlaubnis "Unbekannte Apps installieren", die App führt dorthin.
+Android uses the same server: the app shows the same banner, one tap downloads and checks the APK, and Android asks once to confirm. On the very first update Android also asks for permission to install apps from unknown sources, and the app leads there.
 
-## Automatisch erneuern
+## Renewing automatically
 
-Kurzbefehle-App:
+In the Shortcuts app:
 
-1. Neuer Kurzbefehl "Apps erneuern" mit der SideStore-Aktion "Refresh All Apps", "Beim Ausführen anzeigen" ausschalten.
-2. Automation anlegen, z. B. täglich um 3 Uhr oder "Wenn Ladegerät verbunden", "Sofort ausführen".
-3. Kurzbefehl einmal manuell ausführen und alle Berechtigungen erlauben.
+1. Create a shortcut "Refresh apps" with the SideStore action "Refresh All Apps", and turn off "Show When Run".
+2. Create an automation, e.g. daily at 3:00 or "when charger is connected", set to "Run Immediately".
+3. Run the shortcut once by hand and allow all permissions.
 
-LocalDevVPN muss beim Erneuern verbunden sein.
+LocalDevVPN has to be connected while it renews.
 
-## Einschränkungen mit kostenloser Apple-ID
+## Limits of a free Apple ID
 
-- Maximal 3 aktive sideloaded Apps (SideStore selbst zählt mit).
-- Maximal 10 App-IDs pro 7 Tage. Die App, das Widget und die Live Activity brauchen jeweils eine eigene App-ID. Deshalb sollen Widget, Control und Live Activity in **einer** Extension liegen.
-- App Groups (für den Datenaustausch App/Widget) funktionieren, SideStore benennt sie beim Signieren um. Die App liest den Gruppennamen daher zur Laufzeit aus dem Entitlement statt ihn fest einzutragen.
-- Kein Push, kein iCloud.
+- At most 3 active sideloaded apps (SideStore itself counts).
+- At most 10 app IDs per 7 days. The app and its extension each need one, which is why widget, Control Center toggle and Live Activity share one extension.
+- App Groups (shared storage between app and widget) work, but SideStore changes them when signing. The app derives the group name from its bundle ID at runtime instead of hard-coding it (`ios/Shared/AppGruppe.swift`).
+- No push notifications, no iCloud.
 
-## Was realistisch klappt und was nicht
+## What works and what does not
 
-- **Kein Kabel im Alltag:** Das Erneuern läuft komplett auf dem iPhone. Voraussetzung ist nur, dass LocalDevVPN verbunden ist und das iPhone Internet hat (SideStore spricht beim Signieren mit Apple).
-- **SideStore läuft selbst auch nach 7 Tagen ab.** "Refresh All Apps" erneuert SideStore mit. Sind SideStore *und* die App abgelaufen, braucht es wieder einen Computer mit iloader.
-- **Abgelaufene App:** Startet nicht mehr, die Daten auf dem iPhone bleiben aber erhalten. Ein Refresh in SideStore reicht, dann geht sie wieder.
-- **Pairing-Datei kann ungültig werden**, z. B. nach "Netzwerkeinstellungen zurücksetzen", manchmal nach einem iOS-Update. Dann einmal per USB mit iloader neu übertragen.
-- **Apple-ID-Passwort geändert:** In SideStore neu anmelden.
-- **Datenverlust ausgeschlossen:** Alles, was einmal synchronisiert wurde, liegt auf dem Server. Auch eine Neuinstallation holt die Fahrten wieder ab.
+- **No cable in daily use.** Renewing runs entirely on the iPhone, as long as LocalDevVPN is connected and the phone has internet (SideStore talks to Apple when signing).
+- **SideStore expires after 7 days too.** "Refresh All Apps" renews SideStore as well. If both SideStore and the app have expired, a computer with iloader is needed again.
+- **An expired app** no longer starts, but its data stays on the iPhone. A refresh in SideStore is enough to bring it back.
+- **The pairing file can become invalid**, e.g. after "Reset Network Settings" or sometimes after an iOS update. Transfer it again over USB with iloader.
+- **Apple ID password changed:** sign in to SideStore again.
+- **No data loss:** everything that has been synced once is on the server. Even a fresh install gets all trips back.
 
 ## Alternative
 
-Apple Developer Program (99 Euro pro Jahr): Verteilung über TestFlight oder Ad-hoc, Signatur ein Jahr gültig, keine App-Grenzen.
+The Apple Developer Program (99 € a year) would allow TestFlight or ad-hoc distribution, a signature valid for a year, and no app limits.
