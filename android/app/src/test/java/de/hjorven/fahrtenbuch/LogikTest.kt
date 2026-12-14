@@ -619,7 +619,7 @@ class LogikTest {
     fun abrechnungMitMitfahrernUndVorlaeufig() {
         val bus = mapOf("bus" to 0.20)
         val fahrten = listOf(
-            // 100 km = 20 €: Alex fährt, Sam fährt mit -> je 10 €, km nur beim Alex
+            // 100 km = 20 €: Alex fährt, Sam fährt mit -> je 10 €, km nur bei Alex
             Fahrt(neueId(), "bus", "alex", start = 100L, ende = 200L, streckeKm = 100.0, mitfahrer = "sam"),
             // vorläufig: zählt nicht
             Fahrt(neueId(), "bus", "alex", start = 300L, ende = 400L, streckeKm = 500.0, vorlaeufig = true),
