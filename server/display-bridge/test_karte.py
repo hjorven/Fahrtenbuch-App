@@ -41,7 +41,7 @@ class TestKarte(unittest.TestCase):
         self.assertLess(p(48.16, 10.0)[1], p(48.14, 10.0)[1])
 
     def test_ausschnitt_mindestgroesse(self):
-        s, w, n, o = karte.ausschnitt([(48.1, 10.0), (48.1, 10.0)])
+        s, w, n, o = karte.ausschnitt([(48.1, 11.6), (48.1, 11.6)])
         self.assertGreater(n - s, 0.004)
         self.assertGreater(o - w, 0.006)
 
@@ -90,7 +90,7 @@ class TestKarte(unittest.TestCase):
         def holen(abfrage):
             aufrufe.append(abfrage)
             return {"elements": [{"tags": {"highway": "primary"},
-                                  "geometry": [{"lat": 48.137, "lon": 11.57}, {"lat": 48.155, "lon": 11.61}]}]}
+                                  "geometry": [{"lat": 48.141, "lon": 11.57}, {"lat": 48.159, "lon": 11.61}]}]}
         with tempfile.TemporaryDirectory() as ordner:
             m = karte.Kartenmacher(cache=ordner, holen=holen)
             n1, voll = m.nachrichten("f1", polyline(ROUTE), "#ff3b30")

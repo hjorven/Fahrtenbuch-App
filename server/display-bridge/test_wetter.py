@@ -12,7 +12,7 @@ def antwort(temps, nied=None, tau=None, codes=None, akt=3.2, code=3):
 
 class WetterTest(unittest.TestCase):
     def test_ort(self):
-        self.assertEqual(wetter.ort_lesen("48.1371,11.5754"), (48.14, 11.58))
+        self.assertEqual(wetter.ort_lesen("48.1411,11.5837"), (48.14, 11.58))
         self.assertIsNone(wetter.ort_lesen(""))
         self.assertIsNone(wetter.ort_lesen("abc"))
         self.assertIsNone(wetter.ort_lesen("95,10"))
