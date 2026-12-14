@@ -68,7 +68,7 @@ The home router cannot be configured, so there is no fixed IP and no port forwar
 2. After login the apps call `GET /api/fahrtenbuch/info`, which returns all addresses of the server: `fahrtenbuch.local`, the home IP and, if set, the Tailscale address. The apps save the ones they are missing.
 3. On each sync the app tries the saved addresses in turn and uses the first that answers. If a `.local` name works but its IP changed, the saved IP is updated.
 
-A new phone can also be connected with a QR code. The display shows one with the server address. An app that is already logged in can show one under Settings that also carries an invite code (valid for 24 hours, usable once), so the new phone can create its own account.
+A new phone can also be connected with a QR code. An app that is already logged in shows one under Settings with the server addresses and an invite code (valid for 24 hours, usable once), so the new phone can create its own account. The display shows the server address as a QR code too, but as a plain URL that the apps' scanner does not read; the bridge already sends a full connect code for a future firmware.
 
 ## Recording a trip
 
