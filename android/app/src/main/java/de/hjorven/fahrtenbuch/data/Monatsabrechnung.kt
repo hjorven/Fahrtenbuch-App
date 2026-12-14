@@ -18,7 +18,7 @@ import java.util.Locale
 
 /**
  * Monatsabrechnung als Nachricht (Roadmap Nr. 10): In den ersten Tagen eines Monats kommt einmal
- * "Abrechnung Oktober: Du zahlst Ben 23,40 €" mit dem Knopf **Bezahlt**. Der trägt den Ausgleich
+ * "Abrechnung Oktober: Du zahlst Alex 23,40 €" mit dem Knopf **Bezahlt**. Der trägt den Ausgleich
  * ein (wie in der Statistik), alle sehen ihn nach dem nächsten Abgleich. Wer Geld bekommt, sieht
  * nur den Hinweis. Geprüft wird nach jedem Abgleich im Hintergrund (SyncWorker).
  */

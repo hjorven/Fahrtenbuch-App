@@ -194,7 +194,7 @@ class SyncManager(
     }
 
     /**
-     * Belegfoto eines Tankvorgangs: lokal, sonst vom Server laden (z. B. Foto vom Handy des Bens).
+     * Belegfoto eines Tankvorgangs: lokal, sonst vom Server laden (z. B. Foto vom Handy von Alex).
      * Null, wenn es keins gibt oder der Server nicht erreichbar ist.
      */
     suspend fun belegHolen(t: Tankvorgang): java.io.File? {

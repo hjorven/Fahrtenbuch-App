@@ -111,15 +111,15 @@ class LogikTest {
     @Test
     fun abrechnungWieImPlan() {
         fun fahrt(fahrer: String, km: Double) = Fahrt(neueId(), "bus", fahrer, start = 100L, ende = 200L, streckeKm = km)
-        val fahrten = listOf(fahrt("ben", 600.0), fahrt("admin", 300.0), fahrt("anna", 100.0))
+        val fahrten = listOf(fahrt("alex", 600.0), fahrt("admin", 300.0), fahrt("sam", 100.0))
         val tank = listOf(
-            Tankvorgang(neueId(), "bus", "ben", 100L, 1.0, 1.0, gesamtpreis = 140.0),
-            Tankvorgang(neueId(), "bus", "anna", 100L, 1.0, 1.0, gesamtpreis = 20.0),
+            Tankvorgang(neueId(), "bus", "alex", 100L, 1.0, 1.0, gesamtpreis = 140.0),
+            Tankvorgang(neueId(), "bus", "sam", 100L, 1.0, 1.0, gesamtpreis = 20.0),
         )
         val r = Statistik.abrechnung(fahrten, tank, mapOf("bus" to 0.16), 0L, 1000L).associateBy { it.fahrerId }
-        assertEquals(44.0, r["ben"]!!.saldo, 1e-9)
+        assertEquals(44.0, r["alex"]!!.saldo, 1e-9)
         assertEquals(-48.0, r["admin"]!!.saldo, 1e-9)
-        assertEquals(4.0, r["anna"]!!.saldo, 1e-9)
+        assertEquals(4.0, r["sam"]!!.saldo, 1e-9)
     }
 
     @Test
@@ -253,14 +253,14 @@ class LogikTest {
 
     @Test
     fun ausgleichGleichtSaldoAus() {
-        val fahrten = listOf(fahrtMit("ben", 600.0), fahrtMit("admin", 300.0), fahrtMit("anna", 100.0))
+        val fahrten = listOf(fahrtMit("alex", 600.0), fahrtMit("admin", 300.0), fahrtMit("sam", 100.0))
         val tank = listOf(
-            Tankvorgang(neueId(), "bus", "ben", 100L, 1.0, 1.0, gesamtpreis = 140.0),
-            Tankvorgang(neueId(), "bus", "anna", 100L, 1.0, 1.0, gesamtpreis = 20.0),
+            Tankvorgang(neueId(), "bus", "alex", 100L, 1.0, 1.0, gesamtpreis = 140.0),
+            Tankvorgang(neueId(), "bus", "sam", 100L, 1.0, 1.0, gesamtpreis = 20.0),
         )
         val ohne = Statistik.abrechnung(fahrten, tank, mapOf("bus" to 0.16), 0L, 1000L)
         val vorschlag = Statistik.ueberweisungen(ohne)
-        assertEquals(listOf(Statistik.Ueberweisung("admin", "ben", 44.0), Statistik.Ueberweisung("admin", "anna", 4.0)), vorschlag)
+        assertEquals(listOf(Statistik.Ueberweisung("admin", "alex", 44.0), Statistik.Ueberweisung("admin", "sam", 4.0)), vorschlag)
         val bezahlt = vorschlag.map { Ausgleich(neueId(), it.von, it.an, it.betrag, "2026-10", 0L) }
         val mit = Statistik.abrechnung(fahrten, tank, mapOf("bus" to 0.16), 0L, 1000L, bezahlt)
         mit.forEach { assertEquals(0.0, it.saldo, 1e-9) }
@@ -599,16 +599,16 @@ class LogikTest {
     fun monatsabrechnungNachricht() {
         val M = de.hjorven.fahrtenbuch.data.Monatsabrechnung
         val u = { v: String, a: String, b: Double -> Statistik.Ueberweisung(v, a, b) }
-        val namen = mapOf("ben" to "Ben", "anna" to "Anna")
-        val n = M.nachricht(listOf(u("ich", "ben", 23.4)), "ich", namen, 9)!!
+        val namen = mapOf("alex" to "Alex", "sam" to "Sam")
+        val n = M.nachricht(listOf(u("ich", "alex", 23.4)), "ich", namen, 9)!!
         assertEquals("Abrechnung Oktober", n.titel)
-        assertEquals("Du zahlst Ben 23,40 €.", n.text)
-        assertEquals("ben", n.bezahlen?.an)
-        val b = M.nachricht(listOf(u("anna", "ich", 5.0)), "ich", namen, 0)!!
-        assertEquals("Anna zahlt dir 5,00 €.", b.text)
+        assertEquals("Du zahlst Alex 23,40 €.", n.text)
+        assertEquals("alex", n.bezahlen?.an)
+        val b = M.nachricht(listOf(u("sam", "ich", 5.0)), "ich", namen, 0)!!
+        assertEquals("Sam zahlt dir 5,00 €.", b.text)
         assertNull(b.bezahlen)
-        assertNull(M.nachricht(listOf(u("anna", "ben", 5.0)), "ich", namen, 0))
-        assertNull(M.nachricht(listOf(u("ich", "ben", 1.0), u("ich", "anna", 2.0)), "ich", namen, 0)!!.bezahlen)
+        assertNull(M.nachricht(listOf(u("sam", "alex", 5.0)), "ich", namen, 0))
+        assertNull(M.nachricht(listOf(u("ich", "alex", 1.0), u("ich", "sam", 2.0)), "ich", namen, 0)!!.bezahlen)
         val (z, von, bis) = M.vormonat(java.util.GregorianCalendar(2026, 10, 3, 12, 0).timeInMillis)
         assertEquals("2026-10", z)
         assertEquals(java.util.GregorianCalendar(2026, 9, 1).timeInMillis, von)
@@ -619,16 +619,16 @@ class LogikTest {
     fun abrechnungMitMitfahrernUndVorlaeufig() {
         val bus = mapOf("bus" to 0.20)
         val fahrten = listOf(
-            // 100 km = 20 €: Ben fährt, Anna fährt mit -> je 10 €, km nur beim Ben
-            Fahrt(neueId(), "bus", "ben", start = 100L, ende = 200L, streckeKm = 100.0, mitfahrer = "anna"),
+            // 100 km = 20 €: Alex fährt, Sam fährt mit -> je 10 €, km nur bei Alex
+            Fahrt(neueId(), "bus", "alex", start = 100L, ende = 200L, streckeKm = 100.0, mitfahrer = "sam"),
             // vorläufig: zählt nicht
-            Fahrt(neueId(), "bus", "ben", start = 300L, ende = 400L, streckeKm = 500.0, vorlaeufig = true),
+            Fahrt(neueId(), "bus", "alex", start = 300L, ende = 400L, streckeKm = 500.0, vorlaeufig = true),
         )
         val r = Statistik.abrechnung(fahrten, emptyList(), bus, 0L, 1000L).associateBy { it.fahrerId }
-        assertEquals(100.0, r["ben"]!!.km, 1e-9)
-        assertEquals(10.0, r["ben"]!!.anteil, 1e-9)
-        assertEquals(0.0, r["anna"]!!.km, 1e-9)
-        assertEquals(10.0, r["anna"]!!.anteil, 1e-9)
+        assertEquals(100.0, r["alex"]!!.km, 1e-9)
+        assertEquals(10.0, r["alex"]!!.anteil, 1e-9)
+        assertEquals(0.0, r["sam"]!!.km, 1e-9)
+        assertEquals(10.0, r["sam"]!!.anteil, 1e-9)
         assertEquals(listOf("a", "b"), Fahrt("x", "bus", "v", 0L, mitfahrer = "a,,b").mitfahrerIds)
     }
 

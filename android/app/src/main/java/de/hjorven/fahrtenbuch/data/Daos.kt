@@ -58,7 +58,7 @@ interface FahrtDao {
     @Query("SELECT * FROM fahrt WHERE dirty = 1")
     suspend fun dirty(): List<Fahrt>
 
-    /** Laufende Fahrt eines anderen mit diesem Auto (Roadmap Nr. 6: "Ben fährt den Kombi"). */
+    /** Laufende Fahrt eines anderen mit diesem Auto (Roadmap Nr. 6: "Alex fährt den Kombi"). */
     @Query("SELECT * FROM fahrt WHERE fahrzeugId = :fahrzeugId AND ende IS NULL AND fahrerId != :ich AND geloescht = 0 AND start > :nach ORDER BY start DESC LIMIT 1")
     suspend fun laufendeAndere(fahrzeugId: String, ich: String, nach: Long): Fahrt?
 
