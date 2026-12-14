@@ -10,7 +10,7 @@ Goal: a new phone is connected in under 2 minutes, without anyone typing an addr
 
 | No. | Item | Where | Effort | State |
 |---|---|---|---|---|
-| 1 | Connect a phone with a QR code | apps, bridge, firmware | L | Built in the apps. Display QR shows the server address |
+| 1 | Connect a phone with a QR code | apps, bridge, firmware | L | Built in the apps (QR from another phone). The display's QR code is a plain URL for now |
 | 2 | Accounts by QR invite instead of a starting password | server, apps | L | Built |
 | 3 | Server sends its Tailscale address, mDNS discovery at home | server, Pi, apps | M | Built |
 | 4 | Start page on the Pi (port 8091) with install links and QR codes | server | S | Built |
