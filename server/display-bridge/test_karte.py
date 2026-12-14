@@ -38,10 +38,10 @@ class TestKarte(unittest.TestCase):
             x, y = p(lat, lon)
             self.assertTrue(0 <= x <= karte.BREITE and 0 <= y <= karte.HOEHE, (x, y))
         # Norden oben
-        self.assertLess(p(48.16, 10.0)[1], p(48.14, 10.0)[1])
+        self.assertLess(p(48.16, 11.59)[1], p(48.14, 11.59)[1])
 
     def test_ausschnitt_mindestgroesse(self):
-        s, w, n, o = karte.ausschnitt([(48.1, 10.0), (48.1, 10.0)])
+        s, w, n, o = karte.ausschnitt([(48.1, 11.6), (48.1, 11.6)])
         self.assertGreater(n - s, 0.004)
         self.assertGreater(o - w, 0.006)
 
@@ -62,9 +62,9 @@ class TestKarte(unittest.TestCase):
 
     def test_overpass_antwort(self):
         antwort = {"elements": [
-            {"tags": {"highway": "motorway"}, "geometry": [{"lat": 48.14, "lon": 11.58}, {"lat": 48.15, "lon": 10.0}]},
-            {"tags": {"highway": "secondary_link"}, "geometry": [{"lat": 48.14, "lon": 11.58}, {"lat": 48.15, "lon": 10.0}]},
-            {"tags": {"highway": "residential"}, "geometry": [{"lat": 48.14, "lon": 11.58}, {"lat": 48.15, "lon": 10.0}]},
+            {"tags": {"highway": "motorway"}, "geometry": [{"lat": 48.14, "lon": 11.58}, {"lat": 48.15, "lon": 11.59}]},
+            {"tags": {"highway": "secondary_link"}, "geometry": [{"lat": 48.14, "lon": 11.58}, {"lat": 48.15, "lon": 11.59}]},
+            {"tags": {"highway": "residential"}, "geometry": [{"lat": 48.14, "lon": 11.58}, {"lat": 48.15, "lon": 11.59}]},
         ]}
         s = karte.strassen_aus_overpass(antwort)
         self.assertEqual([g for g, _ in s], [True, False])
@@ -90,7 +90,7 @@ class TestKarte(unittest.TestCase):
         def holen(abfrage):
             aufrufe.append(abfrage)
             return {"elements": [{"tags": {"highway": "primary"},
-                                  "geometry": [{"lat": 48.137, "lon": 11.57}, {"lat": 48.155, "lon": 11.61}]}]}
+                                  "geometry": [{"lat": 48.141, "lon": 11.57}, {"lat": 48.159, "lon": 11.61}]}]}
         with tempfile.TemporaryDirectory() as ordner:
             m = karte.Kartenmacher(cache=ordner, holen=holen)
             n1, voll = m.nachrichten("f1", polyline(ROUTE), "#ff3b30")

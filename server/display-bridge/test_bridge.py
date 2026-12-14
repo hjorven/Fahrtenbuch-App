@@ -346,13 +346,13 @@ class TestQr(unittest.TestCase):
     def test_konten_nur_mit_pin(self):
         class PB(FalschesPB):
             def alle(self, sammlung):
-                return [{"id": "a", "name": "Sam", "email": "sam@x.de"}, {"id": "b", "name": "", "email": "b@x.de"}] \
+                return [{"id": "a", "name": "Alex", "email": "alex@x.de"}, {"id": "b", "name": "", "email": "b@x.de"}] \
                     if sammlung == "users" else []
         aus = FalscheAusgabe()
         b = bridge.Bridge(PB(), aus, "http://x:8090", pin="1234", tz=timezone.utc)
         b.verarbeiten('{"t":"befehl","was":"konten","pin":"1234"}')
         k = next(n for n in aus.gesendet if n["t"] == "konten")
-        self.assertEqual([x["name"] for x in k["d"]], ["Sam", "b@x.de"])
+        self.assertEqual([x["name"] for x in k["d"]], ["Alex", "b@x.de"])
         aus.gesendet.clear()
         bridge.Bridge(PB(), aus, "http://x:8090", pin="", tz=timezone.utc).verarbeiten('{"t":"befehl","was":"konten","pin":""}')
         self.assertEqual(aus.gesendet[-1]["t"], "fehler")
