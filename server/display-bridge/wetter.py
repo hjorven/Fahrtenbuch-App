@@ -25,7 +25,7 @@ GLATT_CODES = {48, 56, 57, 66, 67, 71, 73, 75, 77, 85, 86}
 
 
 def ort_lesen(text):
-    """"53.55,9.99" -> (53.55, 9.99), sonst None."""
+    """"48.14,11.58" -> (48.14, 11.58), sonst None."""
     try:
         lat, lon = (float(x) for x in (text or "").split(","))
     except ValueError:

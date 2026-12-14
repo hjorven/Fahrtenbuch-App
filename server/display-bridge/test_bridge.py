@@ -22,7 +22,7 @@ class TestDaten(unittest.TestCase):
             {"id": "bus", "name": "Bus", "farbe": "#EF6C00", "km_stand": 182340, "kraftstoff": "diesel", "aktiv": True},
             {"id": "leap", "name": "E-Auto", "farbe": "#1565C0", "km_stand": 8902, "kraftstoff": "elektro", "aktiv": True},
         ]
-        self.benutzer = [{"id": "v", "name": "Ben"}, {"id": "j", "name": "Admin"}]
+        self.benutzer = [{"id": "v", "name": "Alex"}, {"id": "j", "name": "Admin"}]
         self.fahrten = [
             fahrt("a", "bus", "v", "2026-11-02 10:00:00.000Z", 0, km_start=1000, km_ende=1312),
             fahrt("b", "bus", "j", "2026-10-20 10:00:00.000Z", 50, max_kmh=130),
@@ -49,7 +49,7 @@ class TestDaten(unittest.TestCase):
         self.assertTrue(autos["leap"]["elektro"])
 
     def test_laufende_fahrt(self):
-        self.assertEqual(self.d.laeuft(), [{"fahrer": "Ben", "auto": "Bus", "seit": "11:00"}])
+        self.assertEqual(self.d.laeuft(), [{"fahrer": "Alex", "auto": "Bus", "seit": "11:00"}])
 
     def test_letzte_fahrten_ohne_laufende_und_geloeschte(self):
         ids = [f["id"] for f in self.d.letzte_fahrten()]
@@ -59,7 +59,7 @@ class TestDaten(unittest.TestCase):
         r = self.d.rekorde("jahr")
         self.assertEqual(r["d"][0]["km"], 312.0)
         self.assertEqual(r["schnellste"]["kmh"], 130)
-        self.assertEqual(r["meiste_km"], {"fahrer": "Ben", "km": 312})
+        self.assertEqual(r["meiste_km"], {"fahrer": "Alex", "km": 312})
         self.assertEqual(self.d.rekorde("gesamt")["d"][0]["km"], 999.0)
         self.assertEqual(self.d.rekorde("quatsch")["zeitraum"], "gesamt")
 
@@ -100,7 +100,7 @@ class TestDaten(unittest.TestCase):
         self.assertEqual(len(det["monate"]), 12)
         self.assertEqual(det["monate"][-1], {"m": "11.26", "km": 312})
         self.assertEqual(det["monate"][-2], {"m": "10.26", "km": 50})
-        self.assertEqual(det["fahrer"][0], {"name": "Ben", "km": 312})
+        self.assertEqual(det["fahrer"][0], {"name": "Alex", "km": 312})
 
     def test_test_modus_zaehlt_nicht(self):
         fahrten = self.fahrten + [fahrt("t", "bus", "v", "2026-11-12 08:00:00.000Z", 900, test=True)]
@@ -327,32 +327,32 @@ class TestQr(unittest.TestCase):
                 return {"heimnetz": "http://h:8090"}
         pb, aus = PB(), FalscheAusgabe()
         b = bridge.Bridge(pb, aus, "http://x:8090", pin="1234", tz=timezone.utc)
-        b.verarbeiten('{"t":"befehl","was":"reset_code","pin":"1234","email":"anna@x.de"}')
-        self.assertEqual(pb.reset, {"email": "anna@x.de"})
+        b.verarbeiten('{"t":"befehl","was":"reset_code","pin":"1234","email":"sam@x.de"}')
+        self.assertEqual(pb.reset, {"email": "sam@x.de"})
         r = next(n for n in aus.gesendet if n["t"] == "reset_code")
         self.assertTrue(r["text"].endswith("&reset=ABCD2345EFGH"))
         self.assertIn({"t": "ok", "was": "reset_code"}, aus.gesendet)
         aus.gesendet.clear()
-        b.verarbeiten('{"t":"befehl","was":"reset_code","pin":"0000","email":"anna@x.de"}')
+        b.verarbeiten('{"t":"befehl","was":"reset_code","pin":"0000","email":"sam@x.de"}')
         self.assertEqual(aus.gesendet[-1]["t"], "fehler")
 
     def test_reset_code_ohne_pin_verboten(self):
         aus = FalscheAusgabe()
         b = bridge.Bridge(FalschesPB(), aus, "http://x:8090", pin="", tz=timezone.utc)
-        b.verarbeiten('{"t":"befehl","was":"reset_code","pin":"","email":"anna@x.de"}')
+        b.verarbeiten('{"t":"befehl","was":"reset_code","pin":"","email":"sam@x.de"}')
         self.assertEqual(aus.gesendet[-1]["t"], "fehler")
         self.assertIn("PIN", aus.gesendet[-1]["text"])
 
     def test_konten_nur_mit_pin(self):
         class PB(FalschesPB):
             def alle(self, sammlung):
-                return [{"id": "a", "name": "Anna", "email": "anna@x.de"}, {"id": "b", "name": "", "email": "b@x.de"}] \
+                return [{"id": "a", "name": "Alex", "email": "alex@x.de"}, {"id": "b", "name": "", "email": "b@x.de"}] \
                     if sammlung == "users" else []
         aus = FalscheAusgabe()
         b = bridge.Bridge(PB(), aus, "http://x:8090", pin="1234", tz=timezone.utc)
         b.verarbeiten('{"t":"befehl","was":"konten","pin":"1234"}')
         k = next(n for n in aus.gesendet if n["t"] == "konten")
-        self.assertEqual([x["name"] for x in k["d"]], ["Anna", "b@x.de"])
+        self.assertEqual([x["name"] for x in k["d"]], ["Alex", "b@x.de"])
         aus.gesendet.clear()
         bridge.Bridge(PB(), aus, "http://x:8090", pin="", tz=timezone.utc).verarbeiten('{"t":"befehl","was":"konten","pin":""}')
         self.assertEqual(aus.gesendet[-1]["t"], "fehler")

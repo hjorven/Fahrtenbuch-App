@@ -2,7 +2,7 @@
 // Ausgleichszahlungen für die Kostenaufteilung.
 //
 // Die Statistik rechnet pro Monat aus, wer wem etwas schuldet. Zahlt jemand den Betrag
-// (z. B. Admin überweist dem Ben 48 Euro für Oktober), wird das hier eingetragen:
+// (z. B. Admin überweist Alex 48 Euro für Oktober), wird das hier eingetragen:
 // "von" hat bezahlt, "an" hat das Geld bekommen, "zeitraum" ist der Monat der Abrechnung
 // ("2026-10"). Der Saldo des Monats rechnet den Ausgleich mit ein.
 //

@@ -3,7 +3,7 @@
 //
 // users.app_version, users.geraet, users.letzter_sync: Die Apps tragen bei jedem Abgleich
 // ihre Version, das Gerät und die Uhrzeit ein (eigener Datensatz, wie beim Namen). Daraus
-// entsteht die Geräte-Übersicht ("Anna hat noch 1.0.31, letzter Sync vor 3 Tagen").
+// entsteht die Geräte-Übersicht ("Sam hat noch 1.0.31, letzter Sync vor 3 Tagen").
 //
 // bericht: "Problem melden" aus der App mit Text und Diagnose. Anlegen darf jeder für sich,
 // lesen nur der Admin (Admin-Oberfläche), weil Diagnosen Orte und Zeiten enthalten können.

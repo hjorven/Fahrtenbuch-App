@@ -12,7 +12,7 @@ def antwort(temps, nied=None, tau=None, codes=None, akt=3.2, code=3):
 
 class WetterTest(unittest.TestCase):
     def test_ort(self):
-        self.assertEqual(wetter.ort_lesen("53.5511,9.9937"), (53.55, 9.99))
+        self.assertEqual(wetter.ort_lesen("48.1411,11.5837"), (48.14, 11.58))
         self.assertIsNone(wetter.ort_lesen(""))
         self.assertIsNone(wetter.ort_lesen("abc"))
         self.assertIsNone(wetter.ort_lesen("95,10"))
@@ -44,7 +44,7 @@ class WetterTest(unittest.TestCase):
         def holen(lat, lon):
             aufrufe.append((lat, lon))
             return antwort([5, 6])
-        w = wetter.Wetter((53.55, 9.99), holen=holen)
+        w = wetter.Wetter((48.14, 11.58), holen=holen)
         w.nachricht()
         w.nachricht()
         self.assertEqual(len(aufrufe), 1)

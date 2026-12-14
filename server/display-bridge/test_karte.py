@@ -20,7 +20,7 @@ def polyline(punkte):
     return "".join(aus)
 
 
-ROUTE = [(53.55, 9.99), (53.56, 9.995), (53.57, 10.01)]
+ROUTE = [(48.14, 11.58), (48.15, 11.585), (48.16, 11.60)]
 
 
 class TestKarte(unittest.TestCase):
@@ -38,10 +38,10 @@ class TestKarte(unittest.TestCase):
             x, y = p(lat, lon)
             self.assertTrue(0 <= x <= karte.BREITE and 0 <= y <= karte.HOEHE, (x, y))
         # Norden oben
-        self.assertLess(p(53.57, 10.0)[1], p(53.55, 10.0)[1])
+        self.assertLess(p(48.16, 10.0)[1], p(48.14, 10.0)[1])
 
     def test_ausschnitt_mindestgroesse(self):
-        s, w, n, o = karte.ausschnitt([(53.5, 10.0), (53.5, 10.0)])
+        s, w, n, o = karte.ausschnitt([(48.1, 11.6), (48.1, 11.6)])
         self.assertGreater(n - s, 0.004)
         self.assertGreater(o - w, 0.006)
 
@@ -62,9 +62,9 @@ class TestKarte(unittest.TestCase):
 
     def test_overpass_antwort(self):
         antwort = {"elements": [
-            {"tags": {"highway": "motorway"}, "geometry": [{"lat": 53.55, "lon": 9.99}, {"lat": 53.56, "lon": 10.0}]},
-            {"tags": {"highway": "secondary_link"}, "geometry": [{"lat": 53.55, "lon": 9.99}, {"lat": 53.56, "lon": 10.0}]},
-            {"tags": {"highway": "residential"}, "geometry": [{"lat": 53.55, "lon": 9.99}, {"lat": 53.56, "lon": 10.0}]},
+            {"tags": {"highway": "motorway"}, "geometry": [{"lat": 48.14, "lon": 11.58}, {"lat": 48.15, "lon": 10.0}]},
+            {"tags": {"highway": "secondary_link"}, "geometry": [{"lat": 48.14, "lon": 11.58}, {"lat": 48.15, "lon": 10.0}]},
+            {"tags": {"highway": "residential"}, "geometry": [{"lat": 48.14, "lon": 11.58}, {"lat": 48.15, "lon": 10.0}]},
         ]}
         s = karte.strassen_aus_overpass(antwort)
         self.assertEqual([g for g, _ in s], [True, False])
@@ -90,7 +90,7 @@ class TestKarte(unittest.TestCase):
         def holen(abfrage):
             aufrufe.append(abfrage)
             return {"elements": [{"tags": {"highway": "primary"},
-                                  "geometry": [{"lat": 53.551, "lon": 9.98}, {"lat": 53.569, "lon": 10.02}]}]}
+                                  "geometry": [{"lat": 48.141, "lon": 11.57}, {"lat": 48.159, "lon": 11.61}]}]}
         with tempfile.TemporaryDirectory() as ordner:
             m = karte.Kartenmacher(cache=ordner, holen=holen)
             n1, voll = m.nachrichten("f1", polyline(ROUTE), "#ff3b30")
