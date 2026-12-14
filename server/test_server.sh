@@ -100,8 +100,8 @@ echo "Adressen-Info nur angemeldet"
 EIN=$(json -X POST "$URL/api/fahrtenbuch/einladung" -H "Authorization: $T_ALEX")
 CODE_E=$(echo "$EIN" | jq -r .code)
 [ ${#CODE_E} = 12 ] || fehler "Einladung: $EIN"
-NEU=$(json -X POST "$URL/api/fahrtenbuch/beitreten" -d "{\"code\":\"$CODE_E\",\"name\":\"Clara\",\"email\":\"clara@test.local\",\"passwort\":\"OmaPasswort123\"}")
-echo "$NEU" | jq -e '.token != null and .record.name == "Clara" and .record.passwort_aendern == false' >/dev/null || fehler "Beitreten: $NEU"
+NEU=$(json -X POST "$URL/api/fahrtenbuch/beitreten" -d "{\"code\":\"$CODE_E\",\"name\":\"Robin\",\"email\":\"robin@test.local\",\"passwort\":\"NeuPasswort123\"}")
+echo "$NEU" | jq -e '.token != null and .record.name == "Robin" and .record.passwort_aendern == false' >/dev/null || fehler "Beitreten: $NEU"
 CODE=$(json -o /dev/null -w '%{http_code}' -X POST "$URL/api/fahrtenbuch/beitreten" -d "{\"code\":\"$CODE_E\",\"name\":\"X\",\"email\":\"x@test.local\",\"passwort\":\"XPasswort12345\"}")
 [ "$CODE" = 400 ] || fehler "Code zweimal benutzt ergab $CODE"
 CODE=$(json -o /dev/null -w '%{http_code}' -X POST "$URL/api/fahrtenbuch/beitreten" -d '{"code":"FALSCHFALSCH","name":"X","email":"y@test.local","passwort":"XPasswort12345"}')
