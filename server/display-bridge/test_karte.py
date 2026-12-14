@@ -38,7 +38,7 @@ class TestKarte(unittest.TestCase):
             x, y = p(lat, lon)
             self.assertTrue(0 <= x <= karte.BREITE and 0 <= y <= karte.HOEHE, (x, y))
         # Norden oben
-        self.assertLess(p(48.16, 10.0)[1], p(48.14, 10.0)[1])
+        self.assertLess(p(48.16, 11.59)[1], p(48.14, 11.59)[1])
 
     def test_ausschnitt_mindestgroesse(self):
         s, w, n, o = karte.ausschnitt([(48.1, 11.6), (48.1, 11.6)])
@@ -62,9 +62,9 @@ class TestKarte(unittest.TestCase):
 
     def test_overpass_antwort(self):
         antwort = {"elements": [
-            {"tags": {"highway": "motorway"}, "geometry": [{"lat": 48.14, "lon": 11.58}, {"lat": 48.15, "lon": 10.0}]},
-            {"tags": {"highway": "secondary_link"}, "geometry": [{"lat": 48.14, "lon": 11.58}, {"lat": 48.15, "lon": 10.0}]},
-            {"tags": {"highway": "residential"}, "geometry": [{"lat": 48.14, "lon": 11.58}, {"lat": 48.15, "lon": 10.0}]},
+            {"tags": {"highway": "motorway"}, "geometry": [{"lat": 48.14, "lon": 11.58}, {"lat": 48.15, "lon": 11.59}]},
+            {"tags": {"highway": "secondary_link"}, "geometry": [{"lat": 48.14, "lon": 11.58}, {"lat": 48.15, "lon": 11.59}]},
+            {"tags": {"highway": "residential"}, "geometry": [{"lat": 48.14, "lon": 11.58}, {"lat": 48.15, "lon": 11.59}]},
         ]}
         s = karte.strassen_aus_overpass(antwort)
         self.assertEqual([g for g, _ in s], [True, False])
