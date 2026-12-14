@@ -1,78 +1,88 @@
 # display-bridge
 
-Kleiner Python-Dienst auf dem Raspberry Pi. Er liest das Fahrtenbuch aus PocketBase, rechnet km, Rekorde und Kosten aus und schickt alles per UART ans ESP32-Display (ESP32-2432S028R). Außerdem führt er die Befehle aus dem Server-Menü des Displays aus. Plan und Protokoll: `docs/RASPBERRY-PI.md` auf `main`, Teil 2.
+A small Python service on the Raspberry Pi. Every 30 seconds it reads the logbook from PocketBase, works out kilometres, records and costs, and sends the results over a serial line (UART) to the ESP32 display (ESP32-2432S028R). It also runs the commands from the display's server menu. Wiring and the full protocol: [docs/RASPBERRY-PI.md](https://github.com/hjorven/Fahrtenbuch-App/blob/main/docs/RASPBERRY-PI.md), part 2, on `main`.
 
-Er schreibt nichts in die Datenbank. Einzige Ausnahme ist "Backup jetzt", das über die PocketBase-API ein Backup anlegt.
+It never changes trips, fill-ups or cars. The only writes it can make are a backup ("Back up now") and, when a PIN is set, a password reset code.
 
-## Einrichten auf dem Pi
+## Set up on the Pi
 
-1. Superuser nur für die Bridge anlegen (Passwort selbst ausdenken):
+1. Create a superuser only for the bridge (choose your own password):
    ```bash
-   docker exec -it fahrtenbuch /usr/local/bin/pocketbase superuser upsert display@fahrtenbuch.local <passwort> --dir=/pb_data
+   docker exec -it fahrtenbuch /usr/local/bin/pocketbase superuser upsert display@fahrtenbuch.local <password> --dir=/pb_data
    ```
-2. Installieren:
+2. Install:
    ```bash
    cd ~/Fahrtenbuch-App && git pull
    cd server/display-bridge && sudo ./install.sh
    ```
-3. Passwort und Schnittstelle eintragen (`SERIAL_PORT=/dev/ttyUSB0` für USB-Kabel, `/dev/serial0` für GPIO):
+   This installs `python3-serial` and `python3-pil` with apt, copies the scripts to `/opt/fahrtenbuch-display`, creates the user `fbdisplay` (group `dialout`), a sudoers rule and the config file.
+3. Enter the password and serial port (`SERIAL_PORT=/dev/ttyUSB0` for a USB cable, `/dev/serial0` for GPIO):
    ```bash
    sudo nano /etc/fahrtenbuch-display.env
    sudo systemctl restart fahrtenbuch-display
    ```
-4. Prüfen:
+4. Check:
    ```bash
    systemctl status fahrtenbuch-display --no-pager
    journalctl -u fahrtenbuch-display -f
    ```
 
-## Testen ohne Display
+All settings are listed with comments in `display.env.beispiel` (German for "example").
+
+## Testing without a display
 
 ```bash
 sudo -u fbdisplay bash -c 'set -a; . /etc/fahrtenbuch-display.env; python3 /opt/fahrtenbuch-display/bridge.py --trocken --einmal'
 ```
 
-Schreibt alle Nachrichten, die ans Display gehen würden, ins Terminal.
+`--trocken` (dry run) prints every message that would go to the display; `--einmal` (once) sends one round and exits.
 
-Tests der Berechnungen (laufen auch in GitHub Actions):
+Unit tests for the calculations, the map and the weather (also run in GitHub Actions):
 
 ```bash
-python3 -m unittest -v test_bridge
+python3 -m unittest -v test_bridge test_karte test_wetter
 ```
 
-## Was berechnet wird
+## What it calculates
 
-- **km:** pro Fahrt `km_ende - km_start`, wenn beide gesetzt sind, sonst `strecke_km`. Gezählt wird nach dem Startdatum. Gelöschte (`geloescht`), laufende und Test-Fahrten (`test`, Test-Modus der Apps) zählen nicht. Dasselbe gilt für Test-Tankungen.
-- **Laufende Fahrten:** Fahrten ohne `ende`, die in den letzten 12 Stunden gestartet sind. Ältere offene Fahrten sind hängen geblieben und erscheinen nicht als "Unterwegs".
-- **Kosten:** `gesamtpreis` oder `liter * preis_pro_liter` aus `tankvorgang`, dazu `betrag` aus `kosten` (Werkstatt, Versicherung usw.) getrennt. Beim E-Auto (`kraftstoff = elektro`) steht `liter` für kWh, die Einheit wird mitgeschickt.
-- **Laden zuhause ist kostenlos:** Ladevorgänge mit `ladeort = zuhause` zählen 0 Euro. Für das E-Auto kommen zusätzlich `kwh_zuhause_monat`, `kwh_oeffentlich_monat` und `anteil_zuhause` (Prozent der kWh im Jahr) mit.
-- **Verbrauch:** L/100 km zwischen vollen Tankungen. Beim E-Auto zählt jeder Ladevorgang, weil selten voll geladen wird (wie in den Apps).
-- **Kosten pro km:** alle Kosten des Jahres geteilt durch die km des Jahres.
+- **Kilometres:** per trip `km_ende - km_start` when both are set, otherwise `strecke_km`, counted by start date. Deleted (`geloescht`), running and test trips (`test`) do not count; the same goes for test fill-ups.
+- **Running trips:** trips without `ende` that started in the last 12 hours. Older open trips are stuck and do not show as "on the road".
+- **Costs:** `gesamtpreis`, or `liter * preis_pro_liter`, from `tankvorgang`, and separately `betrag` from `kosten` (garage, insurance and so on). For the electric car (`kraftstoff = elektro`) `liter` means kWh, and the unit is sent along.
+- **Charging at home is free:** sessions with `ladeort = zuhause` count as 0 €. For the electric car it also sends `kwh_zuhause_monat`, `kwh_oeffentlich_monat` and `anteil_zuhause` (share of kWh charged at home this year).
+- **Consumption:** l/100 km between full tanks. For the electric car every charging session counts, because it is rarely charged to 100 % (same as the apps).
+- **Cost per km:** all costs of the year divided by the kilometres of the year.
 
-## Backup-Wächter
+## Backup watch
 
-Die Nachricht `server` enthält `backup_alter_h` und `backup_warnung`. Die Warnung ist gesetzt, wenn es kein PocketBase-Backup gibt oder das neueste älter als 2 Tage ist. Steht in `/etc/fahrtenbuch-display.env` zusätzlich `BACKUP_KOPIE=/mnt/backup/fahrtenbuch`, prüft die Bridge auch diesen Ordner (USB-Stick) und warnt, wenn er fehlt oder die neueste Datei dort älter als 2 Tage ist. Das Display zeigt die Warnung oben in der Kopfzeile.
+The `server` message carries `backup_alter_h` (age of the newest backup in hours) and `backup_warnung` (empty, or a warning text). The warning is set when there is no PocketBase backup or the newest one is older than 2 days. With `BACKUP_KOPIE=/mnt/backup/fahrtenbuch` in `/etc/fahrtenbuch-display.env`, the bridge also checks that folder (a USB stick) and warns if it is missing or its newest file is older than 2 days. The display shows the warning in its header.
 
-## Server-Menü
+## Server menu
 
-| Befehl | Ausführung |
+| Command | What runs |
 |---|---|
-| `pb_neustart` | `sudo docker restart fahrtenbuch` (nur diese Regel, keine docker-Gruppe) |
+| `pb_neustart` | `sudo docker restart fahrtenbuch` |
 | `backup` | `POST /api/backups` |
-| `reboot` | `sudo systemctl reboot` (Regeln in `/etc/sudoers.d/fahrtenbuch-display`) |
-| `poweroff` | `sudo systemctl poweroff`, vorher `{"t":"aus"}` ans Display |
-| `neu_laden` | alle Daten neu schicken |
+| `reboot` | `sudo systemctl reboot` |
+| `poweroff` | `sudo systemctl poweroff`, after sending `{"t":"aus"}` to the display |
+| `neu_laden` | send all data again |
 
-Ist `PIN` gesetzt, muss das Display die PIN mitschicken.
+The sudoers rule in `/etc/sudoers.d/fahrtenbuch-display` allows exactly these commands plus `docker inspect` on the container. The user is deliberately not in the `docker` group, which would be equal to root. If `PIN` is set, the display has to send the PIN with each command.
 
-## Einstellungen ans Display
+## Settings sent to the display
 
-- `DREHUNG=0` oder `DREHUNG=180` in `/etc/fahrtenbuch-display.env`: Nach jedem `hallo` schickt die Bridge `{"t":"einstellung","drehung":...}`, wenn das Display etwas anderes meldet. Leer lassen, wenn nur der Schalter "Bild drehen" im Server-Menü gelten soll.
+`DREHUNG=0` or `DREHUNG=180` (rotation) in `/etc/fahrtenbuch-display.env`: after every `hallo` the bridge sends `{"t":"einstellung","drehung":...}` if the display reports something else. Leave it empty if only the "rotate" button in the server menu should decide.
 
-## Ohne Display
+## Optional extras
 
-Fehlt die Schnittstelle (Display nicht angesteckt), läuft der Dienst weiter, schreibt einmal eine Warnung ins Log und versucht alle 10 Sekunden, sie zu öffnen. Sobald sie da ist, gehen sofort alle Daten raus.
+- **Map of the last trip** (`karte.py`): rendered with Pillow in 4 colours, roads from OpenStreetMap via Overpass, cached in `/var/cache/fahrtenbuch-display`.
+- **Weather and ice warning** (`wetter.py`): only when `WETTER_ORT=lat,lon` is set, otherwise no location leaves the Pi. Source is Open-Meteo, asked at most every 30 minutes.
 
-## Firmware-Update
+The bridge already sends both, but the published firmware on the `display` branch does not show them yet.
 
-Die Firmware gehört der PC-Session (Branch `display`). Für ein Update über die Leitung stoppt `display/tools/display_update.py` diesen Dienst selbst und startet ihn danach wieder.
+## Without a display
+
+If the serial port is missing (display unplugged), the service keeps running, logs one warning and retries every 10 seconds. As soon as the port is back, it sends all data.
+
+## Firmware update
+
+The firmware is on the `display` branch. For an update over the serial line, `display/tools/display_update.py` stops this service itself and starts it again afterwards.

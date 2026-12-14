@@ -1,116 +1,129 @@
 # Server (PocketBase)
 
-Läuft im Heimnetz auf dem HP ProBook (Ubuntu, headless) in Docker.
+PocketBase in Docker on a Raspberry Pi 4B at home (it started on an old laptop). Database, REST API, logins and the admin UI for the iPhone and Android apps. Moving to the Pi and wiring the display are described in [docs/RASPBERRY-PI.md](https://github.com/hjorven/Fahrtenbuch-App/blob/main/docs/RASPBERRY-PI.md) on `main`.
 
-## Einrichten
-
-Repo auf den ProBook holen und starten:
+## Set up
 
 ```bash
-git clone -b server git@github.com:hjorven/Fahrtenbuch-App.git
+git clone -b server https://github.com/hjorven/Fahrtenbuch-App.git
 cd Fahrtenbuch-App/server
 docker compose up -d
 docker compose logs -f
 ```
 
-Beim ersten Start spielt PocketBase die Migration aus `pb_migrations/` ein: Tabellen `fahrzeug`, `fahrt`, `tankvorgang`, `kosten` und die drei Autos.
+On first start PocketBase applies the migrations in `pb_migrations/`: the collections and the three cars.
 
-Prüfen, ob es läuft:
+Check that it runs:
 
 ```bash
 curl http://localhost:8090/api/health
 ```
 
-## Admin-Konto anlegen
+## Admin account
 
 ```bash
-docker exec -it fahrtenbuch /usr/local/bin/pocketbase superuser upsert deine@mail.de EinSicheresPasswort --dir=/pb_data
+docker exec -it fahrtenbuch /usr/local/bin/pocketbase superuser upsert you@example.com <password> --dir=/pb_data
 ```
 
-Danach im Browser: `http://<probook-ip>:8090/_/`
+Then open `http://<server-ip>:8090/_/` in a browser.
 
-## Benutzer anlegen
+## Users
 
-In der Admin-Oberfläche unter **Collections > users** drei Benutzer anlegen (Ben, Anna, Admin) mit E-Mail, Passwort und Name. Mit diesen Daten melden sich die Apps an.
+Either create one user per person in the admin UI under Collections > users (email, password, name, and tick `passwort_aendern` so they set their own password on first login), or invite people from an app that is already logged in: Settings shows a QR code with an invite code that is valid for 24 hours and works once.
 
-## IP-Adresse
+## Addresses for the apps
 
-Die Apps brauchen eine feste Adresse. Optionen:
+The apps find the server on their own:
 
-- ProBook-IP herausfinden mit `hostname -I` und hoffen, dass die FritzBox sie nicht ändert (sie vergibt meist dauerhaft dieselbe)
-- `http://<hostname>.local:8090` per mDNS (Avahi ist auf Ubuntu meist schon aktiv)
-- Tailscale: `http://<probook>.<tailnet>.ts.net:8090`, funktioniert auch unterwegs
+- The Pi announces `_fahrtenbuch._tcp` over mDNS. Install the Avahi service once: `sudo cp avahi/fahrtenbuch.service /etc/avahi/services/`.
+- After login the apps call `GET /api/fahrtenbuch/info` and save the addresses they are missing. The values come from `server/.env` on the Pi (not in the repo). Copy the template and fill it in:
+
+```bash
+cp .env.beispiel .env
+nano .env
+docker compose up -d
+```
+
+| Variable | Example |
+|---|---|
+| `FB_HEIMNETZ` | `http://fahrtenbuch.local:8090` |
+| `FB_HEIMNETZ_IP` | `http://<pi-ip>:8090` |
+| `FB_TAILSCALE` | `http://fahrtenbuch.<tailnet>.ts.net:8090` |
+| `FB_TAILSCALE_IP` | `http://<tailscale-ip>:8090` |
+| `FB_DOWNLOADS` | `http://fahrtenbuch.local:8091` |
 
 ## Backup
 
-Alle Daten liegen in `server/pb_data/`. Einfaches tägliches Backup per Cron:
+All data, including receipt photos, is in `server/pb_data/`. Turn on PocketBase's own backups in the admin UI (Settings > Backups) and copy them somewhere else every night, for example:
 
 ```bash
-0 3 * * * tar czf ~/backups/fahrtenbuch-$(date +\%F).tar.gz -C ~/Fahrtenbuch-App/server pb_data
+15 3 * * * rsync -a --delete ~/Fahrtenbuch-App/server/pb_data/backups/ /mnt/backup/fahrtenbuch/
 ```
 
-## Getestet
+`backup-probe/` checks once a month that the newest backup opens and matches the live database; install it with `cd backup-probe && sudo ./install.sh`. The display warns when the newest backup is older than 2 days.
 
-Beide Migrationen wurden gegen PocketBase 0.31 geprüft: Tabellen und die drei Autos werden angelegt, Anmeldung funktioniert, Fahrten können mit eigener ID angelegt und nur vom Ersteller geändert werden, alle Angemeldeten sehen die Namen der anderen (E-Mail-Adressen bleiben verborgen).
+## PocketBase version
 
-Die Migration `1762200000_elektro_laden.js` wurde gegen PocketBase 0.40.6 geprüft: Der E-Auto heißt danach richtig und hat `kraftstoff = elektro`, Kombi und Bus haben `diesel`, und `tankvorgang` hat das neue Feld `ladeort` (zuhause/oeffentlich). Bei Elektro-Autos steht `liter` für kWh und `preis_pro_liter` für den Preis pro kWh.
-
-Falls das Docker-Image `--migrationsDir=/pb_migrations` nicht an seinen Startbefehl anhängt: Logs beim ersten Start ansehen und `command` in `docker-compose.yml` anpassen.
-
-## Regeln im Server (pb_hooks)
-
-`pb_hooks/km_stand.pb.js`: Der km-Stand eines Autos kann über die Apps nur steigen. Lädt ein Handy, das offline war, später einen älteren, niedrigeren Stand hoch, bleibt der höhere stehen, und die Apps übernehmen ihn beim nächsten Abgleich. Einen zu hoch eingetippten Wert korrigiert man in der Admin-Oberfläche unter `fahrzeug`, dort darf er auch sinken.
-
-`pb_hooks/plausibel.pb.js` (Regeln in `pb_hooks/plausibel.js`): Sicherheitsnetz gegen unmögliche Werte aus den Apps. Abgelehnt (400) werden Tank- und Ladevorgänge mit 0 oder mehr als 200 Litern bzw. kWh oder mehr als 5 Euro pro Einheit, Fahrten mit Ende vor dem Start oder km am Ende kleiner als am Start, km-Stände über 2 Mio. und Ausgleichszahlungen mit Betrag 0 oder an sich selbst. Still korrigiert werden: Laden zuhause kostet 0 Euro, ein fehlender Gesamtpreis wird aus Menge mal Preis berechnet, Geschwindigkeiten über 250 km/h (GPS-Ausreißer) werden 0. Für Superuser in der Admin-Oberfläche gilt nichts davon.
-
-## Ausgleichszahlungen
-
-Migration `1762300000_ausgleich.js` legt die Tabelle `ausgleich` an (`von`, `an`, `betrag`, `zeitraum` als `JJJJ-MM`, `datum`, `notiz`, `geloescht`). Damit tragen die Apps ein, dass jemand seinen Anteil aus der Monatsabrechnung bezahlt hat. Eintragen und ändern darf nur, wer beteiligt ist.
-
-Migration und Hook wurden gegen PocketBase 0.40.6 geprüft. Auf dem Pi nach dem `git pull` einmal neu starten, damit beides geladen wird:
-
-```bash
-cd ~/Fahrtenbuch-App && git pull && cd server && docker compose restart
-```
-
-## PocketBase-Version
-
-Die Version steht fest in `docker-compose.yml` (zurzeit `0.40.6`). Für ein Update die Nummer dort ändern, vorher ein Backup anlegen, dann auf dem Server:
+The version is pinned in `docker-compose.yml` (currently `0.40.6`), so `docker compose pull` cannot bring in a version with a changed data format. To update, back up first, change the number, then:
 
 ```bash
 git pull && docker compose pull && docker compose up -d
 ```
 
-## Display (display-bridge)
+## Updating the server
 
-`display-bridge/` ist der Dienst für das ESP32-Display am Pi. Einrichtung und Tests: [display-bridge/README.md](display-bridge/README.md).
-
-## Test-Modus
-
-Migration `1762400000_test_modus.js`: `fahrt.test`, `tankvorgang.test` (Bool) und `fahrt.diagnose` (JSON, max. 200 KB). Test-Datensätze zählen in den Apps und auf dem Display nicht mit. Den km-Stand des Autos setzen die Apps bei Test-Fahrten nicht hoch. Aufgeräumt wird über `geloescht = true`. Gegen PocketBase 0.40.6 geprüft: Anlegen mit `test` und `diagnose` als normaler Benutzer, Bridge ignoriert die Datensätze.
-
-## Start-Passwort ändern
-
-Migration `1762500000_passwort_aendern.js` legt `users.passwort_aendern` (Bool) an und setzt es bei allen bestehenden Konten auf `true`. Die Apps zeigen dann nach dem Abgleich einen Dialog "Eigenes Passwort festlegen" (bisheriges, neues, wiederholen) und melden sich danach mit dem neuen Passwort an. Der Hook `pb_hooks/passwort.pb.js` setzt das Feld zurück, sobald ein Benutzer sein Passwort ändert, und verhindert, dass es ohne Passwortwechsel auf `false` gesetzt wird. Neue Konten in der Admin-Oberfläche mit Haken bei `passwort_aendern` anlegen. Auf dem Pi:
+After a change on this branch, pull and restart so migrations and hooks are loaded, and check the log:
 
 ```bash
 ssh admin@fahrtenbuch.local
 cd ~/Fahrtenbuch-App && git pull
 cd server && docker compose restart pocketbase
-docker logs fahrtenbuch --tail 20        # Migration 1762500000_passwort_aendern ohne Fehler
+docker logs fahrtenbuch --tail 20
 ```
 
-## Belegfoto (Tank- und Ladebelege)
+## Migrations
 
-Migration `1762600000_beleg.js` legt `tankvorgang.beleg` an (eine Bilddatei, JPEG/PNG/HEIC, max. 10 MB, Vorschaubild 400 px breit). Die Apps fotografieren den Kassenbon, lesen Menge, Preis, Datum und Tankstelle direkt auf dem Handy aus (Android ML Kit, iOS Vision, keine Cloud) und laden das Foto beim nächsten Abgleich hoch. Das Feld ist `protected`: Fotos sind nur angemeldet mit einem kurzlebigen Datei-Token abrufbar, nicht über eine offene Adresse. Ein Foto anhängen darf nur, wer den Eintrag angelegt hat. Die Fotos liegen in `pb_data/storage/` und sind damit im normalen Backup von `pb_data` enthalten.
+| File | What it adds |
+|---|---|
+| `1762030000_init_fahrtenbuch.js` | Collections `fahrzeug`, `fahrt`, `tankvorgang`, `kosten` and the three cars |
+| `1762100000_users_lesbar.js` | Logged-in users can see each other's names (not their emails) |
+| `1762200000_elektro_laden.js` | `tankvorgang.ladeort` (home or public charger); sets the fuel type of the three cars |
+| `1762300000_ausgleich.js` | Collection `ausgleich` for settlement payments from the monthly cost split |
+| `1762400000_test_modus.js` | `test` flags and a `diagnose` log for test trips |
+| `1762500000_passwort_aendern.js` | `users.passwort_aendern`: the apps ask for a new password after the first login |
+| `1762600000_beleg.js` | `tankvorgang.beleg`: receipt photo, protected, only served with a file token |
+| `1762700000_einladung.js` | Collection `einladung` for invite and password reset codes |
+| `1762800000_geraete_bericht.js` | App version, phone model and last sync per user; collection `bericht` for problem reports |
+| `1762900000_termin.js` | Collection `termin` for due dates per car |
+| `1763000000_reservierung.js` | Collection `reservierung` for reserving a car |
+| `1763100000_mitfahrer.js` | `fahrt.mitfahrer` (passengers) and `fahrt.vorlaeufig` (provisional trip) |
+| `1763200000_kosten_test.js` | `kosten.test` and `kosten.erfasst_von` |
 
-`test_server.sh` prüft Migrationen und Hooks gegen die PocketBase-Version aus `docker-compose.yml` (läuft bei jedem PR in GitHub Actions): Anlegen, Upload durch den Fahrer, Upload durch Fremde abgelehnt, Abruf nur mit Token, JSON-Änderung lässt das Foto stehen.
+All fields are explained in [docs/DATENMODELL.md](https://github.com/hjorven/Fahrtenbuch-App/blob/main/docs/DATENMODELL.md).
 
-Auf dem Pi einspielen:
+## Server rules (pb_hooks)
+
+| File | What it does |
+|---|---|
+| `km_stand.pb.js` | A car's odometer can only go up through the API. A phone that was offline cannot overwrite a newer, higher reading with its older one. A reading that is too high is fixed in the admin UI, where it may go down. |
+| `plausibel.pb.js`, `plausibel.js` | Rejects impossible input with 400: fill-ups of 0 or more than 200 litres or kWh, more than 5 € per unit, trips that end before they start or with a lower odometer at the end, odometer readings above 2 million km, dates more than an hour in the future, other costs of 0 or above 50,000 €, settlement payments of 0 or to yourself. Silently sets charging at home to 0 €, computes a missing total, rounds cost amounts to cents and sets GPS speeds above 250 km/h to 0. Superusers are exempt. |
+| `passwort.pb.js` | Clears `passwort_aendern` once the user has changed their password, and refuses to clear it without one. |
+| `einladung.pb.js`, `einladung.js` | Invite codes (24 h) and password reset codes (15 min, superuser only), 12 characters without look-alike characters, usable once. |
+| `reservierung.pb.js`, `reservierung.js` | Reservations: end after start, at most 14 days, no overlap with another reservation of the same car. |
+| `mitfahren.pb.js` | `POST /api/fahrtenbuch/mitfahren`: add or remove yourself as a passenger on someone else's trip. |
+| `info.pb.js` | `GET /api/fahrtenbuch/info`: all server addresses for the apps. |
+
+## Tests
 
 ```bash
-ssh admin@fahrtenbuch.local
-cd ~/Fahrtenbuch-App && git pull
-cd server && docker compose restart pocketbase
-docker logs fahrtenbuch --tail 20        # Migration 1762600000_beleg ohne Fehler
+./test_server.sh
 ```
+
+It downloads the PocketBase version from `docker-compose.yml`, starts it with the migrations and hooks, and checks over the API: receipt upload only by the driver, file token for receipts, future dates rejected, invites usable once, resets only by a superuser, reservation overlaps, passengers, other costs. It runs in GitHub Actions on every change to the migrations, hooks or compose file. The Python services have their own `unittest` suites, also in CI.
+
+## Other folders
+
+- [`display-bridge/`](display-bridge/README.md): Python service for the ESP32 display on the Pi
+- [`downloads/`](downloads/README.md): app updates served from the Pi
+- `backup-probe/`: monthly backup check
+- `avahi/`: mDNS service file
